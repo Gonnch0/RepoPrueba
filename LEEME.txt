@@ -1,4 +1,4 @@
-RIVA FOTO EDITOR PRO – CÓMO PUBLICARLA Y COBRARLA
+﻿RIVA FOTOS PRO – CÓMO PUBLICARLA Y COBRARLA
 ===================================================
 
 Esta carpeta es la app completa, preparada como "app instalable" (PWA):
@@ -41,7 +41,7 @@ PASO 3 – Play Console y cobro
      como testers.
 
 POLÍTICA DE PRIVACIDAD (podés usar este texto en una página web)
-  "Riva Foto Editor Pro procesa las fotos únicamente en el dispositivo del
+  "Riva Fotos Pro procesa las fotos únicamente en el dispositivo del
    usuario. No sube fotos a ningún servidor, no recopila datos personales
    ni usa publicidad. Contacto: (tu correo)."
 

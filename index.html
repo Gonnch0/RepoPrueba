@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Riva Foto Editor Pro</title>
+<title>Riva Fotos Pro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1e1e1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Riva Foto">
+<meta name="apple-mobile-web-app-title" content="Riva Fotos">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -194,6 +194,87 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
 .only-mob{}
 @media (min-width:900px){ .only-mob{display:none!important} }
 @media (max-width:899px){ .addbtn .lbl{display:none} }
+
+.modal2{position:fixed;inset:0;background:rgba(10,10,10,.96);z-index:32;display:none;flex-direction:column;align-items:center;padding:12px;gap:6px;overflow:auto}
+.mhead{display:flex;align-items:center;gap:10px;width:100%;max-width:900px}.mhead b{flex:1;font-size:15px}
+#donorGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;width:100%;max-width:900px}
+#donorGrid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;border-radius:3px}
+.qtools{display:flex;gap:4px;margin:0 0 8px;justify-content:space-between}
+.qtools button{flex:1;background:#262626;border:1px solid #333;border-radius:6px;color:#ddd;padding:7px 2px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.qtools svg{width:18px;height:18px}
+.pcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pcats::-webkit-scrollbar{display:none}.pcats .chip{flex:0 0 auto}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.pgrid .pre{width:auto}.pgrid .pre canvas{width:100%;height:auto;aspect-ratio:1}
+
+#topbar{display:none}
+.msub{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.6px;padding:8px 12px 2px}
+.mrow{display:flex;flex-wrap:wrap;gap:4px;padding:2px 8px 6px}.mrow button{flex:0 0 auto!important;background:#333!important;border-radius:999px!important;padding:7px 12px!important;font-size:13px!important}
+#modview{display:none;flex:1;min-height:0;overflow-y:auto;background:#141414;padding:16px}
+body[data-view=mod] #modview{display:block}
+body[data-view=mod] #stage,body[data-view=mod] #panel,body[data-view=mod] #nav,body[data-view=mod] #film,body[data-view=mod] #library,body[data-view=mod] .only-edit{display:none!important}
+body[data-view=mod] .only-lib{display:none!important}
+.mod{max-width:980px;margin:0 auto}.mod h2{font-size:20px;margin:4px 0 12px;font-weight:600}
+.mform{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px;margin:10px 0}
+.mform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#bbb}
+.mform input[type=text],.mform select,.mform input[type=number]{background:#222;border:1px solid #3a3a3a;border-radius:6px;color:#eee;padding:8px;font-size:14px;font-family:inherit}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mcard{background:#1e1e1e;border:1px solid #2e2e2e;border-radius:8px;overflow:hidden;font-size:13px}
+.mcard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.mcard div{padding:8px 10px;line-height:1.5}
+#bookPrev{display:flex;gap:10px;overflow-x:auto;padding:6px 0}#bookPrev canvas{height:220px;box-shadow:0 2px 10px #000;flex:0 0 auto;background:#fff}
+#show{position:fixed;inset:0;background:#000;z-index:50;display:none}#showCv{width:100%;height:100%;display:block}
+#showCap{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#fff;font-size:20px;text-shadow:0 2px 8px #000}
+.sctl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;opacity:.85}
+.sctl button{background:rgba(40,40,40,.85);border:1px solid #555;color:#fff;border-radius:8px;padding:9px 14px;font-size:14px}
+#film .lbls{display:inline-flex;gap:4px;margin-left:8px}#film .lbls button{width:13px;height:13px;border-radius:3px;border:2px solid transparent;padding:0;opacity:.55}
+#film .lbls button.on{opacity:1;border-color:#fff}
+#lgrid .li .lb{position:absolute;left:0;right:0;bottom:0;height:4px}
+#lgrid .li .stk{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.7);color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;cursor:pointer}
+.metatbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.metatbl td{padding:5px 6px;border-bottom:1px solid #2a2a2a}.metatbl td:first-child{color:#999;width:40%}
+body.nopanel #panel,body.nopanel #nav{display:none!important}
+body.nofilm #film{display:none!important}
+@media (min-width:900px){
+  #topbar{display:flex;align-items:center;gap:14px;grid-column:1/4;grid-row:1;background:#111;border-bottom:1px solid #2a2a2a;padding:0 12px;height:38px}
+  .tlogo{font-weight:700;font-size:14px;white-space:nowrap}.tlogo b{color:var(--blue)}
+  .mb{display:flex;gap:2px}
+  .mm{position:relative}.mmb{background:none;border:none;color:#ccc;font-size:13px;padding:7px 9px;border-radius:4px}.mmb:hover,.mm.open .mmb{background:#2a2a2a;color:#fff}
+  .dd{position:absolute;top:34px;left:0;background:#262626;border:1px solid #3a3a3a;border-radius:8px;min-width:270px;padding:5px;display:none;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+  .mm.open .dd{display:flex;flex-direction:column}.dd button{background:none;border:none;color:#e6e6e6;text-align:left;padding:8px 10px;font-size:13px;border-radius:5px;white-space:pre}.dd button:hover{background:#378ef0}.dd hr{border:none;border-top:1px solid #3a3a3a;margin:4px 2px}
+  .modsel{margin-left:auto;display:flex;gap:2px}.modsel button{background:none;border:none;color:#888;font-size:14px;padding:6px 10px;border-right:1px solid #333}.modsel button:last-child{border-right:none}.modsel button.act{color:#fff;font-weight:600}.modsel button:hover{color:#ddd}
+  #app{grid-template-rows:auto auto minmax(0,1fr) auto!important}
+  header{grid-row:2!important}
+  #library{grid-row:3/5!important}#stage{grid-row:3!important}#film{grid-row:4!important}#panel,#panel.tall{grid-row:3/5!important}nav{grid-row:3/5!important}
+  #modview{grid-column:1/4;grid-row:3/5}
+  body.nopanel #app{grid-template-columns:minmax(0,1fr) 0 0!important}
+}
+
+#lpanel{display:none}
+.rfoot{position:static;bottom:-8px;background:var(--panel);display:flex;gap:8px;padding:10px 0 8px;margin-top:8px;border-top:1px solid #2c2c2c}
+.rfoot button{flex:1}
+@media (min-width:900px){ .rfoot{position:sticky} }
+@media (min-width:1200px){
+  body[data-view=edit] #lpanel{display:flex;flex-direction:column;grid-column:1;grid-row:3;min-height:0;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line)}
+  #app{grid-template-columns:250px minmax(0,1fr) 340px 62px!important}
+  #topbar,header{grid-column:1/5!important}
+  #library,#modview{grid-column:1/5!important}
+  #stage{grid-column:2!important}
+  #film{grid-column:1/3!important}
+  #panel,#panel.tall{grid-column:3!important}
+  nav{grid-column:4!important}
+  body[data-view=library] #app,body[data-view=mod] #app{grid-template-columns:0 minmax(0,1fr) 340px 62px!important}
+  body.nopanel #app{grid-template-columns:0 minmax(0,1fr) 0 0!important}body.nopanel #lpanel{display:none!important}
+}
+.lsec{border-bottom:1px solid #2a2a2a}
+.lsec>summary{list-style:none;cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:#ccc;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;background:#1a1a1a}
+.lsec>summary::-webkit-details-marker{display:none}
+.lsec>summary::before{content:'▸';margin-right:6px;font-size:10px;color:#888}.lsec[open]>summary::before{content:'▾'}
+.lplus{margin-left:auto;background:none;border:none;color:#aaa;font-size:14px;padding:0 4px}
+#navCv{width:100%;display:block;background:#111;padding:8px;box-sizing:border-box}
+#lpresets details>summary{list-style:none;cursor:pointer;padding:5px 10px 5px 14px;font-size:12.5px;color:#ddd}
+#lpresets details>summary::before{content:'▸ ';color:#777}#lpresets details[open]>summary::before{content:'▾ '}
+#lpresets button,#lsnaps button,#lhist button{display:block;width:100%;text-align:left;background:none;border:none;color:#bbb;font-size:12.5px;padding:4px 10px 4px 30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lpresets button:hover,#lsnaps button:hover,#lhist button:hover{background:#2a2a2a;color:#fff}
+#lpresets button.act,#lhist button.act{background:#3a3a3a;color:#fff}
+#lhist{max-height:260px;overflow-y:auto}#lhist button{padding-left:14px}#lsnaps button{padding-left:14px}
+.lfoot{margin-top:auto;display:flex;gap:6px;padding:10px;border-top:1px solid #2a2a2a;position:sticky;bottom:0;background:var(--panel)}.lfoot button{flex:1}
 #printPrev{display:block;max-width:100%;max-height:150px;margin:6px auto;box-shadow:0 2px 12px rgba(0,0,0,.6);background:#fff}
 #saveModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;padding:16px;gap:12px}
 #saveModal img{max-width:100%;max-height:72vh;box-shadow:0 4px 30px #000}
@@ -227,9 +308,10 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient></defs></svg>
 <div id="app">
+  <div id="topbar"><span class="tlogo">Riva Fotos <b>Pro</b></span><div class="mb"><div class="mm"><button class="mmb">Archivo</button><div class="dd"><button data-cmd="import">Importar fotos…</button><button data-cmd="exportCur">Exportar foto actual</button><button data-cmd="exportSel">Exportar seleccionadas (ZIP)</button><hr><button data-cmd="backup">Copia de seguridad del catálogo</button><button data-cmd="restore">Restaurar catálogo…</button><hr><button data-cmd="loadPresets">Cargar ajustes preestablecidos…</button><button data-cmd="savePresets">Guardar mis ajustes preestablecidos</button></div></div><div class="mm"><button class="mmb">Editar</button><div class="dd"><button data-cmd="undo">Deshacer  (Ctrl+Z)</button><button data-cmd="redo">Rehacer  (Ctrl+Y)</button><hr><button data-cmd="copy">Copiar ajustes</button><button data-cmd="paste">Pegar ajustes</button><button data-cmd="pasteSel">Pegar ajustes en seleccionadas</button><hr><button data-cmd="selAll">Seleccionar todas</button><button data-cmd="selNone">No seleccionar ninguna</button><hr><button data-cmd="prefs">Preferencias…</button></div></div><div class="mm"><button class="mmb">Foto</button><div class="dd"><button data-cmd="rotl">Girar a la izquierda</button><button data-cmd="rotr">Girar a la derecha</button><button data-cmd="flip">Espejar</button><hr><button data-cmd="flag">Marcar como seleccionada  (P)</button><button data-cmd="reject">Marcar como rechazada  (X)</button><button data-cmd="unflag">Quitar marca</button><hr><button data-cmd="star1">★ 1</button><button data-cmd="star3">★★★ 3</button><button data-cmd="star5">★★★★★ 5</button><button data-cmd="star0">Sin estrellas  (0)</button><hr><button data-cmd="lbl:red">🟥 Etiqueta roja  (6)</button><button data-cmd="lbl:yellow">🟨 Etiqueta amarilla  (7)</button><button data-cmd="lbl:green">🟩 Etiqueta verde  (8)</button><button data-cmd="lbl:blue">🟦 Etiqueta azul  (9)</button><button data-cmd="lbl:purple">🟪 Etiqueta morada</button><button data-cmd="lbl:">Sin etiqueta</button><hr><button data-cmd="stack">Apilar seleccionadas</button><button data-cmd="unstack">Desapilar</button><button data-cmd="remove">Quitar de la biblioteca</button></div></div><div class="mm"><button class="mmb">Metadatos</button><div class="dd"><button data-cmd="meta">Editar metadatos…  (I)</button><button data-cmd="metaAll">Autor y copyright para todas</button><hr><button data-cmd="readExif">Leer datos de la cámara (EXIF)</button></div></div><div class="mm"><button class="mmb">Vista</button><div class="dd"><button data-cmd="mod:library">Cuadrícula  (G)</button><button data-cmd="mod:develop">Lupa / Revelar  (D)</button><button data-cmd="compare">Comparar antes / después  (Y)</button><hr><button data-cmd="histo">Mostrar histograma</button><button data-cmd="guides">Guías de recorte (tercios)</button></div></div><div class="mm"><button class="mmb">Ventana</button><div class="dd"><button data-cmd="togglePanel">Mostrar / ocultar panel derecho  (Tab)</button><button data-cmd="toggleFilm">Mostrar / ocultar tira de diapositivas  (F6)</button><hr><button data-cmd="mod:library">Biblioteca</button><button data-cmd="mod:develop">Revelar</button><button data-cmd="mod:map">Mapa</button><button data-cmd="mod:book">Libro</button><button data-cmd="mod:show">Proyección</button><button data-cmd="mod:print">Imprimir</button><button data-cmd="mod:web">Web</button></div></div><div class="mm"><button class="mmb">Ayuda</button><div class="dd"><button data-cmd="help">Atajos de teclado</button><button data-cmd="about">Acerca de Riva Foto Pro</button></div></div></div><div class="modsel"><button data-mod="library">Biblioteca</button><button data-mod="develop">Revelar</button><button data-mod="map">Mapa</button><button data-mod="book">Libro</button><button data-mod="show">Proyección</button><button data-mod="print">Imprimir</button><button data-mod="web">Web</button></div></div>
   <header>
     <button class="ib only-edit" id="bBack" title="Volver a la biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="logo"><span class="only-lib">Riva Foto <b>Pro</b></span><span class="only-edit" id="fname"></span><span class="only-lib" id="libCount"></span></div>
+    <div class="logo"><span class="only-lib">Riva Fotos <b>Pro</b></span><span class="only-edit" id="fname"></span><span class="only-lib" id="libCount"></span></div>
     <span class="ib pick only-lib addbtn" title="Agregar fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Agregar fotos</span><input type="file" class="filein" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.hif,.jxl,.tif,.tiff,.svg,.ico,.psd,.dng,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.rwl,.pef,.ptx,.srw,.x3f,.3fr,.erf,.kdc,.dcr,.mrw,.mos,.mef,.iiq,.raw,.gpr,.fff" multiple></span>
     <button class="ib only-lib txtb" id="bSelect">Seleccionar</button>
     <button class="ib only-edit" id="bUndo" title="Deshacer (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
@@ -245,8 +327,16 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
     <button id="mHisto" class="only-edit">📊 Mostrar u ocultar histograma</button>
     <button id="mReset" class="only-edit">↺ Restablecer toda la edición</button>
     <button id="mSelAll" class="only-lib">☑️ Seleccionar todas</button>
+    <div class="msub">Módulos</div>
+    <div class="mrow"><button data-mod="library">Biblioteca</button><button data-mod="develop">Revelar</button><button data-mod="map">Mapa</button><button data-mod="book">Libro</button><button data-mod="show">Proyección</button><button data-mod="print">Imprimir</button><button data-mod="web">Web</button></div>
+    <div class="msub">Más</div>
+    <button data-cmd="meta">🏷️ Metadatos de la foto</button>
+    <button data-cmd="compare">◧ Comparar antes / después</button>
+    <button data-cmd="backup">💾 Copia de seguridad del catálogo</button>
+    <button data-cmd="restore">♻️ Restaurar catálogo</button>
+    <button data-cmd="prefs">⚙️ Preferencias y marca de agua</button>
     <button id="bPC">💻 Descargar para la compu (sin internet)</button>
-    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Foto Pro · versión 5.1 (estructura Lightroom)</div>
+    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Fotos Pro · versión 6 (Lightroom completo)</div>
   </div>
   <div id="library">
     <div class="ltools"><div class="chips" id="lfilter"></div><div class="lsort note" id="lsel"></div></div>
@@ -270,6 +360,13 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
       <button class="btn" data-sel="cancel">✕</button>
     </div>
   </div>
+  <aside id="lpanel">
+    <details open class="lsec"><summary>Navegador</summary><canvas id="navCv"></canvas></details>
+    <details open class="lsec"><summary>Ajustes preestablecidos</summary><div id="lpresets"></div></details>
+    <details class="lsec"><summary>Instantáneas <button class="lplus" data-cmd2="snap" title="Crear instantánea">＋</button></summary><div id="lsnaps"></div></details>
+    <details open class="lsec"><summary>Historial <button class="lplus" data-cmd2="clrHist" title="Borrar historial">✕</button></summary><div id="lhist"></div></details>
+    <div class="lfoot"><button class="btn" data-cmd="copy">Copiar…</button><button class="btn" data-cmd="paste">Pegar</button></div>
+  </aside>
   <div id="stage">
     <div id="empty" style="display:none!important"></div>
     <canvas id="view"></canvas>
@@ -280,11 +377,19 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
     <div id="hint"></div>
     <div id="busy"><div class="spin"></div></div>
   </div>
-  <div id="film"><div class="rate"><button data-flag="1" title="Marcar (P)">⚑</button><button data-flag="-1" title="Rechazar (X)">✕</button><span class="stars"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></span></div><div class="strip2" id="fstrip"></div></div>
+  <div id="film"><div class="rate"><button data-flag="1" title="Marcar (P)">⚑</button><button data-flag="-1" title="Rechazar (X)">✕</button><span class="stars"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></span><span class="lbls"><button data-lbl="red" style="background:#e2453c" title="Etiqueta"></button><button data-lbl="yellow" style="background:#e6cf35" title="Etiqueta"></button><button data-lbl="green" style="background:#4cae4c" title="Etiqueta"></button><button data-lbl="blue" style="background:#3b6fe0" title="Etiqueta"></button><button data-lbl="purple" style="background:#8a4fe0" title="Etiqueta"></button></span></div><div class="strip2" id="fstrip"></div></div>
+  <div id="modview"></div>
   <div id="panel"></div>
   <nav id="nav"></nav>
 </div>
 <div id="errbar"></div>
+<div id="pickModal" class="modal2"><div class="mhead"><b id="pickT"></b><button class="btn" id="pickX">Cancelar</button></div><p class="note" id="pickS" style="text-align:center;margin:6px"></p><canvas id="pickCv" style="max-width:100%;cursor:crosshair;touch-action:manipulation"></canvas><div class="btnrow" style="justify-content:center"><button class="btn" id="pickAll">Ver toda la foto</button><button class="btn" id="pickNoZoom">Marcar sin acercar</button></div></div>
+<div id="donorModal" class="modal2"><div class="mhead"><b>Elegí la foto donde tiene los ojos abiertos</b><button class="btn" id="donorX">Cancelar</button></div><div id="donorGrid"></div></div>
+<div id="show"><canvas id="showCv"></canvas><div id="showCap"></div><div class="sctl"><button data-sh="prev">◀</button><button data-sh="play">❚❚</button><button data-sh="next">▶</button><button data-sh="x">✕ Salir</button></div></div>
+<div id="metaModal" class="modal2"><div class="mhead"><b id="metaT">Metadatos</b><button class="btn" data-mm="x">Cancelar</button><button class="btn primary" data-mm="ok">Guardar</button></div><div id="metaBody" style="width:100%;max-width:640px"></div></div>
+<div id="prefsModal" class="modal2"><div class="mhead"><b>Preferencias</b><button class="btn" data-pm="x">Cancelar</button><button class="btn primary" data-pm="ok">Guardar</button></div><div id="prefsBody" style="width:100%;max-width:640px"></div></div>
+<div id="helpModal" class="modal2"><div class="mhead"><b>Atajos de teclado</b><button class="btn" data-hm="x">Cerrar</button></div><div id="helpBody" style="width:100%;max-width:640px;line-height:1.9;font-size:14px"></div></div>
+<input type="file" id="fRestore" accept=".zip" style="display:none"><input type="file" id="fPresets" accept=".json" style="display:none"><input type="file" id="fMusic" accept="audio/*" style="display:none">
 <div id="prog"><div class="pbox"><b id="progT">Procesando…</b><div class="pbar"><div id="progB"></div></div><span id="progS" class="note"></span></div></div>
 <div id="saveModal">
   <img id="saveImg" alt="Foto lista">
@@ -409,33 +514,126 @@ function smooth(e0, e1, x) { const t = clamp01((x - e0) / (e1 - e0)); return t *
 
 /* ---------- Paletas de color (looks) ---------- */
 const PRESETS = [
-  { id: 'original', n: 'Original', p: {} },
-  { id: 'natural', n: 'Natural Pro', p: { con: .08, vib: .2, temp: .05, clar: .06 } },
-  { id: 'luminoso', n: 'Luminoso', p: { ev: .25, con: -.04, vib: .3, temp: .07, sh: .2, hlT: [.03, .02, 0], clar: -.04 } },
-  { id: 'vivido', n: 'Vívido', p: { con: .18, sat: .16, vib: .32, clar: .1 } },
-  { id: 'cine', n: 'Cine', p: { con: .22, fade: .04, sat: -.06, shT: [-.05, .02, .06], hlT: [.07, .03, -.04], temp: .03 } },
-  { id: 'atardecer', n: 'Atardecer', p: { temp: .35, tint: .08, con: .1, hlT: [.08, .03, -.03], shT: [.03, -.02, .04], vib: .15 } },
-  { id: 'pelicula', n: 'Película 400', p: { con: -.1, fade: .05, sat: -.08, temp: .1, hlT: [.04, .02, -.02], shT: [0, .02, .03], gam: [.97, 1, 1.04], grain: 18 } },
-  { id: 'clasico', n: 'Clásico Chrome', p: { con: .25, sat: -.25, shT: [-.03, .03, .02], hlT: [.03, .02, -.01], fade: .02, gam: [1.02, .98, 1.02] } },
-  { id: 'pastel', n: 'Pastel', p: { con: -.3, fade: .1, sat: -.2, hlT: [.05, .02, .04], ev: .15, crush: .02 } },
-  { id: 'instant', n: 'Instantánea', p: { fade: .07, temp: .1, shT: [-.02, .03, .03], hlT: [.05, .03, -.02], sat: -.08, con: .05, vig: 22 } },
-  { id: 'tropical', n: 'Tropical', p: { vib: .5, sat: .1, temp: .08, con: .12, gam: [.98, .97, 1], hlT: [.02, .03, 0] } },
-  { id: 'nordico', n: 'Nórdico', p: { temp: -.3, sat: -.3, fade: .06, con: .05, shT: [-.02, 0, .03] } },
-  { id: 'retro', n: 'Retro 70', p: { temp: .2, fade: .08, sat: -.1, shT: [0, .04, -.02], hlT: [.06, .04, -.04], con: .05, grain: 22 } },
-  { id: 'mate', n: 'Mate', p: { fade: .1, crush: .04, sat: -.12, con: .1 } },
-  { id: 'hdr', n: 'HDR Pop', p: { clar: .6, sh: .35, hl: -.35, vib: .25, con: .05 } },
-  { id: 'ambar', n: 'Ámbar', p: { temp: .25, gam: [.95, .98, 1.1], con: .12, hlT: [.06, .03, -.04], vib: .1 } },
-  { id: 'bosque', n: 'Bosque', p: { gam: [1.04, .95, 1.02], sat: .05, con: .1, shT: [-.02, .02, 0], temp: -.03 } },
-  { id: 'neon', n: 'Neón', p: { tint: .25, temp: -.15, sat: .25, con: .2, shT: [.03, -.02, .08], hlT: [.06, 0, .06] } },
-  { id: 'cross', n: 'Cross', p: { con: .2, sat: .15, gam: [.85, .92, 1.25], shT: [0, .02, .05], hlT: [.05, .05, -.06] } },
-  { id: 'noir', n: 'Noir', p: { bw: 1, bwMix: [.35, .5, .15], con: .45, vig: 35, grain: 20 } },
-  { id: 'bn', n: 'B&N Suave', p: { bw: 1, bwMix: [.3, .59, .11], con: -.05, fade: .05 } },
-  { id: 'sepia', n: 'Sepia', p: { bw: 1, bwMix: [.3, .59, .11], shT: [.05, .02, -.03], hlT: [.08, .04, -.04], fade: .05, vig: 20 } },
+  { id: 'original', c: 'Recomendados', n: 'Original', p: {} },
+  { id: 'natural', c: 'Recomendados', n: 'Natural Pro', p: { con: .08, vib: .2, temp: .05, clar: .06 } },
+  { id: 'luminoso', c: 'Niños', n: 'Luminoso', p: { ev: .25, con: -.04, vib: .3, temp: .07, sh: .2, hlT: [.03, .02, 0], clar: -.04 } },
+  { id: 'vivido', c: 'Recomendados', n: 'Vívido', p: { con: .18, sat: .16, vib: .32, clar: .1 } },
+  { id: 'cine', c: 'Cinematográfico', n: 'Cine', p: { con: .22, fade: .04, sat: -.06, shT: [-.05, .02, .06], hlT: [.07, .03, -.04], temp: .03 } },
+  { id: 'atardecer', c: 'Paisaje', n: 'Atardecer', p: { temp: .35, tint: .08, con: .1, hlT: [.08, .03, -.03], shT: [.03, -.02, .04], vib: .15 } },
+  { id: 'pelicula', c: 'Película', n: 'Película 400', p: { con: -.1, fade: .05, sat: -.08, temp: .1, hlT: [.04, .02, -.02], shT: [0, .02, .03], gam: [.97, 1, 1.04], grain: 18 } },
+  { id: 'clasico', c: 'Película', n: 'Clásico Chrome', p: { con: .25, sat: -.25, shT: [-.03, .03, .02], hlT: [.03, .02, -.01], fade: .02, gam: [1.02, .98, 1.02] } },
+  { id: 'pastel', c: 'Estilo', n: 'Pastel', p: { con: -.3, fade: .1, sat: -.2, hlT: [.05, .02, .04], ev: .15, crush: .02 } },
+  { id: 'instant', c: 'Película', n: 'Instantánea', p: { fade: .07, temp: .1, shT: [-.02, .03, .03], hlT: [.05, .03, -.02], sat: -.08, con: .05, vig: 22 } },
+  { id: 'tropical', c: 'Viaje', n: 'Tropical', p: { vib: .5, sat: .1, temp: .08, con: .12, gam: [.98, .97, 1], hlT: [.02, .03, 0] } },
+  { id: 'nordico', c: 'Estilo', n: 'Nórdico', p: { temp: -.3, sat: -.3, fade: .06, con: .05, shT: [-.02, 0, .03] } },
+  { id: 'retro', c: 'Vintage', n: 'Retro 70', p: { temp: .2, fade: .08, sat: -.1, shT: [0, .04, -.02], hlT: [.06, .04, -.04], con: .05, grain: 22 } },
+  { id: 'mate', c: 'Estilo', n: 'Mate', p: { fade: .1, crush: .04, sat: -.12, con: .1 } },
+  { id: 'hdr', c: 'Creativo', n: 'HDR Pop', p: { clar: .6, sh: .35, hl: -.35, vib: .25, con: .05 } },
+  { id: 'ambar', c: 'Estilo', n: 'Ámbar', p: { temp: .25, gam: [.95, .98, 1.1], con: .12, hlT: [.06, .03, -.04], vib: .1 } },
+  { id: 'bosque', c: 'Paisaje', n: 'Bosque', p: { gam: [1.04, .95, 1.02], sat: .05, con: .1, shT: [-.02, .02, 0], temp: -.03 } },
+  { id: 'neon', c: 'Creativo', n: 'Neón', p: { tint: .25, temp: -.15, sat: .25, con: .2, shT: [.03, -.02, .08], hlT: [.06, 0, .06] } },
+  { id: 'cross', c: 'Creativo', n: 'Cross', p: { con: .2, sat: .15, gam: [.85, .92, 1.25], shT: [0, .02, .05], hlT: [.05, .05, -.06] } },
+  { id: 'noir', c: 'Blanco y negro', n: 'Noir', p: { bw: 1, bwMix: [.35, .5, .15], con: .45, vig: 35, grain: 20 } },
+  { id: 'bn', c: 'Blanco y negro', n: 'B&N Suave', p: { bw: 1, bwMix: [.3, .59, .11], con: -.05, fade: .05 } },
+  { id: 'sepia', c: 'Vintage', n: 'Sepia', p: { bw: 1, bwMix: [.3, .59, .11], shT: [.05, .02, -.03], hlT: [.08, .04, -.04], fade: .05, vig: 20 } },
+  { id: 'auto_pro', c: 'Recomendados', n: 'Pro equilibrado', p: { con: .1, vib: .25, clar: .08, tex: .1, sh: .12, hl: -.12, curve: [[0,0],[.25,.23],[.75,.78],[1,1]] } },
+  { id: 'brillante', c: 'Recomendados', n: 'Brillante y limpio', p: { ev: .15, con: .06, vib: .22, sh: .18, hl: -.2, dh: .08, tex: .08 } },
+  { id: 'profundo', c: 'Recomendados', n: 'Profundo', p: { con: .22, sat: .05, vib: .15, dh: .15, clar: .15, hl: -.15, curve: [[0,0],[.25,.2],[.75,.8],[1,1]] } },
+  { id: 'suavecito', c: 'Recomendados', n: 'Suave natural', p: { con: -.08, vib: .15, clar: -.08, fade: .03, sh: .15, temp: .04 } },
+  { id: 'piel_clara', c: 'Retrato', n: 'Piel clara', p: { temp: .05, tint: .04, vib: .12, sat: -.05, sh: .15, hl: -.15, clar: -.06, tex: -.15, curve: [[0,.02],[.5,.53],[1,.98]] } },
+  { id: 'piel_media', c: 'Retrato', n: 'Piel media', p: { temp: .08, vib: .15, sh: .18, hl: -.12, clar: -.04, tex: -.12, con: .05, hlT: [.03,.015,-.01] } },
+  { id: 'piel_oscura', c: 'Retrato', n: 'Piel oscura', p: { temp: .06, vib: .1, sh: .28, hl: -.1, con: .08, tex: -.08, clar: .04, midT: [.02,.01,-.01] } },
+  { id: 'ret_suave', c: 'Retrato', n: 'Retrato suave', p: { con: -.12, fade: .04, clar: -.15, tex: -.25, sh: .2, temp: .05, vib: .1 } },
+  { id: 'ret_luz', c: 'Retrato', n: 'Retrato luminoso', p: { ev: .22, con: -.04, sh: .22, hl: -.2, vib: .18, tex: -.18, clar: -.08, temp: .05 } },
+  { id: 'ret_calido', c: 'Retrato', n: 'Retrato cálido', p: { temp: .2, tint: .05, vib: .12, con: .06, hlT: [.05,.025,-.02], shT: [.02,0,-.01], tex: -.1 } },
+  { id: 'ret_dram', c: 'Retrato', n: 'Retrato dramático', p: { con: .3, clar: .25, dh: .12, sat: -.15, vig: 35, hl: -.2, sh: -.05, curve: [[0,0],[.25,.18],[.75,.82],[1,1]] } },
+  { id: 'ret_estudio', c: 'Retrato', n: 'Estudio', p: { con: .12, clar: .05, tex: -.1, vib: .08, sat: -.04, hl: -.1, sh: .1, curve: [[0,0],[.3,.28],[.7,.74],[1,1]] } },
+  { id: 'marfil', c: 'Bodas y XV', n: 'Marfil', p: { ev: .12, con: -.06, fade: .04, temp: .08, sat: -.12, hlT: [.03,.025,0], shT: [.01,0,-.01], tex: -.12, clar: -.05 } },
+  { id: 'romantico', c: 'Bodas y XV', n: 'Romántico', p: { ev: .1, con: -.1, fade: .05, tint: .08, temp: .06, sat: -.08, hlT: [.04,.01,.02], tex: -.15, clar: -.1, glowP: 1 } },
+  { id: 'dorado', c: 'Bodas y XV', n: 'Dorado suave', p: { temp: .22, vib: .12, con: .04, hlT: [.06,.035,-.02], midT: [.02,.01,-.01], sh: .12, tex: -.08 } },
+  { id: 'rosa_emp', c: 'Bodas y XV', n: 'Rosa empolvado', p: { ev: .08, fade: .06, con: -.12, sat: -.15, tint: .1, hlT: [.04,.0,.025], shT: [.02,0,.02] } },
+  { id: 'blanco_lum', c: 'Bodas y XV', n: 'Blanco luminoso', p: { ev: .28, con: -.05, sh: .25, hl: -.25, sat: -.1, vib: .05, tex: -.1, whitesP: .1 } },
+  { id: 'fiesta_noche', c: 'Bodas y XV', n: 'Fiesta de noche', p: { ev: .15, sh: .35, hl: -.2, dh: .12, vib: .22, temp: .06, clar: .1, nr: .3 } },
+  { id: 'vals', c: 'Bodas y XV', n: 'Vals', p: { con: .08, fade: .03, temp: .04, sat: -.06, vig: 25, shT: [-.01,0,.02], hlT: [.03,.02,0], tex: -.1 } },
+  { id: 'salon', c: 'Bodas y XV', n: 'Brillo de salón', p: { ev: .1, vib: .2, sat: .05, dh: .1, sh: .2, hlT: [.03,.02,.0], tex: .05 } },
+  { id: 'elegante', c: 'Bodas y XV', n: 'Clásico elegante', p: { con: .18, sat: -.2, clar: .08, vig: 20, shT: [0,.0,.02], hlT: [.02,.015,.0], curve: [[0,.02],[.25,.22],[.75,.79],[1,.98]] } },
+  { id: 'pastel_boda', c: 'Bodas y XV', n: 'Pastel de boda', p: { ev: .15, con: -.2, fade: .08, sat: -.18, hlT: [.03,.02,.03], shT: [0,.02,.03], tex: -.15 } },
+  { id: 'xv_magia', c: 'Bodas y XV', n: 'XV mágico', p: { ev: .1, vib: .25, tint: .06, hlT: [.04,.0,.04], shT: [.0,-.01,.04], glowP: 1, tex: -.1 } },
+  { id: 'byn_boda', c: 'Bodas y XV', n: 'B&N boda', p: { bw: 1, bwMix: [.36,.52,.12], con: .1, fade: .04, sh: .1, tex: -.1, curve: [[0,.03],[.3,.28],[.7,.75],[1,.98]] } },
+  { id: 'jardin', c: 'Niños', n: 'Jardín feliz', p: { ev: .18, vib: .35, sat: .05, con: .04, sh: .2, temp: .05, tex: -.1 } },
+  { id: 'colacion', c: 'Niños', n: 'Colación', p: { ev: .12, vib: .22, con: .08, clar: .05, sh: .15, hl: -.15, temp: .03 } },
+  { id: 'algodon', c: 'Niños', n: 'Algodón de azúcar', p: { ev: .15, fade: .05, con: -.1, tint: .08, hlT: [.04,.01,.03], shT: [.0,.01,.04], vib: .1 } },
+  { id: 'arcoiris', c: 'Niños', n: 'Arcoíris', p: { vib: .45, sat: .12, con: .1, clar: .08, dh: .05 } },
+  { id: 'recreo', c: 'Niños', n: 'Recreo', p: { ev: .1, vib: .3, temp: .1, con: .06, sh: .15, hlT: [.03,.02,0] } },
+  { id: 'tierno', c: 'Niños', n: 'Tierno', p: { ev: .15, con: -.08, fade: .04, temp: .08, sat: -.05, tex: -.2, clar: -.1 } },
+  { id: 'cine1', c: 'Cinematográfico', n: 'Azul y naranja', p: { con: .25, fade: .03, sat: -.08, shT: [-.06,.02,.07], hlT: [.08,.035,-.05], temp: .03 } },
+  { id: 'cine2', c: 'Cinematográfico', n: 'Noche de cine', p: { ev: -.1, con: .3, sat: -.15, shT: [-.04,.01,.06], hlT: [.04,.03,.0], vig: 30, dh: .1 } },
+  { id: 'cine3', c: 'Cinematográfico', n: 'Verde thriller', p: { con: .22, sat: -.2, shT: [-.03,.04,.02], hlT: [.02,.03,-.02], gam: [1.03,.98,1.03], fade: .03 } },
+  { id: 'cine4', c: 'Cinematográfico', n: 'Desierto', p: { temp: .25, con: .18, sat: -.08, hlT: [.06,.03,-.04], shT: [.03,.0,-.02], fade: .03, dh: .06 } },
+  { id: 'cine5', c: 'Cinematográfico', n: 'Épico', p: { con: .3, clar: .25, dh: .2, sat: -.05, vib: .15, vig: 25, hl: -.25, sh: .15 } },
+  { id: 'cine6', c: 'Cinematográfico', n: 'Drama frío', p: { temp: -.18, con: .25, sat: -.25, shT: [-.03,0,.05], clar: .12, vig: 20 } },
+  { id: 'cine7', c: 'Cinematográfico', n: 'Indie', p: { fade: .07, con: .08, sat: -.12, shT: [0,.03,.04], hlT: [.05,.03,-.02], grain: 15 } },
+  { id: 'cine8', c: 'Cinematográfico', n: 'Anamórfico', p: { con: .2, shT: [-.04,.02,.06], hlT: [.06,.04,-.03], fade: .04, vig: 30, sat: -.05, cHl: -.2 } },
+  { id: 'peli1', c: 'Película', n: 'Kodachrome', p: { con: .2, sat: .15, temp: .06, gam: [.98,1,1.05], hlT: [.03,.02,-.02], grain: 12 } },
+  { id: 'peli2', c: 'Película', n: 'Portra suave', p: { con: -.08, fade: .05, temp: .08, sat: -.06, hlT: [.04,.025,-.01], shT: [0,.02,.03], grain: 15 } },
+  { id: 'peli3', c: 'Película', n: 'Ektar', p: { con: .15, vib: .3, sat: .1, temp: .02, grain: 10 } },
+  { id: 'peli4', c: 'Película', n: 'Fuji verde', p: { con: .1, gam: [1.02,.96,1.0], shT: [-.02,.03,.02], sat: -.05, fade: .03, grain: 14 } },
+  { id: 'peli5', c: 'Película', n: 'Película 800', p: { con: .05, fade: .06, grain: 35, sat: -.1, shT: [0,.02,.04], temp: .05 } },
+  { id: 'peli6', c: 'Película', n: 'Instax', p: { fade: .08, temp: .1, con: .05, shT: [-.02,.03,.03], hlT: [.05,.03,-.02], sat: -.08, vig: 18 } },
+  { id: 'vint1', c: 'Vintage', n: 'Vintage 01', p: { fade: .1, temp: .18, sat: -.2, shT: [.02,.03,-.02], hlT: [.06,.04,-.04], grain: 25, vig: 30 } },
+  { id: 'vint2', c: 'Vintage', n: 'Vintage 02', p: { fade: .08, gam: [.95,1,1.15], sat: -.15, con: .05, hlT: [.05,.05,-.05], grain: 20 } },
+  { id: 'vint3', c: 'Vintage', n: 'Vintage 03', p: { fade: .12, tint: .08, sat: -.2, temp: .1, shT: [.03,0,.03], grain: 22 } },
+  { id: 'vint4', c: 'Vintage', n: 'Años 60', p: { temp: .2, sat: -.1, con: .12, gam: [.97,1,1.12], vig: 25, grain: 18 } },
+  { id: 'vint5', c: 'Vintage', n: 'Años 80', p: { tint: .1, sat: .1, con: .12, shT: [.03,-.02,.06], hlT: [.06,.02,.02], fade: .05 } },
+  { id: 'vint6', c: 'Vintage', n: 'Polaroid gastada', p: { fade: .14, con: -.1, temp: .12, sat: -.25, shT: [-.02,.04,.04], hlT: [.06,.04,-.03], vig: 35, grain: 28 } },
+  { id: 'vint7', c: 'Vintage', n: 'Sepia oscuro', p: { bw: 1, bwMix: [.3,.59,.11], shT: [.06,.02,-.04], hlT: [.09,.05,-.04], con: .15, vig: 35, grain: 25 } },
+  { id: 'pais1', c: 'Paisaje', n: 'Montaña mendocina', p: { temp: .12, con: .15, dh: .2, clar: .15, vib: .2, hl: -.2, sh: .1, skyP: .5 } },
+  { id: 'pais2', c: 'Paisaje', n: 'Cielo azul', p: { dh: .15, vib: .2, hl: -.25, skyP: .8, clar: .1 } },
+  { id: 'pais3', c: 'Paisaje', n: 'Verde intenso', p: { vib: .25, gam: [1.02,.95,1.03], con: .1, clar: .1 } },
+  { id: 'pais4', c: 'Paisaje', n: 'Atardecer andino', p: { temp: .3, tint: .1, con: .15, vib: .2, hlT: [.08,.03,-.03], shT: [.02,-.02,.05], hl: -.2 } },
+  { id: 'pais5', c: 'Paisaje', n: 'Viñedo', p: { temp: .12, vib: .25, con: .12, gam: [1.0,.97,1.05], clar: .12, dh: .1 } },
+  { id: 'pais6', c: 'Paisaje', n: 'Niebla suave', p: { fade: .08, con: -.15, sat: -.15, dh: -.2, temp: -.05 } },
+  { id: 'pais7', c: 'Paisaje', n: 'Nieve', p: { ev: .2, temp: -.12, con: .1, sat: -.1, hl: -.25, clar: .1 } },
+  { id: 'viaje1', c: 'Viaje', n: 'Postal', p: { vib: .3, con: .12, dh: .12, clar: .1, temp: .05 } },
+  { id: 'viaje2', c: 'Viaje', n: 'Verano', p: { ev: .1, temp: .15, vib: .3, con: .08, hlT: [.03,.02,0] } },
+  { id: 'viaje3', c: 'Viaje', n: 'Playa', p: { ev: .15, temp: .05, vib: .3, gam: [1.02,.98,.95], con: .06, dh: .08 } },
+  { id: 'viaje4', c: 'Viaje', n: 'Ciudad cálida', p: { temp: .18, con: .15, clar: .12, sat: -.05, hlT: [.05,.03,-.02] } },
+  { id: 'urb1', c: 'Urbano', n: 'Concreto', p: { sat: -.4, con: .2, clar: .3, tex: .2, dh: .1 } },
+  { id: 'urb2', c: 'Urbano', n: 'Noche neón', p: { tint: .2, temp: -.2, sat: .3, con: .2, shT: [.02,-.02,.08], hlT: [.06,0,.06], dh: .1 } },
+  { id: 'urb3', c: 'Urbano', n: 'Gris urbano', p: { sat: -.55, con: .15, fade: .04, shT: [-.01,0,.03] } },
+  { id: 'urb4', c: 'Urbano', n: 'Ciudad teal', p: { con: .2, shT: [-.05,.02,.06], hlT: [.06,.03,-.04], sat: -.1, clar: .12 } },
+  { id: 'comida1', c: 'Comida', n: 'Apetitoso', p: { temp: .1, vib: .3, con: .1, clar: .1, tex: .15, ev: .08 } },
+  { id: 'comida2', c: 'Comida', n: 'Brunch', p: { ev: .2, temp: .06, vib: .2, con: -.02, sh: .15 } },
+  { id: 'comida3', c: 'Comida', n: 'Rústico', p: { temp: .15, con: .2, sat: -.05, clar: .15, vig: 30, fade: .03 } },
+  { id: 'fut1', c: 'Futurista', n: 'Cian y magenta', p: { tint: .15, temp: -.15, con: .18, shT: [0,.0,.07], hlT: [.06,-.01,.05], sat: .1 } },
+  { id: 'fut2', c: 'Futurista', n: 'Hielo', p: { temp: -.3, sat: -.2, con: .12, ev: .08, shT: [-.02,.01,.05] } },
+  { id: 'fut3', c: 'Futurista', n: 'Cyber', p: { con: .3, sat: .2, gam: [1.05,.95,.85], shT: [.0,.02,.08], hlT: [.07,.0,.05], dh: .15 } },
+  { id: 'bn01', c: 'Blanco y negro', n: 'B&N 01 · Neutro', p: { bw: 1, bwMix: [.3,.59,.11], con: .05 } },
+  { id: 'bn02', c: 'Blanco y negro', n: 'B&N 02 · Alto contraste', p: { bw: 1, bwMix: [.33,.55,.12], con: .45, clar: .15 } },
+  { id: 'bn03', c: 'Blanco y negro', n: 'B&N 03 · Suave', p: { bw: 1, bwMix: [.3,.59,.11], con: -.15, fade: .06 } },
+  { id: 'bn04', c: 'Blanco y negro', n: 'B&N 04 · Filtro rojo', p: { bw: 1, bwMix: [.6,.35,.05], con: .2 } },
+  { id: 'bn05', c: 'Blanco y negro', n: 'B&N 05 · Filtro verde', p: { bw: 1, bwMix: [.2,.7,.1], con: .1 } },
+  { id: 'bn06', c: 'Blanco y negro', n: 'B&N 06 · Filtro azul', p: { bw: 1, bwMix: [.15,.35,.5], con: .15 } },
+  { id: 'bn07', c: 'Blanco y negro', n: 'B&N 07 · Selenio', p: { bw: 1, bwMix: [.3,.59,.11], con: .15, shT: [.0,.0,.04], hlT: [.02,.01,.0] } },
+  { id: 'bn08', c: 'Blanco y negro', n: 'B&N 08 · Cálido', p: { bw: 1, bwMix: [.3,.59,.11], con: .1, shT: [.03,.01,-.02], hlT: [.04,.02,-.02] } },
+  { id: 'bn09', c: 'Blanco y negro', n: 'B&N 09 · Mate', p: { bw: 1, bwMix: [.3,.59,.11], fade: .1, crush: .03, con: .08 } },
+  { id: 'bn10', c: 'Blanco y negro', n: 'B&N 10 · Granulado', p: { bw: 1, bwMix: [.35,.52,.13], con: .3, grain: 35, vig: 30 } },
+  { id: 'crea1', c: 'Creativo', n: 'Duotono azul y naranja', p: { bw: 1, shT: [-.08,.0,.12], hlT: [.12,.05,-.06], con: .15 } },
+  { id: 'crea2', c: 'Creativo', n: 'Duotono violeta', p: { bw: 1, shT: [.05,-.04,.12], hlT: [.1,.03,.08], con: .1 } },
+  { id: 'crea3', c: 'Creativo', n: 'Infrarrojo', p: { bw: 1, bwMix: [-.1,1.25,-.15], con: .25, glowP: 1 } },
+  { id: 'crea4', c: 'Creativo', n: 'Lomo', p: { con: .35, sat: .2, vig: 55, gam: [1.0,.97,1.08] } },
+  { id: 'crea5', c: 'Creativo', n: 'Sueño', p: { ev: .15, con: -.2, fade: .08, glowP: 1, tint: .05, sat: -.05 } },
+  { id: 'crea6', c: 'Creativo', n: 'Cómic', p: { con: .4, sat: .35, clar: .5, tex: .3, dh: .1 } }
 ];
 
+const PCATS = ['Recomendados', 'Retrato', 'Bodas y XV', 'Niños', 'Cinematográfico', 'Película', 'Vintage', 'Paisaje', 'Viaje', 'Urbano', 'Comida', 'Futurista', 'Estilo', 'Blanco y negro', 'Creativo'];
 /* ---------- Estado ---------- */
-const DEF_ADJ = { exposure: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0, temp: 0, tint: 0, vibrance: 0, saturation: 0, clarity: 0, sharpen: 0, denoise: 0 };
-const DEF_FX = { vignette: 0, grain: 0, glow: 0, hdr: 0, tilt: 0, leak: 0, flare: 0, haze: 0 };
+const DEF_ADJ = { exposure: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0, temp: 0, tint: 0, vibrance: 0, saturation: 0, clarity: 0, sharpen: 0, denoise: 0, texture: 0, dehaze: 0, cHl: 0, cLi: 0, cDa: 0, cSh: 0, sRadius: 10, sDetail: 25, sMask: 0, nrColor: 0, ca: 0, lensVig: 0, sky: 0 };
+const DEF_FX = { vignette: 0, grain: 0, glow: 0, hdr: 0, tilt: 0, leak: 0, flare: 0, haze: 0, vigMid: 50, vigRound: 0, vigFeather: 50, vigHl: 0, grainSize: 25, grainRough: 50 };
+const DEF_CG = () => ({ sh: [220, 0, 0], mid: [30, 0, 0], hl: [45, 0, 0], glob: [30, 0, 0], blend: 50, bal: 0 });
+const DEF_CURVES = () => ({ rgb: [[0, 0], [1, 1]], r: [[0, 0], [1, 1]], g: [[0, 0], [1, 1]], b: [[0, 0], [1, 1]] });
+const DEF_CAL = () => ({ shT: 0, rH: 0, rS: 0, gH: 0, gS: 0, bH: 0, bS: 0 });
+const DEF_GEO = () => ({ angle: 0, vert: 0, horiz: 0, dist: 0, aspect: 'orig', zoom: 0, ox: 0, oy: 0 });
 const MIX = [['red', 'Rojo', 0, '#e2453c'], ['orange', 'Naranja', 30, '#ee8a2d'], ['yellow', 'Amarillo', 58, '#e6cf35'], ['green', 'Verde', 115, '#4cae4c'], ['aqua', 'Aguamarina', 180, '#3cc4c4'], ['blue', 'Azul', 225, '#3b6fe0'], ['purple', 'Morado', 270, '#8a4fe0'], ['magenta', 'Magenta', 315, '#d44fb8']];
 const defHSL = () => Object.fromEntries(MIX.map(m => [m[0], [0, 0, 0]]));
 let state = freshState();
@@ -448,11 +646,12 @@ function freshState() {
     bg: { mode: 'none', amt: 60, feather: 30, lens: 135, studio: '#ffffff' },
     maskMode: 'auto', manual: null,
     smile: { pts: [], amt: 50 }, skin: 0, light: 0,
+    cg: DEF_CG(), geo: DEF_GEO(), curves: DEF_CURVES(), cal: DEF_CAL(), spots: [], redeye: [], eyes: { pts: [], donorId: null, dpts: [], size: 110, feather: 50 }, mouth: { pts: [], donorId: null, dpts: [], size: 100, feather: 60 },
     rot: 0, flip: false,
     print: Object.assign({ size: 'a4mitad', orient: 'auto', fit: 'fill', frame: 'none', caption: '', sheet: 'a4', cw: '10', ch: '15' }, (typeof loadPrintPref === 'function' && loadPrintPref()) || {}, { caption: '' })
   };
 }
-let hist = [], redoStack = [];
+let hist = [], redoStack = [], histLabels = [], redoLabels = [];
 let srcFull = null;   // canvas orientado, tamaño de trabajo
 let prevSrc = null;   // canvas orientado a tamaño preview
 let auto = null;      // análisis automático
@@ -487,6 +686,21 @@ function effective(st) {
     vig: st.fx.vignette / 100 + (pr.vig || 0) / 100 * k,
     grain: st.fx.grain / 100 + (pr.grain || 0) / 100 * k,
   };
+  const P = k2 => (pr[k2] || 0) * k;
+  E.tex = (a.texture || 0) / 100 + P('tex'); E.dehaze = (a.dehaze || 0) / 100 + P('dh');
+  E.curve = [(a.cSh || 0) / 100 + P('cSh'), (a.cDa || 0) / 100 + P('cDa'), (a.cLi || 0) / 100 + P('cLi'), (a.cHl || 0) / 100 + P('cHl')];
+  E.midT = (pr.midT || [0, 0, 0]).map(v => v * k);
+  E.cg = st.cg || DEF_CG();
+  const cv = st.curves || DEF_CURVES(), isId = c => c.length === 2 && c[0][0] === 0 && c[0][1] === 0 && c[1][0] === 1 && c[1][1] === 1;
+  const pc = pr.curve; // curva de tonos que trae el perfil (puntos), mezclada con la del usuario
+  E.curveT = (!isId(cv.rgb) || !isId(cv.r) || !isId(cv.g) || !isId(cv.b) || pc) ? ['rgb', 'r', 'g', 'b'].map(ch => curveTable(cv[ch], ch === 'rgb' && pc ? pc : null, k)) : null;
+  const cl = st.cal || DEF_CAL(); E.cal = (cl.rH || cl.rS || cl.gH || cl.gS || cl.bH || cl.bS) ? [[cl.rH, cl.rS], [cl.gH, cl.gS], [cl.bH, cl.bS]] : null; E.calSh = (cl.shT || 0) / 100;
+  E.sRadius = (a.sRadius || 10) / 10; E.sDetail = (a.sDetail == null ? 25 : a.sDetail) / 100; E.sMask = (a.sMask || 0) / 100;
+  E.glowP = P('glowP') * .35; E.whites += P('whitesP');
+  E.nrColor = (a.nrColor || 0) / 100 + P('nr'); E.ca = !!a.ca; E.lensVig = (a.lensVig || 0) / 100; E.sky = (a.sky || 0) / 100 + P('skyP');
+  const f = st.fx; E.vigMid = (f.vigMid == null ? 50 : f.vigMid) / 100; E.vigRound = (f.vigRound || 0) / 100; E.vigFeather = (f.vigFeather == null ? 50 : f.vigFeather) / 100; E.vigHl = (f.vigHl || 0) / 100;
+  E.vig = f.vignette / 100 + (pr.vig || 0) / 100 * k;
+  E.grainSize = (f.grainSize == null ? 25 : f.grainSize) / 100; E.grainRough = (f.grainRough == null ? 50 : f.grainRough) / 100;
   if (st.fx.hdr) { E.sh += st.fx.hdr / 100 * .35; E.hl -= st.fx.hdr / 100 * .4; E.vib += st.fx.hdr / 100 * .15; }
   return E;
 }
@@ -557,8 +771,154 @@ function smileWarp(img, w, h, ptsN, amt) {
   }
 }
 
+
+/* ---------- Retoque por toques: corrector de manchas, ojos rojos y abrir ojos ---------- */
+function ringMean(d, w, h, cx, cy, r0, r1) {
+  let sr = 0, sg = 0, sb = 0, n = 0; const R1 = Math.ceil(r1);
+  for (let y = Math.max(0, Math.floor(cy - R1)); y <= Math.min(h - 1, Math.ceil(cy + R1)); y++) for (let x = Math.max(0, Math.floor(cx - R1)); x <= Math.min(w - 1, Math.ceil(cx + R1)); x++) {
+    const dd = Math.hypot(x - cx, y - cy); if (dd < r0 || dd > r1) continue; const o = (y * w + x) * 4; sr += d[o]; sg += d[o + 1]; sb += d[o + 2]; n++;
+  }
+  return n ? [sr / n, sg / n, sb / n] : [0, 0, 0];
+}
+function pickHealSource(nx, ny, nr) { // busca alrededor la piel/zona más parecida para tapar la mancha
+  const w = prevSrc.width, h = prevSrc.height, long = Math.max(w, h), d = prevSrc.getContext('2d').getImageData(0, 0, w, h).data;
+  const cx = nx * w, cy = ny * h, R = Math.max(2, nr * long);
+  let best = null;
+  for (const dist of [2.3, 3.1]) for (let k = 0; k < 12; k++) {
+    const a = k / 12 * Math.PI * 2, ox = Math.cos(a) * R * dist, oy = Math.sin(a) * R * dist, sx = cx + ox, sy = cy + oy;
+    if (sx - R < 0 || sy - R < 0 || sx + R >= w || sy + R >= h) continue;
+    let ssd = 0, cnt = 0;
+    for (let t = 0; t < 24; t++) {
+      const b = t / 24 * Math.PI * 2, rx = Math.cos(b) * R * 1.15, ry = Math.sin(b) * R * 1.15;
+      const ax = Math.round(cx + rx), ay = Math.round(cy + ry), bx = Math.round(sx + rx), by = Math.round(sy + ry);
+      if (ax < 0 || ay < 0 || ax >= w || ay >= h) continue;
+      const o1 = (ay * w + ax) * 4, o2 = (by * w + bx) * 4; for (let c = 0; c < 3; c++) ssd += (d[o1 + c] - d[o2 + c]) ** 2; cnt++;
+    }
+    let vr = 0; const m = ringMean(d, w, h, sx, sy, 0, R);
+    for (let t = 0; t < 12; t++) { const b = t / 12 * Math.PI * 2, o = (Math.round(sy + Math.sin(b) * R * .5) * w + Math.round(sx + Math.cos(b) * R * .5)) * 4; for (let c = 0; c < 3; c++) vr += (d[o + c] - m[c]) ** 2; }
+    const sc = ssd / Math.max(1, cnt) + vr / 12 * .5 + dist * 20;
+    if (!best || sc < best.sc) best = { sc, ox, oy };
+  }
+  if (!best) best = { ox: R * 2.3, oy: 0 };
+  return { dx: best.ox / long, dy: best.oy / long };
+}
+function healSpots(img, W, H, spots) {
+  const long = Math.max(W, H), d = img.data, src = new Uint8ClampedArray(d);
+  for (const sp of spots) {
+    const cx = sp.x * W, cy = sp.y * H, R = Math.max(1.5, sp.r * long), ox = sp.dx * long, oy = sp.dy * long, R2 = R * 1.35;
+    const mT = ringMean(src, W, H, cx, cy, R, R2), mS = ringMean(src, W, H, cx + ox, cy + oy, R, R2);
+    for (let y = Math.max(0, Math.floor(cy - R2)); y <= Math.min(H - 1, Math.ceil(cy + R2)); y++) for (let x = Math.max(0, Math.floor(cx - R2)); x <= Math.min(W - 1, Math.ceil(cx + R2)); x++) {
+      const dd = Math.hypot(x - cx, y - cy); if (dd > R2) continue;
+      const al = 1 - smooth(R * .7, R2, dd); if (al <= 0) continue;
+      let sx = x + ox, sy = y + oy; sx = Math.max(0, Math.min(W - 1.001, sx)); sy = Math.max(0, Math.min(H - 1.001, sy));
+      const xi = sx | 0, yi = sy | 0, tx = sx - xi, ty = sy - yi, o = (y * W + x) * 4, a0 = (yi * W + xi) * 4, b0 = a0 + 4, c0 = a0 + W * 4, d0 = c0 + 4;
+      for (let c = 0; c < 3; c++) {
+        const v = (src[a0 + c] * (1 - tx) + src[b0 + c] * tx) * (1 - ty) + (src[c0 + c] * (1 - tx) + src[d0 + c] * tx) * ty + (mT[c] - mS[c]);
+        d[o + c] = d[o + c] + (v - d[o + c]) * al;
+      }
+    }
+  }
+}
+function fixRedEye(img, W, H, list) {
+  const long = Math.max(W, H), d = img.data;
+  for (const e of list) {
+    const cx = e.x * W, cy = e.y * H, R = Math.max(2, e.r * long);
+    for (let y = Math.max(0, Math.floor(cy - R)); y <= Math.min(H - 1, Math.ceil(cy + R)); y++) for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(W - 1, Math.ceil(cx + R)); x++) {
+      const dd = Math.hypot(x - cx, y - cy); if (dd > R) continue;
+      const o = (y * W + x) * 4, r = d[o], g = d[o + 1], b = d[o + 2], red = r - (g + b) / 2;
+      if (red < 25 || r < 55) continue;
+      const al = (1 - smooth(R * .6, R, dd)) * Math.min(1, (red - 25) / 40), nv = (g + b) / 2 * .8;
+      d[o] = r + (nv - r) * al; d[o + 1] = g + (g * .85 - g) * al; d[o + 2] = b + (b * .85 - b) * al;
+    }
+  }
+}
+
+function mouthTransplant(img, W, H, mo, dn) { // copia la sonrisa de la otra foto, alineada por las comisuras
+  const T = mo.pts.map(p => ({ x: p.x * W, y: p.y * H })).sort((a, b) => a.x - b.x), D = mo.dpts.map(p => ({ x: p.x * dn.w, y: p.y * dn.h })).sort((a, b) => a.x - b.x);
+  const tvx = T[1].x - T[0].x, tvy = T[1].y - T[0].y, dvx = D[1].x - D[0].x, dvy = D[1].y - D[0].y, td = Math.hypot(tvx, tvy), dd = Math.hypot(dvx, dvy);
+  if (td < 4 || dd < 2) return;
+  const sc = td / dd, th = Math.atan2(tvy, tvx) - Math.atan2(dvy, dvx), c = Math.cos(-th), sn = Math.sin(-th), ang = Math.atan2(tvy, tvx), ca = Math.cos(ang), sa = Math.sin(ang);
+  const Tc = { x: (T[0].x + T[1].x) / 2, y: (T[0].y + T[1].y) / 2 }, Dc = { x: (D[0].x + D[1].x) / 2, y: (D[0].y + D[1].y) / 2 };
+  const A = .68 * td * mo.size / 100, Bb = A * .58, fe = .2 + mo.feather / 100 * .6, out = img.data, orig = new Uint8ClampedArray(out), src = dn.data, DW = dn.w, DH = dn.h;
+  const sample = (qx, qy, ch) => { qx = Math.max(0, Math.min(DW - 1.001, qx)); qy = Math.max(0, Math.min(DH - 1.001, qy)); const xi = qx | 0, yi = qy | 0, tx = qx - xi, ty = qy - yi, a0 = (yi * DW + xi) * 4; return (src[a0 + ch] * (1 - tx) + src[a0 + 4 + ch] * tx) * (1 - ty) + (src[a0 + DW * 4 + ch] * (1 - tx) + src[a0 + DW * 4 + 4 + ch] * tx) * ty; };
+  const R = A * 1.5, x0 = Math.max(0, Math.floor(Tc.x - R)), x1 = Math.min(W - 1, Math.ceil(Tc.x + R)), y0 = Math.max(0, Math.floor(Tc.y - R)), y1 = Math.min(H - 1, Math.ceil(Tc.y + R));
+  const mt = [0, 0, 0], md = [0, 0, 0]; let n = 0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const dx = x - Tc.x, dy = y - Tc.y, nd = Math.hypot((dx * ca + dy * sa) / A, (-dx * sa + dy * ca) / Bb); if (nd < 1 || nd > 1.35) continue;
+    const qx = Dc.x + (c * dx - sn * dy) / sc, qy = Dc.y + (sn * dx + c * dy) / sc, o = (y * W + x) * 4; for (let ch = 0; ch < 3; ch++) { mt[ch] += orig[o + ch]; md[ch] += sample(qx, qy, ch); } n++;
+  }
+  const off = n ? mt.map((v, i) => (v - md[i]) / n * .85) : [0, 0, 0];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const dx = x - Tc.x, dy = y - Tc.y, nd = Math.hypot((dx * ca + dy * sa) / A, (-dx * sa + dy * ca) / Bb); if (nd >= 1) continue;
+    const al = 1 - smooth(1 - fe, 1, nd), qx = Dc.x + (c * dx - sn * dy) / sc, qy = Dc.y + (sn * dx + c * dy) / sc, o = (y * W + x) * 4;
+    for (let ch = 0; ch < 3; ch++) { const v = sample(qx, qy, ch) + off[ch]; out[o + ch] = orig[o + ch] + (v - orig[o + ch]) * al; }
+  }
+}
+const donorCache = {};
+async function loadDonor(id) {
+  if (!id) return null; if (donorCache[id]) return donorCache[id];
+  const p = photos.find(x => x.id === id); if (!p) return null;
+  const im = await decodeAny(p.file), st = normState(p.state);
+  const S = makeSources(im, st.rot, st.flip, st.geo), c = S.full;
+  donorCache[id] = { w: c.width, h: c.height, data: c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, prev: S.prev };
+  return donorCache[id];
+}
+function eyeTransplant(img, W, H, eyes, dn) { // copia los ojos abiertos de la otra foto, alineados y con el color ajustado
+  const T = eyes.pts.map(p => ({ x: p.x * W, y: p.y * H })).sort((a, b) => a.x - b.x);
+  const Dp = eyes.dpts.map(p => ({ x: p.x * dn.w, y: p.y * dn.h })).sort((a, b) => a.x - b.x);
+  const tvx = T[1].x - T[0].x, tvy = T[1].y - T[0].y, dvx = Dp[1].x - Dp[0].x, dvy = Dp[1].y - Dp[0].y, td = Math.hypot(tvx, tvy), dd = Math.hypot(dvx, dvy);
+  if (td < 4 || dd < 2) return;
+  const sc = td / dd, th = Math.atan2(tvy, tvx) - Math.atan2(dvy, dvx), c = Math.cos(-th), sn = Math.sin(-th);
+  const ang = Math.atan2(tvy, tvx), ca = Math.cos(ang), sa = Math.sin(ang);
+  const A = .29 * td * eyes.size / 100, Bb = A * .6, fe = .2 + eyes.feather / 100 * .6;
+  const out = img.data, orig = new Uint8ClampedArray(out), src = dn.data, DW = dn.w, DH = dn.h;
+  const sample = (qx, qy, ch) => { qx = Math.max(0, Math.min(DW - 1.001, qx)); qy = Math.max(0, Math.min(DH - 1.001, qy)); const xi = qx | 0, yi = qy | 0, tx = qx - xi, ty = qy - yi, a0 = (yi * DW + xi) * 4; return (src[a0 + ch] * (1 - tx) + src[a0 + 4 + ch] * tx) * (1 - ty) + (src[a0 + DW * 4 + ch] * (1 - tx) + src[a0 + DW * 4 + 4 + ch] * tx) * ty; };
+  for (let k = 0; k < 2; k++) {
+    const Tk = T[k], Dk = Dp[k], R = A * 1.6;
+    const x0 = Math.max(0, Math.floor(Tk.x - R)), x1 = Math.min(W - 1, Math.ceil(Tk.x + R)), y0 = Math.max(0, Math.floor(Tk.y - R)), y1 = Math.min(H - 1, Math.ceil(Tk.y + R));
+    const mt = [0, 0, 0], md = [0, 0, 0]; let n = 0;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { // anillo alrededor del ojo para igualar la luz y el color
+      const dx = x - Tk.x, dy = y - Tk.y, ex = (dx * ca + dy * sa) / A, ey = (-dx * sa + dy * ca) / Bb, nd = Math.hypot(ex, ey);
+      if (nd < 1 || nd > 1.45) continue;
+      const qx = Dk.x + (c * dx - sn * dy) / sc, qy = Dk.y + (sn * dx + c * dy) / sc, o = (y * W + x) * 4;
+      for (let ch = 0; ch < 3; ch++) { mt[ch] += orig[o + ch]; md[ch] += sample(qx, qy, ch); } n++;
+    }
+    const off = n ? mt.map((v, i) => (v - md[i]) / n * .85) : [0, 0, 0];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const dx = x - Tk.x, dy = y - Tk.y, ex = (dx * ca + dy * sa) / A, ey = (-dx * sa + dy * ca) / Bb, nd = Math.hypot(ex, ey);
+      if (nd >= 1) continue;
+      const al = 1 - smooth(1 - fe, 1, nd), qx = Dk.x + (c * dx - sn * dy) / sc, qy = Dk.y + (sn * dx + c * dy) / sc, o = (y * W + x) * 4;
+      for (let ch = 0; ch < 3; ch++) { const v = sample(qx, qy, ch) + off[ch]; out[o + ch] = orig[o + ch] + (v - orig[o + ch]) * al; }
+    }
+  }
+}
+
+
+/* ---------- Curva de tonos (puntos, interpolación suave sin oscilaciones) ---------- */
+function curveFn(pts) {
+  const P = pts.slice().sort((a, b) => a[0] - b[0]), n = P.length;
+  if (n < 2) return x => x;
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / Math.max(1e-6, xs[i + 1] - xs[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) { if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / d[i], b = m[i + 1] / d[i], t = a * a + b * b; if (t > 9) { const k = 3 / Math.sqrt(t); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; } }
+  return x => {
+    if (x <= xs[0]) return ys[0]; if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (i < n - 2 && x > xs[i + 1]) i++;
+    const hh = xs[i + 1] - xs[i], t = (x - xs[i]) / hh, t2 = t * t, t3 = t2 * t;
+    return clamp01((2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * hh * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * hh * m[i + 1]);
+  };
+}
+function curveTable(pts, presetPts, k) {
+  const f = curveFn(pts), g = presetPts ? curveFn(presetPts) : null, T = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) { let v = i / 1023; if (g) v = v + (g(v) - v) * k; T[i] = f(v); }
+  return T;
+}
+const CURVE_PRESETS = { lineal: [[0, 0], [1, 1]], medio: [[0, 0], [.25, .21], [.75, .79], [1, 1]], fuerte: [[0, 0], [.25, .17], [.75, .84], [1, 1]], mate: [[0, .08], [.25, .25], [.75, .76], [1, .96]], suave: [[0, .03], [.5, .53], [1, .98]] };
+
 /* ---------- Etapa de color ---------- */
-function buildLUT(E, gam) {
+function buildLUT(E, gam, ch) {
   const N = 2048, lut = new Float32Array(N);
   const c = E.con * .9, e = c >= 0 ? 1 + c * 1.5 : 1 / (1 - c * 1.2);
   for (let k = 0; k < N; k++) {
@@ -569,7 +929,12 @@ function buildLUT(E, gam) {
     if (E.whites) v = clamp01(v * (1 + E.whites * .22 * v * v));
     if (E.blacks) v = clamp01(v + E.blacks * .15 * Math.pow(1 - v, 4));
     if (c) v = v < .5 ? .5 * Math.pow(2 * v, e) : 1 - .5 * Math.pow(2 - 2 * v, e);
+    if (E.curve && (E.curve[0] || E.curve[1] || E.curve[2] || E.curve[3])) {
+      const env = Math.min(1, v * 6, (1 - v) * 6);
+      v = clamp01(v + (E.curve[0] * Math.exp(-(((v - .12) / .12) ** 2)) + E.curve[1] * Math.exp(-(((v - .37) / .13) ** 2)) + E.curve[2] * Math.exp(-(((v - .63) / .13) ** 2)) + E.curve[3] * Math.exp(-(((v - .88) / .12) ** 2))) * .14 * (.35 + .65 * env));
+    }
     v = E.fade + v * (1 - E.fade - E.crush);
+    if (E.curveT) { v = E.curveT[0][(clamp01(v) * 1023) | 0]; if (ch) v = E.curveT[ch][(clamp01(v) * 1023) | 0]; }
     lut[k] = v;
   }
   return lut;
@@ -581,6 +946,21 @@ function colorStage(R, G, B, w, h, E) {
   const mR = sc * E.wb[0] * tR * sq, mG = sc * E.wb[1] * tG * sq, mB = sc * E.wb[2] * tB * sq, lo = E.lo;
   for (let i = 0; i < n; i++) {
     R[i] = (R[i] - lo) * mR; G[i] = (G[i] - lo) * mG; B[i] = (B[i] - lo) * mB;
+  }
+  if (E.dehaze) { // quitar (o agregar) neblina con canal oscuro
+    const D = new Float32Array(n); for (let i = 0; i < n; i++) D[i] = Math.min(R[i], G[i], B[i]);
+    const V = blurBig(D, w, h, long * .02), A = .96;
+    if (E.dehaze > 0) {
+      const kk = Math.min(.92, E.dehaze * .95);
+      for (let i = 0; i < n; i++) { const t = Math.max(.3, 1 - kk * clamp01(V[i] / A)); R[i] = (R[i] - A * (1 - t)) / t; G[i] = (G[i] - A * (1 - t)) / t; B[i] = (B[i] - A * (1 - t)) / t; }
+    } else {
+      const kk = -E.dehaze * .45;
+      for (let i = 0; i < n; i++) { R[i] += (A - R[i]) * kk; G[i] += (A - G[i]) * kk; B[i] += (A - B[i]) * kk; }
+    }
+  }
+  if (E.tex) { // textura: detalle fino sin tocar los bordes grandes
+    const L0 = lumOf(R, G, B), Ls = gblur(L0, w, h, Math.max(.8, long / 1600)), Lm = blurBig(L0, w, h, long * .004), kk = E.tex * 1.6;
+    for (let i = 0; i < n; i++) { const d0 = (Ls[i] - Lm[i]) * kk; R[i] += d0; G[i] += d0; B[i] += d0; }
   }
   if (E.sh || E.hl || E.clar) {
     const L = lumOf(R, G, B);
@@ -600,10 +980,15 @@ function colorStage(R, G, B, w, h, E) {
       R[i] = R[i] * g + d; G[i] = G[i] * g + d; B[i] = B[i] * g + d;
     }
   }
-  const lr = buildLUT(E, E.gam[0]), lg = (E.gam[1] === E.gam[0]) ? lr : buildLUT(E, E.gam[1]), lb = (E.gam[2] === E.gam[0]) ? lr : buildLUT(E, E.gam[2]);
+  const sepC = !!E.curveT, lr = buildLUT(E, E.gam[0], sepC ? 1 : 0), lg = (!sepC && E.gam[1] === E.gam[0]) ? lr : buildLUT(E, E.gam[1], sepC ? 2 : 0), lb = (!sepC && E.gam[2] === E.gam[0]) ? lr : buildLUT(E, E.gam[2], sepC ? 3 : 0);
   const sat = 1 + E.sat, vib = E.vib, bw = E.bw, bm = E.bwMix, sT = E.shT, hT = E.hlT;
   const hasSplit = sT.some(v => v) || hT.some(v => v);
-  const HS = E.hsl ? MIX.map(m => E.hsl[m[0]] || [0, 0, 0]) : null, HC = MIX.map(m => m[2]);
+  const HS = E.hsl ? MIX.map(m => E.hsl[m[0]] || [0, 0, 0]) : null, HC = MIX.map(m => m[2]), CAL = E.cal, CSH = E.calSh;
+  const hueVec = (hd, sv) => { const hh = ((hd % 360) + 360) % 360 / 60, c0 = 1, x0 = 1 - Math.abs(hh % 2 - 1), sec = hh | 0; const rgb = [[c0, x0, 0], [x0, c0, 0], [0, c0, x0], [0, x0, c0], [x0, 0, c0], [c0, 0, x0]][sec % 6]; const av = (rgb[0] + rgb[1] + rgb[2]) / 3; return rgb.map(q => (q - av) * sv / 100 * .32); };
+  const CG = E.cg, cgOn = CG && [CG.sh, CG.mid, CG.hl, CG.glob].some(z => z[1] || z[2]);
+  const cS = cgOn ? hueVec(CG.sh[0], CG.sh[1]) : null, cM = cgOn ? hueVec(CG.mid[0], CG.mid[1]) : null, cH = cgOn ? hueVec(CG.hl[0], CG.hl[1]) : null, cGl = cgOn ? hueVec(CG.glob[0], CG.glob[1]) : null;
+  const cgL = cgOn ? [CG.sh[2], CG.mid[2], CG.hl[2], CG.glob[2]].map(v => v / 100 * .12) : null, cgBal = cgOn ? CG.bal / 100 * .3 : 0, cgEx = cgOn ? 2.6 - (CG.blend / 100) * 1.8 : 2;
+  const mT = E.midT, hasMid = mT && mT.some(v => v);
   for (let i = 0; i < n; i++) {
     let ir = (R[i] * 1023.5) | 0, ig = (G[i] * 1023.5) | 0, ib = (B[i] * 1023.5) | 0;
     let r = lr[ir < 0 ? 0 : ir > 2047 ? 2047 : ir], g = lg[ig < 0 ? 0 : ig > 2047 ? 2047 : ig], b = lb[ib < 0 ? 0 : ib > 2047 ? 2047 : ib];
@@ -613,6 +998,20 @@ function colorStage(R, G, B, w, h, E) {
       const f = sat * (1 + vib * (1 - (mx - mn)) * (vib > 0 ? 1.3 : 1));
       r = L + (r - L) * f; g = L + (g - L) * f; b = L + (b - L) * f;
     }
+    if (CAL) { // calibración de primarios (rojo, verde, azul)
+      const mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b), d = mx - mn;
+      if (d > .015) {
+        let hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; if (hh < 0) hh += 360;
+        let dH = 0, dS = 0;
+        for (let k = 0; k < 3; k++) { let dd = Math.abs(hh - k * 120); if (dd > 180) dd = 360 - dd; if (dd < 80) { const wg = Math.cos(dd / 80 * 1.5708) ** 2; dH += wg * CAL[k][0]; dS += wg * CAL[k][1]; } }
+        if (dH || dS) {
+          const l = (mx + mn) / 2; let sl = d / (1 - Math.abs(2 * l - 1) + 1e-6); const h2 = (hh + dH * .25 + 360) % 360; sl = clamp01(sl * (1 + dS / 100 * .8));
+          const c = (1 - Math.abs(2 * l - 1)) * sl, xx = c * (1 - Math.abs((h2 / 60) % 2 - 1)), m0 = l - c / 2, sec = (h2 / 60) | 0;
+          r = [c, xx, 0, 0, xx, c][sec] + m0; g = [xx, c, c, xx, 0, 0][sec] + m0; b = [0, 0, xx, c, c, xx][sec] + m0;
+        }
+      }
+    }
+    if (CSH) { const l = clamp01(L), ws = (1 - l) * (1 - l); g -= CSH * .06 * ws; r += CSH * .03 * ws; b += CSH * .03 * ws; }
     if (HS) { // mezcla de colores: tono / saturación / luminancia por color
       const mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b), d = mx - mn;
       if (d > .015) {
@@ -636,9 +1035,14 @@ function colorStage(R, G, B, w, h, E) {
       const y = r * bm[0] + g * bm[1] + b * bm[2];
       r += (y - r) * bw; g += (y - g) * bw; b += (y - b) * bw; L = y;
     }
-    if (hasSplit) {
-      const l = clamp01(L), ws = (1 - l) * (1 - l), wh = l * l;
-      r += sT[0] * ws + hT[0] * wh; g += sT[1] * ws + hT[1] * wh; b += sT[2] * ws + hT[2] * wh;
+    if (hasSplit || hasMid) {
+      const l = clamp01(L), ws = (1 - l) * (1 - l), wh = l * l, wm = Math.max(0, 1 - ws - wh);
+      r += sT[0] * ws + hT[0] * wh + (hasMid ? mT[0] * wm : 0); g += sT[1] * ws + hT[1] * wh + (hasMid ? mT[1] * wm : 0); b += sT[2] * ws + hT[2] * wh + (hasMid ? mT[2] * wm : 0);
+    }
+    if (cgOn) {
+      const l = clamp01(L - cgBal), ws = Math.pow(1 - l, cgEx), wh = Math.pow(l, cgEx), wm = Math.max(0, 1 - ws - wh);
+      const lum = cgL[0] * ws + cgL[1] * wm + cgL[2] * wh + cgL[3];
+      r += cS[0] * ws + cM[0] * wm + cH[0] * wh + cGl[0] + lum; g += cS[1] * ws + cM[1] * wm + cH[1] * wh + cGl[1] + lum; b += cS[2] * ws + cM[2] * wm + cH[2] * wh + cGl[2] + lum;
     }
     R[i] = r; G[i] = g; B[i] = b;
   }
@@ -762,8 +1166,8 @@ function lightStage(R, G, B, n, m, amt) {
 /* ---------- Efectos ---------- */
 function fxStage(R, G, B, w, h, E, m) {
   const fx = state.fx, n = w * h, long = Math.max(w, h);
-  if (fx.glow) {
-    const a = fx.glow / 100, s = long * .012;
+  if (fx.glow || E.glowP) {
+    const a = Math.min(1, fx.glow / 100 + (E.glowP || 0)), s = long * .012;
     const bl = [blurBig(R, w, h, s), blurBig(G, w, h, s), blurBig(B, w, h, s)];
     const chs = [R, G, B];
     for (let c = 0; c < 3; c++) { const P = chs[c], Q = bl[c]; for (let i = 0; i < n; i++) { const x = clamp01(P[i]), y = clamp01(Q[i]) * .85; const sc = 1 - (1 - x) * (1 - y); P[i] = x + (sc - x) * a * .7; } }
@@ -803,25 +1207,75 @@ function fxStage(R, G, B, w, h, E, m) {
       R[i] = 1 - (1 - R[i]) * (1 - Math.min(1, kr)); G[i] = 1 - (1 - G[i]) * (1 - Math.min(1, kg)); B[i] = 1 - (1 - B[i]) * (1 - Math.min(1, kb));
     }
   }
-  if (E.sharp > 0) {
-    const L = lumOf(R, G, B), Lb = gblur(L, w, h, Math.max(1, long / 1400)), k = E.sharp * 1.3;
-    const skin = state.skin / 100;
-    for (let i = 0; i < n; i++) { let d = (L[i] - Lb[i]) * k; if (skin && m) d *= 1 - m[i] * skin * .8; R[i] += d; G[i] += d; B[i] += d; }
-  }
-  if (E.vig > 0) {
-    const a = Math.min(1, E.vig);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const dx = (x / w - .5) * 2, dy = (y / h - .5) * 2, r = Math.sqrt(dx * dx * .85 + dy * dy * .85);
-      const k = 1 - a * .65 * smooth(.45, 1.35, r), i = y * w + x; R[i] *= k; G[i] *= k; B[i] *= k;
+  if (E.nrColor > 0) { // reducción de ruido de color: suaviza solo el color, no el detalle
+    const L = lumOf(R, G, B), Cr = new Float32Array(n), Cb = new Float32Array(n);
+    for (let i = 0; i < n; i++) { Cr[i] = R[i] - L[i]; Cb[i] = B[i] - L[i]; }
+    const sg = long * .003 * (.5 + E.nrColor * 2.5), Cr2 = blurBig(Cr, w, h, sg), Cb2 = blurBig(Cb, w, h, sg), k = Math.min(1, E.nrColor * 1.3);
+    for (let i = 0; i < n; i++) {
+      const cr = Cr[i] + (Cr2[i] - Cr[i]) * k, cb = Cb[i] + (Cb2[i] - Cb[i]) * k, l = L[i];
+      R[i] = l + cr; B[i] = l + cb; G[i] = (l - .299 * R[i] - .114 * B[i]) / .587;
     }
   }
-  if (E.grain > 0) {
-    const a = Math.min(1, E.grain) * .09, gs = Math.max(1, Math.round(long / 1300));
+  if (E.ca) { // quitar aberración cromática: bordes violetas/verdes
+    const L = lumOf(R, G, B), Lb = gblur(L, w, h, Math.max(1.2, long / 900));
+    for (let i = 0; i < n; i++) {
+      const e = Math.min(1, Math.abs(L[i] - Lb[i]) * 12); if (e < .15) continue;
+      const r = R[i], g = G[i], b = B[i], purple = r > g && b > g && b > .2, green = g > r + .03 && g > b + .03;
+      if (purple || green) { const l = L[i], k = .75 * e; R[i] = r + (l - r) * k; G[i] = g + (l - g) * k; B[i] = b + (l - b) * k; }
+    }
+  }
+  if (E.lensVig) { // corrección de viñeta del lente
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const gx = (x / gs) | 0, gy = (y / gs) | 0;
-      let s = (gx * 374761393 + gy * 668265263) | 0; s = (s ^ (s >>> 13)) * 1274126177 | 0; s ^= s >>> 16;
-      const nz = ((s & 1023) / 1023 - .5) * 2, i = y * w + x, L = clamp01(.299 * R[i] + .587 * G[i] + .114 * B[i]);
-      const d = nz * a * (.4 + 2.4 * L * (1 - L)); R[i] += d; G[i] += d; B[i] += d;
+      const dx = (x / w - .5) * 2, dy = (y / h - .5) * 2, r2 = (dx * dx + dy * dy) / 2, k = 1 + E.lensVig * .55 * r2, i = y * w + x; R[i] *= k; G[i] *= k; B[i] *= k;
+    }
+  }
+  if (E.sky) { // realzar cielo
+    const S = new Float32Array(n);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, r = R[i], g = G[i], b = B[i], top = 1 - smooth(.35, .8, y / h);
+      const blue = b > r + .04 && b >= g - .02 ? Math.min(1, (b - r) * 6) : 0, bright = r > .78 && g > .78 && b > .8 && y < h * .45 ? .5 : 0;
+      S[i] = Math.max(blue, bright) * top * (m ? 1 - m[i] : 1);
+    }
+    const Sm = blurBig(S, w, h, long * .01), a = E.sky;
+    for (let i = 0; i < n; i++) {
+      const k = Sm[i] * a; if (k < .01) continue;
+      const L = .299 * R[i] + .587 * G[i] + .114 * B[i], f = 1 + .7 * k;
+      R[i] = (L + (R[i] - L) * f) * (1 - .22 * k); G[i] = (L + (G[i] - L) * f) * (1 - .18 * k); B[i] = (L + (B[i] - L) * f) * (1 - .1 * k);
+    }
+  }
+  if (E.sharp > 0) {
+    const L = lumOf(R, G, B), sig = Math.max(.6, E.sRadius * long / 1400), Lb = gblur(L, w, h, sig), k = E.sharp * 1.3 * (.6 + E.sDetail * 1.2);
+    const skin = state.skin / 100;
+    let Mk = null;
+    if (E.sMask > 0) { // máscara: enfocar solo los bordes
+      const Lg = gblur(L, w, h, Math.max(1, long / 700)); Mk = new Float32Array(n);
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, gx = Lg[i + 1] - Lg[i - 1], gy = Lg[i + w] - Lg[i - w]; Mk[i] = smooth(E.sMask * .03, E.sMask * .03 + .02, Math.hypot(gx, gy)); }
+    }
+    for (let i = 0; i < n; i++) { let d = (L[i] - Lb[i]) * k; if (skin && m) d *= 1 - m[i] * skin * .8; if (Mk) d *= Mk[i]; R[i] += d; G[i] += d; B[i] += d; }
+  }
+  if (E.vig) { // viñeta con punto medio, redondez, desvanecer e iluminaciones
+    const a = Math.max(-1, Math.min(1, E.vig)), r0 = .25 + E.vigMid * .75, fw = .08 + E.vigFeather * 1.1, rd = E.vigRound, ar = w / h;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let dx = (x / w - .5) * 2, dy = (y / h - .5) * 2;
+      if (rd > 0) { if (ar > 1) dx *= 1 + (ar - 1) * rd; else dy *= 1 + (1 / ar - 1) * rd; } else if (rd < 0) { dx *= 1 + rd * .4; dy *= 1 + rd * .4; }
+      const r = Math.sqrt(dx * dx + dy * dy) / Math.SQRT2 * 1.15, t = smooth(r0 - fw * .5, r0 + fw * .5, r), i = y * w + x;
+      if (a > 0) {
+        let k = a * .75 * t; if (E.vigHl) { const L = clamp01(.299 * R[i] + .587 * G[i] + .114 * B[i]); k *= 1 - E.vigHl * smooth(.6, .95, L); }
+        R[i] *= 1 - k; G[i] *= 1 - k; B[i] *= 1 - k;
+      } else { const k = -a * .8 * t; R[i] += (1 - R[i]) * k; G[i] += (1 - G[i]) * k; B[i] += (1 - B[i]) * k; }
+    }
+  }
+  if (E.grain > 0) { // grano con tamaño y aspereza
+    const a = Math.min(1, E.grain) * .09, gs = Math.max(1, (long / 1300) * (.6 + E.grainSize * 3.4)), rough = E.grainRough;
+    const hsh = (X, Y) => { let q = (X * 374761393 + Y * 668265263) | 0; q = (q ^ (q >>> 13)) * 1274126177 | 0; q ^= q >>> 16; return ((q & 1023) / 1023 - .5) * 2; };
+    for (let y = 0; y < h; y++) {
+      const fy = y / gs, y0 = Math.floor(fy), ty = fy - y0;
+      for (let x = 0; x < w; x++) {
+        const fx2 = x / gs, x0 = Math.floor(fx2), tx = fx2 - x0;
+        const sm = (hsh(x0, y0) * (1 - tx) + hsh(x0 + 1, y0) * tx) * (1 - ty) + (hsh(x0, y0 + 1) * (1 - tx) + hsh(x0 + 1, y0 + 1) * tx) * ty;
+        const nz = sm * (1 - rough) + hsh(x, y) * rough * .8, i = y * w + x, L = clamp01(.299 * R[i] + .587 * G[i] + .114 * B[i]);
+        const d = nz * a * (.4 + 2.4 * L * (1 - L)); R[i] += d; G[i] += d; B[i] += d;
+      }
     }
   }
 }
@@ -833,6 +1287,10 @@ function render(source, W, H) {
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, 0, 0, W, H);
   const img = ctx.getImageData(0, 0, W, H), d = img.data, n = W * H;
+  if (state.spots && state.spots.length) healSpots(img, W, H, state.spots);
+  if (state.redeye && state.redeye.length) fixRedEye(img, W, H, state.redeye);
+  if (state.eyes && state.eyes.pts.length === 2 && state.eyes.dpts.length === 2 && donorCache[state.eyes.donorId]) eyeTransplant(img, W, H, state.eyes, donorCache[state.eyes.donorId]);
+  if (state.mouth && state.mouth.pts.length === 2 && state.mouth.dpts.length === 2 && donorCache[state.mouth.donorId]) mouthTransplant(img, W, H, state.mouth, donorCache[state.mouth.donorId]);
   if (state.smile.pts.length === 2) smileWarp(img, W, H, state.smile.pts, state.smile.amt / 100);
   const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n);
   for (let i = 0, j = 0; i < n; i++, j += 4) { R[i] = d[j] / 255; G[i] = d[j + 1] / 255; B[i] = d[j + 2] / 255; }
@@ -860,21 +1318,56 @@ function render(source, W, H) {
 
 /* ---------- Carga de imagen y orientación ---------- */
 function fitSize(w, h, max) { const s = Math.min(1, max / Math.max(w, h)); return [Math.round(w * s), Math.round(h * s)]; }
-function makeSources(im, rot, flip) {
+const ASPECTS = { orig: null, '1x1': 1, '4x5': 4 / 5, '5x4': 5 / 4, '2x3': 2 / 3, '3x2': 3 / 2, '3x4': 3 / 4, '4x3': 4 / 3, '5x7': 5 / 7, '7x5': 7 / 5, '9x16': 9 / 16, '16x9': 16 / 9, a4: 210 / 297, a4h: 297 / 210 };
+function geoActive(g) { return g && (g.angle || g.vert || g.horiz || g.dist); }
+function warpCanvas(src, g) { // enderezar, perspectiva y distorsión (con relleno automático sin bordes)
+  const w = src.width, h = src.height, sd = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const out = document.createElement('canvas'); out.width = w; out.height = h;
+  const ox = out.getContext('2d'), od = ox.createImageData(w, h), D = od.data;
+  const th = g.angle * Math.PI / 180, ct = Math.cos(th), st = Math.sin(th);
+  const fill = Math.max((w * Math.abs(ct) + h * Math.abs(st)) / w, (w * Math.abs(st) + h * Math.abs(ct)) / h);
+  const kv = g.vert / 100 * .45, kh = g.horiz / 100 * .45, kd = g.dist / 100 * .25;
+  const z = fill * (1 + Math.abs(kv) * .5 + Math.abs(kh) * .5 + Math.max(0, -kd) * .6), cx = w / 2, cy = h / 2, nm = Math.max(w, h) / 2;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let u = (x - cx) / z, v = (y - cy) / z;
+    let ru = u * ct + v * st, rv = -u * st + v * ct;
+    if (kd) { const r2 = (ru * ru + rv * rv) / (nm * nm), f = 1 + kd * r2; ru *= f; rv *= f; }
+    if (kv) { const f = 1 + kv * (rv / (h / 2)); ru /= f; }
+    if (kh) { const f = 1 + kh * (ru / (w / 2)); rv /= f; }
+    let sx = ru + cx, sy = rv + cy; sx = sx < 0 ? 0 : sx > w - 1.001 ? w - 1.001 : sx; sy = sy < 0 ? 0 : sy > h - 1.001 ? h - 1.001 : sy;
+    const xi = sx | 0, yi = sy | 0, tx = sx - xi, ty = sy - yi, o = (y * w + x) * 4, a0 = (yi * w + xi) * 4, b0 = a0 + 4, c0 = a0 + w * 4, d0 = c0 + 4;
+    for (let k = 0; k < 3; k++) D[o + k] = (sd[a0 + k] * (1 - tx) + sd[b0 + k] * tx) * (1 - ty) + (sd[c0 + k] * (1 - tx) + sd[d0 + k] * tx) * ty;
+    D[o + 3] = 255;
+  }
+  ox.putImageData(od, 0, 0); return out;
+}
+function cropCanvas(src, g) {
+  const w = src.width, h = src.height, ar = ASPECTS[g.aspect] || (w / h), zm = 1 + (g.zoom || 0) / 100 * 1.5;
+  let cw = w, ch = w / ar; if (ch > h) { ch = h; cw = h * ar; } cw /= zm; ch /= zm;
+  if (Math.round(cw) === w && Math.round(ch) === h) return src;
+  const sx = (w - cw) / 2 * (1 + (g.ox || 0) / 100), sy = (h - ch) / 2 * (1 + (g.oy || 0) / 100);
+  const out = document.createElement('canvas'); out.width = Math.max(1, Math.round(cw)); out.height = Math.max(1, Math.round(ch));
+  const x = out.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, sx, sy, cw, ch, 0, 0, out.width, out.height); return out;
+}
+function makeSources(im, rot, flip, geo, previewOnly) {
   const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
-  let [w, h] = fitSize(iw, ih, EXPORT_MAX);
+  let [w, h] = fitSize(iw, ih, previewOnly ? PREVIEW_MAX : EXPORT_MAX);
   const sw = rot % 180 ? h : w, sh = rot % 180 ? w : h;
-  const full = document.createElement('canvas'); full.width = sw; full.height = sh;
+  let full = document.createElement('canvas'); full.width = sw; full.height = sh;
   const c = full.getContext('2d'); c.imageSmoothingQuality = 'high';
   c.translate(sw / 2, sh / 2); c.rotate(rot * Math.PI / 180); if (flip) c.scale(-1, 1);
   c.drawImage(im, -w / 2, -h / 2, w, h);
-  const [pw, ph] = fitSize(sw, sh, PREVIEW_MAX);
+  if (geo) { if (geoActive(geo)) full = warpCanvas(full, geo); full = cropCanvas(full, geo); }
+  const [pw, ph] = fitSize(full.width, full.height, PREVIEW_MAX);
   const prev = document.createElement('canvas'); prev.width = pw; prev.height = ph;
   const p = prev.getContext('2d', { willReadFrequently: true }); p.imageSmoothingQuality = 'high'; p.drawImage(full, 0, 0, pw, ph);
-  return { full, prev, auto: analyze(prev) };
+  return { full: previewOnly ? null : full, prev, auto: analyze(prev) };
 }
+function buildSourcesFast() { const S = makeSources(imgEl, state.rot, state.flip, state.geo, true); prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {}; srcStale = true; }
+let srcStale = false;
 function buildSources() {
-  const S = makeSources(imgEl, state.rot, state.flip);
+  srcStale = false;
+  const S = makeSources(imgEl, state.rot, state.flip, state.geo);
   srcFull = S.full; prevSrc = S.prev; auto = S.auto;
   maskBase = null; maskCache = {};
   thumbsDirty = true;
@@ -1067,13 +1560,17 @@ function doRender() {
   if (needsMask() && !maskBase) ensureMask();
   const [w, h] = pendFast ? fitSize(prevSrc.width, prevSrc.height, FAST_MAX) : [prevSrc.width, prevSrc.height];
   lastOut = render(prevSrc, w, h); lastFull = !pendFast;
-  if (lastFull) schedThumb();
+  if (lastFull) { schedThumb(); renderNavigator(); }
   drawView(lastOut);
   if (curTab === 'print') updatePrintPreview();
 }
 let histOn = true;
 function drawHisto(c) {
-  const H = $('#histo'); if (!H) return; H.style.display = histOn && prevSrc ? 'block' : 'none'; if (!histOn) return;
+  const H2 = $('#histo2'); if (H2) drawHistoTo(H2, c);
+  const H = $('#histo'); if (!H) return; H.style.display = histOn && prevSrc && !isDesk() ? 'block' : 'none'; if (!histOn || isDesk()) return;
+  drawHistoTo(H, c);
+}
+function drawHistoTo(H, c) {
   const sw = Math.min(c.width, 320), sh = Math.round(c.height * sw / c.width);
   const t = document.createElement('canvas'); t.width = sw; t.height = sh; t.getContext('2d').drawImage(c, 0, 0, sw, sh);
   const d = t.getContext('2d').getImageData(0, 0, sw, sh).data, hr = new Float32Array(64), hg = new Float32Array(64), hb = new Float32Array(64);
@@ -1093,14 +1590,30 @@ function drawView(c) {
   if (lastFull) drawHisto(c);
   const v = $('#view'); if (v.width !== prevSrc.width || v.height !== prevSrc.height) { v.width = prevSrc.width; v.height = prevSrc.height; }
   const x = v.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, v.width, v.height);
+  if (compareSplit && typeof compareSplit !== 'undefined') { // antes | después lado a lado
+    const sx = Math.round(v.width * splitX); x.save(); x.beginPath(); x.rect(0, 0, sx, v.height); x.clip(); x.drawImage(prevSrc, 0, 0, v.width, v.height); x.restore();
+    x.fillStyle = '#fff'; x.fillRect(sx - 1, 0, 2, v.height); x.beginPath(); x.arc(sx, v.height / 2, Math.max(10, v.width / 70), 0, 7); x.fill();
+    x.font = `600 ${Math.max(12, v.width / 45)}px Inter, sans-serif`; x.fillStyle = 'rgba(0,0,0,.55)'; const fs = Math.max(12, v.width / 45);
+    x.fillRect(8, 8, fs * 4.2, fs * 1.6); x.fillRect(v.width - fs * 5.6 - 8, 8, fs * 5.6, fs * 1.6); x.fillStyle = '#fff'; x.fillText('Antes', 8 + fs * .5, 8 + fs * 1.15); x.fillText('Después', v.width - fs * 5.6, 8 + fs * 1.15);
+  }
   drawMarkers(x, v.width, v.height);
 }
 function drawMarkers(x, w, h) {
+  if (curTab === 'geo') { x.save(); x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 1; for (let i = 1; i < 3; i++) { x.beginPath(); x.moveTo(w * i / 3, 0); x.lineTo(w * i / 3, h); x.moveTo(0, h * i / 3); x.lineTo(w, h * i / 3); x.stroke(); } x.restore(); }
   if (tapMode === 'smile' || (curTab === 'portrait' && state.smile.pts.length && tapMode)) {
     for (const p of state.smile.pts) {
       x.beginPath(); x.arc(p.x * w, p.y * h, Math.max(6, w / 120), 0, Math.PI * 2);
       x.fillStyle = 'rgba(255,61,127,.85)'; x.fill(); x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke();
     }
+  }
+  if (tapMode === 'heal' || tapMode === 'redeye') {
+    const L = tapMode === 'heal' ? state.spots : state.redeye, long = Math.max(w, h);
+    x.save(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.9)'; x.setLineDash([4, 3]);
+    for (const sp of L) { x.beginPath(); x.arc(sp.x * w, sp.y * h, sp.r * long * (tapMode === 'heal' ? 1.2 : 1), 0, Math.PI * 2); x.stroke(); }
+    x.restore();
+  }
+  if (tapMode === 'eyes') {
+    for (const p of state.eyes.pts) { x.beginPath(); x.arc(p.x * w, p.y * h, Math.max(6, w / 120), 0, Math.PI * 2); x.fillStyle = 'rgba(55,142,240,.9)'; x.fill(); x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke(); }
   }
   if (tapMode === 'focus' && state.manual) {
     const mm = state.manual, rx = mm.s * Math.min(w, h) * .5;
@@ -1115,12 +1628,12 @@ function hint(msg) { const t = $('#hint'); if (msg) { t.textContent = msg; t.sty
 
 /* ---------- Historial ---------- */
 function snap() { return JSON.stringify(state); }
-function pushHistory() { schedSave(); redoStack = []; hist.push(lastSnap); if (hist.length > 1000) hist.shift(); lastSnap = snap(); updateUndo(); }
+function pushHistory() { try { histLabels.push(diffLabel(JSON.parse(lastSnap), state)); } catch (e) { histLabels.push('Ajuste'); } redoLabels = []; schedSave(); redoStack = []; hist.push(lastSnap); if (hist.length > 1000) hist.shift(); lastSnap = snap(); updateUndo(); }
 let lastSnap = snap();
-function updateUndo() { $('#bUndo').disabled = !hist.length; const r = $('#bRedo'); if (r) r.disabled = !redoStack.length; }
+function updateUndo() { renderHistory(); $('#bUndo').disabled = !hist.length; const r = $('#bRedo'); if (r) r.disabled = !redoStack.length; }
 function redo() {
   if (!redoStack.length) return;
-  hist.push(snap());
+  hist.push(snap()); histLabels.push(redoLabels.pop() || 'Ajuste');
   const nx = JSON.parse(redoStack.pop()), rotChanged = nx.rot !== state.rot || nx.flip !== state.flip;
   state = nx; lastSnap = snap(); updateUndo(); schedSave();
   if (rotChanged) buildSources();
@@ -1128,7 +1641,7 @@ function redo() {
 }
 function undo() {
   if (!hist.length) return;
-  redoStack.push(snap());
+  redoStack.push(snap()); redoLabels.push(histLabels.pop());
   const prev = JSON.parse(hist.pop()), rotChanged = prev.rot !== state.rot || prev.flip !== state.flip;
   state = prev; lastSnap = snap(); updateUndo(); schedSave();
   if (rotChanged) buildSources();
@@ -1141,10 +1654,17 @@ function startTap(mode) {
   tapMode = mode;
   if (mode === 'smile') hint(state.smile.pts.length < 2 ? (state.smile.pts.length ? 'Ahora tocá la otra comisura' : 'Tocá una comisura de la boca') : null);
   else if (mode === 'focus') hint('Tocá el centro de la persona');
+  else if (mode === 'heal') hint('Tocá cada mancha o granito para borrarlo');
+  else if (mode === 'redeye') hint('Tocá el centro de cada ojo rojo');
+  else if (mode === 'eyes') hint(state.eyes.pts.length === 1 ? 'Ahora tocá el centro del otro ojo' : 'Tocá el centro de un ojo cerrado');
   else hint(null);
   if (lastOut) drawView(lastOut);
 }
+let splitDrag = false;
+$('#view').addEventListener('pointermove', e => { if (!splitDrag) return; const r = e.target.getBoundingClientRect(); splitX = clamp01((e.clientX - r.left) / r.width); if (lastOut) drawView(lastOut); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('#view').addEventListener(ev, () => splitDrag = false));
 $('#view').addEventListener('pointerdown', e => {
+  if (compareSplit && !tapMode) { splitDrag = true; e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); const r = e.target.getBoundingClientRect(); splitX = clamp01((e.clientX - r.left) / r.width); if (lastOut) drawView(lastOut); return; }
   if (!tapMode) return;
   const r = e.target.getBoundingClientRect(), p = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   if (tapMode === 'smile') {
@@ -1152,6 +1672,16 @@ $('#view').addEventListener('pointerdown', e => {
     state.smile.pts.push(p);
     if (state.smile.pts.length === 2) { hint(null); tapMode = null; commit(); buildPanel(); toast('Listo. Ajustá la intensidad de la sonrisa.'); }
     else { hint('Ahora tocá la otra comisura'); drawView(lastOut); }
+  } else if (tapMode === 'heal') {
+    const r = healSize / 100 * .035 + .004, src = pickHealSource(p.x, p.y, r);
+    state.spots.push({ x: p.x, y: p.y, r, dx: src.dx, dy: src.dy }); commit(); buildPanel(); hint('Tocá otra mancha o tocá Listo');
+  } else if (tapMode === 'redeye') {
+    state.redeye.push({ x: p.x, y: p.y, r: healSize / 100 * .03 + .006 }); commit(); buildPanel(); hint('Tocá el otro ojo o tocá Listo');
+  } else if (tapMode === 'eyes') {
+    if (state.eyes.pts.length >= 2) state.eyes.pts = [];
+    state.eyes.pts.push(p);
+    if (state.eyes.pts.length === 2) { tapMode = null; hint(null); commit(); buildPanel(); toast('Ahora elegí la foto donde tiene los ojos abiertos', 3000); }
+    else { hint('Ahora tocá el centro del otro ojo'); drawView(lastOut); }
   } else if (tapMode === 'focus') {
     state.manual = { x: p.x, y: p.y, s: state.manual ? state.manual.s : .5 };
     state.maskMode = 'manual'; hint(null); commit(); buildPanel();
@@ -1237,40 +1767,118 @@ function setPath(p, v) { const ks = p.split('.'), last = ks.pop(); ks.reduce((o,
 const ptitle = (t, auto) => `<div class="ptitle"><b>${t}</b>${auto ? `<button class="autob ${state.enhance ? 'on' : ''}" data-act="auto">AUTO</button>` : ''}</div>`;
 
 
-/* ---------- Panel Editar (Luz, Color, Efectos, Detalle) ---------- */
-function secLuz(a) {
+/* ---------- Panel Revelar (orden de Lightroom) ---------- */
+let cgZone = 'mid', curveCh = 'rgb', healSize = 40;
+const WB_PRESETS = [['asshot', 'Como se tomó', 0, 0], ['auto', 'Automático'], ['dia', 'Luz de día', 4, 0], ['nublado', 'Nublado', 16, 4], ['sombra', 'Sombra', 28, 8], ['tungsteno', 'Tungsteno', -45, 6], ['fluor', 'Fluorescente', -25, 22], ['flash', 'Flash', 10, 2]];
+function secBasicos(a) {
+  return `<div class="subt">Balance de blancos</div><select class="sel" data-wb="1">${WB_PRESETS.map(w => `<option value="${w[0]}">${w[1]}</option>`).join('')}<option value="" selected>${a.temp || a.tint ? 'Personalizado' : 'Elegir…'}</option></select>` +
+    slider('', 'Temperatura', -100, 100, a.temp, 'adj.temp') + slider('', 'Matiz', -100, 100, a.tint, 'adj.tint') +
+    `<div class="subt">Tono</div>` + slider('', 'Exposición', -100, 100, a.exposure, 'adj.exposure') + slider('', 'Contraste', -100, 100, a.contrast, 'adj.contrast') +
+    slider('', 'Iluminaciones', -100, 100, a.highlights, 'adj.highlights') + slider('', 'Sombras', -100, 100, a.shadows, 'adj.shadows') +
+    slider('', 'Blancos', -100, 100, a.whites, 'adj.whites') + slider('', 'Negros', -100, 100, a.blacks, 'adj.blacks') +
+    `<div class="subt">Presencia</div>` + slider('', 'Textura', -100, 100, a.texture, 'adj.texture') + slider('', 'Claridad', -100, 100, a.clarity, 'adj.clarity') +
+    slider('', 'Quitar neblina', -100, 100, a.dehaze, 'adj.dehaze') + slider('', 'Intensidad', -100, 100, a.vibrance, 'adj.vibrance') + slider('', 'Saturación', -100, 100, a.saturation, 'adj.saturation');
+}
+function secLuzMob(a) {
   return slider('', 'Exposición', -100, 100, a.exposure, 'adj.exposure') + slider('', 'Contraste', -100, 100, a.contrast, 'adj.contrast') +
     slider('', 'Iluminaciones', -100, 100, a.highlights, 'adj.highlights') + slider('', 'Sombras', -100, 100, a.shadows, 'adj.shadows') +
-    slider('', 'Blancos', -100, 100, a.whites, 'adj.whites') + slider('', 'Negros', -100, 100, a.blacks, 'adj.blacks');
+    slider('', 'Blancos', -100, 100, a.whites, 'adj.whites') + slider('', 'Negros', -100, 100, a.blacks, 'adj.blacks') + `<div class="subt">Curva de tonos</div>` + secCurva(a);
 }
-function secColor(a) {
+function secCurva(a) {
+  return `<div class="chips" style="margin:4px 0">${[['rgb', 'RGB', '#ddd'], ['r', 'Rojo', '#e2453c'], ['g', 'Verde', '#4cae4c'], ['b', 'Azul', '#3b6fe0']].map(([k, l, c]) => `<button class="chip ${curveCh === k ? 'act' : ''}" data-cch="${k}" style="${curveCh === k ? 'border-color:' + c : ''}">${l}</button>`).join('')}</div>
+  <canvas id="curveCv" width="520" height="520" style="width:100%;max-width:300px;aspect-ratio:1;display:block;margin:4px auto;background:#151515;border:1px solid #333;border-radius:4px;touch-action:none"></canvas>
+  <div class="chips" style="justify-content:center">${[['lineal', 'Lineal'], ['medio', 'Contraste medio'], ['fuerte', 'Contraste fuerte'], ['mate', 'Mate'], ['suave', 'Suave']].map(([k, l]) => `<button class="chip" data-cpre="${k}">${l}</button>`).join('')}</div>
+  <p class="note" style="text-align:center">Tocá la línea para agregar puntos y arrastralos. Doble toque en un punto lo borra.</p>
+  <div class="subt">Curva paramétrica</div>` + slider('', 'Iluminaciones', -100, 100, a.cHl, 'adj.cHl') + slider('', 'Claros', -100, 100, a.cLi, 'adj.cLi') + slider('', 'Oscuros', -100, 100, a.cDa, 'adj.cDa') + slider('', 'Sombras', -100, 100, a.cSh, 'adj.cSh');
+}
+function secHSL() {
   const c = MIX.find(m => m[0] === mixSel), v = state.hsl[mixSel];
-  return `<div class="subt">Balance de blancos</div>` + slider('', 'Temperatura', -100, 100, a.temp, 'adj.temp') + slider('', 'Matiz', -100, 100, a.tint, 'adj.tint') +
-    `<div class="subt">Presencia</div>` + slider('', 'Intensidad', -100, 100, a.vibrance, 'adj.vibrance') + slider('', 'Saturación', -100, 100, a.saturation, 'adj.saturation') +
-    `<div class="subt">Mezcla de colores</div><div class="mixdots">${MIX.map(m => `<button class="${m[0] === mixSel ? 'act' : ''}" data-mix="${m[0]}" title="${m[1]}" style="background:${m[3]}"></button>`).join('')}</div>` +
+  return `<div class="mixdots">${MIX.map(m => `<button class="${m[0] === mixSel ? 'act' : ''}" data-mix="${m[0]}" title="${m[1]}" style="background:${m[3]}"></button>`).join('')}</div>` +
     slider('', 'Tono · ' + c[1], -100, 100, v[0], `hsl.${mixSel}.0`) + slider('', 'Saturación · ' + c[1], -100, 100, v[1], `hsl.${mixSel}.1`) + slider('', 'Luminancia · ' + c[1], -100, 100, v[2], `hsl.${mixSel}.2`);
 }
-function secEfx(a) {
+function secGrad() {
+  const Z = [['sh', 'Sombras'], ['mid', 'Medios tonos'], ['hl', 'Iluminaciones'], ['glob', 'Global']], z = state.cg[cgZone];
+  return `<div class="chips">${Z.map(([k, l]) => `<button class="chip ${cgZone === k ? 'act' : ''}" data-cgz="${k}">${l}</button>`).join('')}</div>` +
+    slider('', 'Tono', 0, 360, z[0], `cg.${cgZone}.0`) + slider('', 'Saturación', 0, 100, z[1], `cg.${cgZone}.1`) + slider('', 'Luminancia', -100, 100, z[2], `cg.${cgZone}.2`) +
+    slider('', 'Fusión', 0, 100, state.cg.blend, 'cg.blend') + slider('', 'Equilibrio', -100, 100, state.cg.bal, 'cg.bal');
+}
+function secColorMob(a) {
+  return `<div class="subt">Balance de blancos</div><select class="sel" data-wb="1">${WB_PRESETS.map(w => `<option value="${w[0]}">${w[1]}</option>`).join('')}<option value="" selected>${a.temp || a.tint ? 'Personalizado' : 'Elegir…'}</option></select>` +
+    slider('', 'Temperatura', -100, 100, a.temp, 'adj.temp') + slider('', 'Matiz', -100, 100, a.tint, 'adj.tint') +
+    `<div class="subt">Presencia</div>` + slider('', 'Intensidad', -100, 100, a.vibrance, 'adj.vibrance') + slider('', 'Saturación', -100, 100, a.saturation, 'adj.saturation') +
+    `<div class="subt">Mezcla de colores</div>` + secHSL() + `<div class="subt">Gradación de color</div>` + secGrad() + `<div class="subt">Calibración</div>` + secCal();
+}
+function secDetalle(a) {
+  return `<div class="subt">Enfoque</div>` + slider('', 'Cantidad', 0, 100, a.sharpen, 'adj.sharpen') + slider('', 'Radio', 5, 30, a.sRadius, 'adj.sRadius') + slider('', 'Detalle', 0, 100, a.sDetail, 'adj.sDetail') + slider('', 'Máscara', 0, 100, a.sMask, 'adj.sMask') +
+    `<div class="subt">Reducción de ruido</div>` + slider('', 'Luminancia', 0, 100, a.denoise || 0, 'adj.denoise') + slider('', 'Color', 0, 100, a.nrColor, 'adj.nrColor');
+}
+function secLente(a) {
+  return `<label class="switch"><input type="checkbox" data-chk="adj.ca" ${a.ca ? 'checked' : ''}> Quitar aberración cromática</label>` +
+    slider('', 'Viñeta del lente', -100, 100, a.lensVig, 'adj.lensVig') + slider('', 'Distorsión', -100, 100, state.geo.dist, 'geo.dist');
+}
+function secTransf() {
+  const g = state.geo;
+  return slider('', 'Vertical', -100, 100, g.vert, 'geo.vert') + slider('', 'Horizontal', -100, 100, g.horiz, 'geo.horiz') + slider('', 'Rotar', -45, 45, g.angle, 'geo.angle') +
+    `<p class="note">Vertical y Horizontal enderezan paredes y edificios inclinados.</p>`;
+}
+function secEfectos(a, mob) {
   const f = state.fx;
-  return slider('', 'Claridad', -100, 100, a.clarity, 'adj.clarity') + slider('', 'Neblina (bruma)', 0, 100, f.haze, 'fx.haze') +
-    slider('', 'Viñeta', 0, 100, f.vignette, 'fx.vignette') + slider('', 'Grano', 0, 100, f.grain, 'fx.grain') +
-    slider('', 'Brillo soñado', 0, 100, f.glow, 'fx.glow') + slider('', 'HDR', 0, 100, f.hdr, 'fx.hdr') +
+  return (mob ? slider('', 'Textura', -100, 100, a.texture, 'adj.texture') + slider('', 'Claridad', -100, 100, a.clarity, 'adj.clarity') + slider('', 'Quitar neblina', -100, 100, a.dehaze, 'adj.dehaze') : '') +
+    `<div class="subt">Viñeta tras recorte</div>` + slider('', 'Cantidad', -100, 100, f.vignette, 'fx.vignette') + slider('', 'Punto medio', 0, 100, f.vigMid, 'fx.vigMid') + slider('', 'Redondez', -100, 100, f.vigRound, 'fx.vigRound') + slider('', 'Desvanecer', 0, 100, f.vigFeather, 'fx.vigFeather') + slider('', 'Iluminaciones', 0, 100, f.vigHl, 'fx.vigHl') +
+    `<div class="subt">Grano</div>` + slider('', 'Cantidad', 0, 100, f.grain, 'fx.grain') + slider('', 'Tamaño', 0, 100, f.grainSize, 'fx.grainSize') + slider('', 'Aspereza', 0, 100, f.grainRough, 'fx.grainRough') +
+    `<div class="subt">Creativos</div>` + slider('', 'Brillo soñado', 0, 100, f.glow, 'fx.glow') + slider('', 'HDR', 0, 100, f.hdr, 'fx.hdr') + slider('', 'Bruma', 0, 100, f.haze, 'fx.haze') +
     slider('', 'Luz cálida', 0, 100, f.leak, 'fx.leak') + slider('', 'Destello solar', 0, 100, f.flare, 'fx.flare') + slider('', 'Miniatura', 0, 100, f.tilt, 'fx.tilt');
 }
-function secDet(a) { return slider('', 'Nitidez', 0, 100, a.sharpen, 'adj.sharpen') + slider('', 'Reducción de ruido', 0, 100, a.denoise || 0, 'adj.denoise'); }
-function editPanel() {
-  const a = state.adj;
-  let h = `<div class="ehead"><b>Editar</b><button class="autob ${state.enhance ? 'on' : ''}" data-act="auto">Auto</button><button class="autob ${state.bw ? 'on' : ''}" data-act="bw">B&amp;N</button></div>`;
-  const S = [['luz', 'Luz', secLuz], ['col', 'Color', secColor], ['efx', 'Efectos', secEfx], ['det', 'Detalle', secDet]];
-  if (isDesk()) {
-    for (const [id, t, fn] of S) h += `<details class="sec2" data-sec="${id}" ${openSecs[id] !== false ? 'open' : ''}><summary>${t}</summary><div class="in">${fn(a)}</div></details>`;
-  } else {
-    h += `<div class="segs">${S.map(([id, t]) => `<button class="${editSub === id ? 'act' : ''}" data-sub="${id}">${t}</button>`).join('')}</div>`;
-    h += (S.find(x => x[0] === editSub) || S[0])[2](a);
-  }
-  return h + `<p class="note" style="margin-top:10px">Tip: tocá dos veces el nombre de un ajuste para volverlo a cero.</p>`;
+function secCal() {
+  const c = state.cal;
+  return slider('', 'Sombras · matiz', -100, 100, c.shT, 'cal.shT') + slider('', 'Rojo primario · tono', -100, 100, c.rH, 'cal.rH') + slider('', 'Rojo primario · saturación', -100, 100, c.rS, 'cal.rS') +
+    slider('', 'Verde primario · tono', -100, 100, c.gH, 'cal.gH') + slider('', 'Verde primario · saturación', -100, 100, c.gS, 'cal.gS') + slider('', 'Azul primario · tono', -100, 100, c.bH, 'cal.bH') + slider('', 'Azul primario · saturación', -100, 100, c.bS, 'cal.bS');
 }
-
+function quickTools() {
+  const Q = [['geo', 'Recortar', ICON.geo], ['heal', 'Manchas', '<circle cx="12" cy="12" r="7"/><path d="M12 9v6M9 12h6"/>'], ['redeye', 'Ojos rojos', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'], ['bg', 'Máscaras', ICON.bg], ['eyes', 'Abrir ojos', '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>']];
+  return `<div class="qtools">${Q.map(([k, l, ic]) => `<button data-qt="${k}" title="${l}">${sv(ic)}<span>${l}</span></button>`).join('')}</div>`;
+}
+function editPanel() {
+  const a = state.adj, pr = PRESETS.find(p => p.id === state.preset) || PRESETS[0];
+  let h = (isDesk() ? `<canvas id="histo2" width="600" height="150" style="width:100%;height:74px;background:#151515;border:1px solid #2c2c2c;border-radius:4px;display:block;margin:2px 0 8px"></canvas>` + quickTools() : '');
+  h += `<div class="ehead"><b>Revelar</b><button class="autob ${state.enhance ? 'on' : ''}" data-act="auto">Auto</button><button class="autob ${state.bw ? 'on' : ''}" data-act="bw">B&amp;N</button></div>`;
+  h += `<div class="row" style="margin:0 0 6px"><span class="note" style="margin:0">Perfil: <b style="color:#ddd">${pr.n}</b></span><button class="chip" data-goto="color" style="margin-left:auto">Cambiar</button></div>`;
+  if (isDesk()) {
+    const S = [['bas', 'Básicos', () => secBasicos(a)], ['cur', 'Curva de tonos', () => secCurva(a)], ['hsl', 'Mezclador de colores (HSL)', secHSL], ['cg', 'Gradación de color', secGrad], ['det', 'Detalle', () => secDetalle(a)], ['len', 'Correcciones de lente', () => secLente(a)], ['tra', 'Transformar', secTransf], ['efx', 'Efectos', () => secEfectos(a)], ['cal', 'Calibración', secCal]];
+    for (const [id, t, fn] of S) h += `<details class="sec2" data-sec="${id}" ${openSecs[id] ? 'open' : ''}><summary>${t}</summary><div class="in">${fn()}</div></details>`;
+  } else {
+    const S = [['luz', 'Luz', () => secLuzMob(a)], ['col', 'Color', () => secColorMob(a)], ['efx', 'Efectos', () => secEfectos(a, true)], ['det', 'Detalle', () => secDetalle(a)], ['opt', 'Óptica', () => secLente(a)], ['geo2', 'Geometría', secTransf]];
+    h += quickTools() + `<div class="segs">${S.map(([id, t]) => `<button class="${editSub === id ? 'act' : ''}" data-sub="${id}">${t}</button>`).join('')}</div>`;
+    h += (S.find(x => x[0] === editSub) || S[0])[2]();
+  }
+  return h + `<p class="note" style="margin-top:10px">Tip: tocá dos veces el nombre de un ajuste para volverlo a su valor inicial.</p><div class="rfoot"><button class="btn" data-act="prevSet" title="Aplicar la edición de la foto anterior">Anterior</button><button class="btn" data-act="resetAll">Restablecer</button></div>`;
+}
+function retoquePanel() {
+  const s = state.smile, E = state.eyes, donor = E.donorId && photos.find(p => p.id === E.donorId);
+  let h = ptitle('Retoque');
+  h += `<div class="subt">🩹 Eliminar manchas</div><p class="note">Tocá granitos, manchas o pelusas: la app los tapa con la piel de alrededor.</p>` + slider('', 'Tamaño del pincel', 5, 100, healSize, '_healSize') +
+    `<div class="btnrow"><button class="btn ${tapMode === 'heal' ? 'primary' : ''}" data-act="tapheal">${tapMode === 'heal' ? '✓ Listo' : 'Tocar manchas'}</button>${state.spots.length ? `<button class="btn" data-act="undospot">Deshacer última</button><button class="btn" data-act="clrspot">Borrar ${state.spots.length}</button>` : ''}</div>`;
+  h += `<div class="subt">🔴 Ojos rojos</div><div class="btnrow"><button class="btn ${tapMode === 'redeye' ? 'primary' : ''}" data-act="tapred">${tapMode === 'redeye' ? '✓ Listo' : 'Tocar ojos rojos'}</button>${state.redeye.length ? `<button class="btn" data-act="clrred">Quitar</button>` : ''}</div>`;
+  h += `<div class="subt">👁️ Abrir ojos (copiar de otra foto)</div><p class="note">Pasá los ojos abiertos de la misma persona desde otra foto. Primero marcás sus ojos acá y después en la foto donde salió con los ojos abiertos.</p>`;
+  h += `<div class="btnrow"><button class="btn ${E.pts.length === 2 ? '' : 'primary'}" data-act="eyesT">1 · ${E.pts.length === 2 ? '✓ Ojos marcados' : 'Marcar ojos cerrados'}</button><button class="btn ${E.pts.length === 2 && !E.dpts.length ? 'primary' : ''}" data-act="eyesD" ${E.pts.length === 2 ? '' : 'disabled'}>2 · ${donor ? '✓ Ojos de ' + escapeH(donor.name) : 'Elegir foto con ojos abiertos'}</button></div>`;
+  if (E.dpts.length === 2) h += slider('', 'Tamaño de la zona', 50, 160, E.size, 'eyes.size') + slider('', 'Suavizado del borde', 0, 100, E.feather, 'eyes.feather') + `<div class="btnrow"><button class="btn" data-act="eyesX">Quitar ojos copiados</button></div>`;
+  const Mo = state.mouth, mdonor = Mo.donorId && photos.find(p => p.id === Mo.donorId);
+  h += `<div class="subt">😊 Sonrisa</div><p class="note"><b>Opción 1 · Copiar sonrisa:</b> si tenés otra foto de la misma persona sonriendo, se pasa su propia sonrisa.</p>`;
+  h += `<div class="btnrow"><button class="btn ${Mo.pts.length === 2 ? '' : 'primary'}" data-act="mouthT">1 · ${Mo.pts.length === 2 ? '✓ Boca marcada' : 'Marcar comisuras'}</button><button class="btn ${Mo.pts.length === 2 && !Mo.dpts.length ? 'primary' : ''}" data-act="mouthD" ${Mo.pts.length === 2 ? '' : 'disabled'}>2 · ${mdonor ? '✓ Sonrisa de ' + escapeH(mdonor.name) : 'Elegir foto con sonrisa'}</button></div>`;
+  if (Mo.dpts.length === 2) h += slider('', 'Tamaño de la zona', 60, 160, Mo.size, 'mouth.size') + slider('', 'Suavizado del borde', 0, 100, Mo.feather, 'mouth.feather') + `<div class="btnrow"><button class="btn" data-act="mouthX">Quitar sonrisa copiada</button></div>`;
+  h += `<p class="note" style="margin-top:10px"><b>Opción 2 · Sonrisa leve automática:</b> cuando no hay otra foto, la app levanta apenas las comisuras para una sonrisa suave y natural. Sirve para chicos y grandes.</p>`;
+  h += `<div class="btnrow"><button class="btn" data-act="smile">${s.pts.length === 2 ? '✓ Volver a marcar' : 'Marcar comisuras'}</button>${s.pts.length ? '<button class="btn" data-act="nosmile">Quitar</button>' : ''}</div>`;
+  if (s.pts.length === 2) h += slider('', 'Cuánto sonríe', 0, 100, s.amt, 'smile.amt');
+  h += `<div class="subt">Piel, sujeto y cielo</div>` + slider('', 'Piel suave', 0, 100, state.skin, 'skin') + slider('', 'Destacar persona', 0, 100, state.light, 'light') + slider('', 'Realzar cielo', 0, 100, state.adj.sky, 'adj.sky');
+  return h;
+}
+function recortePanel() {
+  const g = state.geo, A = [['orig', 'Original'], ['1x1', '1:1'], ['4x5', '4:5'], ['5x4', '5:4'], ['2x3', '2:3'], ['3x2', '3:2'], ['3x4', '3:4'], ['4x3', '4:3'], ['5x7', '5:7'], ['9x16', '9:16'], ['16x9', '16:9'], ['a4', 'A4'], ['a4h', 'A4 horiz.']];
+  return ptitle('Recortar y enderezar') + `<div class="chips">${A.map(([k, l]) => `<button class="chip ${g.aspect === k ? 'act' : ''}" data-asp="${k}">${l}</button>`).join('')}</div>` +
+    slider('', 'Enderezar', -45, 45, g.angle, 'geo.angle') + slider('', 'Acercar', 0, 100, g.zoom, 'geo.zoom') + slider('', 'Posición horizontal', -100, 100, g.ox, 'geo.ox') + slider('', 'Posición vertical', -100, 100, g.oy, 'geo.oy') +
+    `<div class="btnrow"><button class="btn" data-act="rotl">⟲ Girar</button><button class="btn" data-act="rotr">⟳ Girar</button><button class="btn" data-act="flip">⇋ Espejar</button><button class="btn" data-act="geoReset">Restablecer</button></div>` +
+    `<div class="subt">Transformar</div>` + secTransf();
+}
 function buildPanel() {
   document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('act', b.dataset.tab === curTab); if (b.dataset.tab === 'auto') b.classList.toggle('on', !!state.enhance); });
   const P = $('#panel'); P.classList.toggle('tall', ['print', 'bg', 'color', 'edit'].includes(curTab));
@@ -1278,14 +1886,16 @@ function buildPanel() {
   const a = state.adj;
   let h = '';
   if (curTab === 'color') {
-    h += ptitle('Perfiles y ajustes preestablecidos');
-    h += `<div class="strip">${PRESETS.map(p => `<button class="pre ${state.preset === p.id ? 'act' : ''}" data-id="${p.id}"><canvas></canvas><span>${p.n}</span></button>`).join('')}</div>`;
+    h += ptitle('Ajustes preestablecidos');
+    h += `<div class="chips pcats">${['Todos'].concat(PCATS).map(c => `<button class="chip ${presetCat === c ? 'act' : ''}" data-pcat="${c}">${c}</button>`).join('')}</div>`;
+    const list = PRESETS.filter(p => presetCat === 'Todos' || p.c === presetCat || p.id === 'original');
+    h += `<div class="${isDesk() ? 'pgrid' : 'strip'}">${list.map(p => `<button class="pre ${state.preset === p.id ? 'act' : ''}" data-id="${p.id}"><canvas></canvas><span>${p.n}</span></button>`).join('')}</div>`;
     h += slider('', 'Cantidad', 0, 100, state.presetAmt, 'presetAmt');
     h += recipesHTML();
   } else if (curTab === 'edit') {
     h += editPanel();
   } else if (curTab === 'geo') {
-    h += ptitle('Recortar y girar') + `<div class="btnrow"><button class="btn" data-act="rotl">⟲ Girar a la izquierda</button><button class="btn" data-act="rotr">⟳ Girar a la derecha</button><button class="btn" data-act="flip">⇋ Espejar</button></div><p class="note">El recorte para cada tamaño de papel se elige en Imprimir.</p>`;
+    h += recortePanel();
   } else if (curTab === 'bg') {
     const b = state.bg;
     h += ptitle('Desenfoque de lente y fondo');
@@ -1299,28 +1909,28 @@ function buildPanel() {
     h += `<div class="grp">Sujeto</div><div class="chips"><button class="chip ${state.maskMode === 'auto' ? 'act' : ''}" data-mask="auto">🤖 Detectar persona</button><button class="chip ${state.maskMode === 'manual' ? 'act' : ''}" data-mask="manual">👆 Marcar a mano</button></div>`;
     if (state.maskMode === 'manual') h += `<p class="note">Tocá la foto sobre la persona y ajustá el tamaño del óvalo.</p>` + slider('', 'Tamaño', 15, 100, Math.round((state.manual ? state.manual.s : .5) * 100), 'manual.s');
   } else if (curTab === 'portrait') {
-    const s = state.smile;
-    h += ptitle('Retoque de retrato');
-    h += `<div class="grp">😊 Sonrisa suave</div><p class="note">Tocá <b>Marcar boca</b> y después las dos comisuras (las puntas de la boca). La app levanta apenas las comisuras para una sonrisa leve y natural.</p>`;
-    h += `<div class="btnrow"><button class="btn primary" data-act="smile">${s.pts.length === 2 ? 'Volver a marcar' : 'Marcar boca'}</button>${s.pts.length ? '<button class="btn" data-act="nosmile">Quitar</button>' : ''}</div>`;
-    if (s.pts.length === 2) h += slider('', 'Sonrisa', 0, 100, s.amt, 'smile.amt');
-    h += `<div class="grp">Piel y luz</div>` + slider('', 'Piel suave', 0, 100, state.skin, 'skin') + slider('', 'Destacar persona', 0, 100, state.light, 'light');
+    h += retoquePanel();
   } else if (curTab === 'print') {
     h += printPanel();
   }
   P.innerHTML = h;
   if (curTab === 'color') { thumbsDirty = true; setTimeout(renderThumbs, 10); }
+  if ($('#curveCv')) setupCurve();
+  if ($('#histo2') && lastOut) drawHisto(lastOut);
   if (curTab === 'print') updatePrintPreview();
 }
-let selFx = 'glow';
-const openSecs = { luz: true, col: true, efx: false, det: false };
+let selFx = 'glow', presetCat = 'Recomendados';
+const openSecs = { bas: true, cur: false, hsl: false, cg: false, det: false, len: false, tra: false, efx: false, cal: false };
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sec) openSecs[d.dataset.sec] = d.open; }, true);
 
+let geoRaf = 0;
 $('#panel').addEventListener('input', e => {
   const t = e.target;
   if (t.type === 'range') {
     let v = +t.value; const vl = t.parentElement.querySelector('.val'); if (vl) vl.textContent = (v > 0 && +t.min < 0 ? '+' : '') + v; t.style.setProperty('--trk', trackFor(t.dataset.path, +t.min, +t.max, v));
+    if (t.dataset.path === '_healSize') { healSize = v; return; }
     if (t.dataset.path === 'manual.s') { if (!state.manual) state.manual = { x: .5, y: .45, s: .5 }; v = v / 100; }
+    if (t.dataset.path.startsWith('geo.')) { setPath(t.dataset.path, v); cancelAnimationFrame(geoRaf); geoRaf = requestAnimationFrame(() => { buildSourcesFast(); requestRender(true); }); return; }
     setPath(t.dataset.path, v);
     if (t.dataset.path.startsWith('fx.')) { const c = document.querySelector(`[data-fx="${selFx}"]`); if (c) c.classList.toggle('on', v > 0); }
     if (t.dataset.path.startsWith('print')) { updatePrintPreview(); return; }
@@ -1332,13 +1942,17 @@ $('#panel').addEventListener('click', e => {
   const l = e.target.closest('[data-reset]'); if (!l) return;
   const now = Date.now(), p = l.dataset.reset;
   if (lastTapReset.p === p && now - lastTapReset.t < 400) {
-    const inp = l.closest('.sl').querySelector('input'); const def = p === 'presetAmt' ? 100 : p === 'manual.s' ? 50 : p === 'bg.amt' ? 60 : p === 'bg.feather' ? 30 : p === 'smile.amt' ? 50 : 0;
+    const inp = l.closest('.sl').querySelector('input'); let def = 0; try { const v0 = p.split('.').reduce((o, k) => o[k], freshState()); if (typeof v0 === 'number') def = v0; } catch (e) { } if (p === 'manual.s') def = 50; if (p === '_healSize') def = 40;
     inp.value = def; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); toast(l.textContent + ' restablecido', 1200);
   }
   lastTapReset = { p, t: now };
 });
 $('#panel').addEventListener('change', e => {
   const t = e.target;
+  if (t.type === 'range' && t.dataset.path === '_healSize') return;
+  if (t.type === 'range' && t.dataset.path.startsWith('geo.')) { buildSources(); pushHistory(); requestRender(false); if (needsMask()) ensureMask(); return; }
+  if (t.dataset.chk) { setPath(t.dataset.chk, t.checked ? 1 : 0); commit(); return; }
+  if (t.dataset.wb) { const w = WB_PRESETS.find(x => x[0] === t.value); if (!w) return; if (w[0] === 'auto') { const wb = auto ? auto.wb : [1, 1, 1]; state.adj.temp = Math.max(-100, Math.min(100, Math.round((wb[0] - wb[2]) * 220))); state.adj.tint = Math.max(-100, Math.min(100, Math.round(((wb[0] + wb[2]) / 2 - wb[1]) * 300))); } else { state.adj.temp = w[2]; state.adj.tint = w[3]; } commit(); buildPanel(); return; }
   if (t.type === 'range') { pushHistory(); requestRender(false); if (curTab === 'adj' || curTab === 'portrait') thumbsDirty = true; }
   if (t.dataset.print) { pushHistory(); savePrintPref(); if (['size', 'sheet'].includes(t.dataset.print)) { buildPanel(); } }
 });
@@ -1358,13 +1972,34 @@ $('#panel').addEventListener('click', e => {
   else if (d.fx) { selFx = d.fx; if (!state.fx[d.fx]) { state.fx[d.fx] = 50; commit(); } buildPanel(); }
   else if (d.act === 'rotl' || d.act === 'rotr') { state.rot = (state.rot + (d.act === 'rotr' ? 90 : 270)) % 360; state.smile.pts = []; state.manual = null; pushHistory(); buildSources(); requestRender(false); }
   else if (d.act === 'flip') { state.flip = !state.flip; state.smile.pts = []; state.manual = null; pushHistory(); buildSources(); requestRender(false); }
+  else if (d.act === 'prevSet') { if (!prevPhotoSettings) { toast('Primero editá otra foto y después pasá a esta'); } else { const keep = state.print, c = JSON.parse(JSON.stringify(prevPhotoSettings)); Object.assign(state, c); state.adj = { ...DEF_ADJ, ...c.adj }; state.fx = { ...DEF_FX, ...c.fx }; state.hsl = Object.assign(defHSL(), c.hsl || {}); state.cg = Object.assign(DEF_CG(), c.cg || {}); state.curves = Object.assign(DEF_CURVES(), c.curves || {}); state.cal = Object.assign(DEF_CAL(), c.cal || {}); state.print = keep; commit(); buildPanel(); toast('Edición de la foto anterior aplicada'); } }
+  else if (d.act === 'resetAll') { $('#mReset').click(); }
   else if (d.act === 'auto') toggleAuto();
   else if (d.act === 'bw') { state.bw = !state.bw; commit(); buildPanel(); }
+  else if (d.pcat) { presetCat = d.pcat; buildPanel(); }
+  else if (d.qt) { const q = d.qt; if (q === 'geo' || q === 'bg') { curTab = q; buildPanel(); } else { curTab = 'portrait'; if (q === 'heal' || q === 'redeye') startTap(q); buildPanel(); if (q === 'eyes') toast('Bajá hasta "Abrir ojos"', 1800); } }
+  else if (d.goto) { curTab = d.goto; buildPanel(); }
+  else if (d.cch) { curveCh = d.cch; buildPanel(); }
+  else if (d.cpre) { state.curves[curveCh] = JSON.parse(JSON.stringify(CURVE_PRESETS[d.cpre])); commit(); buildPanel(); }
+  else if (d.cgz) { cgZone = d.cgz; buildPanel(); }
+  else if (d.asp) { state.geo.aspect = d.asp; buildSources(); commit(); buildPanel(); if (needsMask()) ensureMask(); }
+  else if (d.act === 'geoReset') { state.geo = DEF_GEO(); buildSources(); commit(); buildPanel(); if (needsMask()) ensureMask(); }
+  else if (d.act === 'tapheal') { startTap(tapMode === 'heal' ? null : 'heal'); buildPanel(); }
+  else if (d.act === 'tapred') { startTap(tapMode === 'redeye' ? null : 'redeye'); buildPanel(); }
+  else if (d.act === 'undospot') { state.spots.pop(); commit(); buildPanel(); }
+  else if (d.act === 'clrspot') { state.spots = []; commit(); buildPanel(); }
+  else if (d.act === 'clrred') { state.redeye = []; commit(); buildPanel(); }
+  else if (d.act === 'eyesT') pickEyesTarget();
+  else if (d.act === 'eyesD') pickEyesDonor();
+  else if (d.act === 'eyesX') { state.eyes = { pts: [], donorId: null, dpts: [], size: 110, feather: 50 }; commit(); buildPanel(); }
   else if (d.sub) { editSub = d.sub; buildPanel(); }
   else if (d.mix) { mixSel = d.mix; buildPanel(); }
   else if (d.act === 'histo') { histOn = !histOn; if (lastOut) drawHisto(lastOut); }
   else if (d.act === 'resetadj') { state.adj = { ...DEF_ADJ }; commit(); buildPanel(); }
-  else if (d.act === 'smile') { state.smile.pts = []; startTap('smile'); }
+  else if (d.act === 'smile') pickSmileAuto();
+  else if (d.act === 'mouthT') pickMouthTarget();
+  else if (d.act === 'mouthD') pickMouthDonor();
+  else if (d.act === 'mouthX') { state.mouth = { pts: [], donorId: null, dpts: [], size: 100, feather: 60 }; commit(); buildPanel(); }
   else if (d.act === 'nosmile') { state.smile.pts = []; startTap(null); commit(); buildPanel(); }
   else if (d.quick) { const [sz, sh] = d.quick.split('|'); state.print.size = sz; state.print.sheet = sh; if (sz === 'a4mitad' || sz === 'a4cuarto') { state.print.fit = state.print.fit || 'fill'; } pushHistory(); savePrintPref(); buildPanel(); }
   else if (d.pset) { state.print[d.pset] = d.v; pushHistory(); savePrintPref(); buildPanel(); }
@@ -1400,6 +2035,9 @@ document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.
 
 /* ---------- Exportar: alta resolución ---------- */
 async function renderFull() {
+  if (srcStale || !srcFull) buildSources();
+  if (state.eyes && state.eyes.donorId) await loadDonor(state.eyes.donorId);
+  if (state.mouth && state.mouth.donorId) await loadDonor(state.mouth.donorId);
   if (needsMask() && !maskBase) await ensureMask();
   return render(srcFull, srcFull.width, srcFull.height);
 }
@@ -1430,7 +2068,7 @@ $('#saveClose').onclick = () => $('#saveModal').style.display = 'none';
 function canvasBlob(c, q) { return new Promise(r => c.toBlob(r, 'image/jpeg', q)); }
 $('#bSave').onclick = async () => {
   busy(true); await new Promise(r => setTimeout(r, 30));
-  try { const c = await renderFull(); const b = await canvasBlob(c, .95); busy(false); await saveBlob(b, fileName + '-riva.jpg', c); }
+  try { const c = applyWM(await renderFull()); const b = await withExif(await canvasBlob(c, (prefs.jpgQ || 93) / 100), curPhoto()); busy(false); await saveBlob(b, fileName + '-riva.jpg', c); }
   catch (e) { busy(false); console.error(e); toast('No se pudo guardar: ' + e.message, 4000); }
 };
 
@@ -1566,7 +2204,7 @@ async function exportPrint(kind) {
   busy(true); await new Promise(r => setTimeout(r, 30));
   try {
     try { await document.fonts.load('600 40px Caveat'); } catch (e) { }
-    const full = await renderFull();
+    const full = applyWM(await renderFull(), true);
     const pc = composePrint(full, MM);
     const sk = activeSheet(), out = sk !== 'single' ? composeSheet(pc, MM) : pc;
     const base = `${fileName}-${sizeDef().n.replace(/[^\w]+/g, '')}${sk !== 'single' ? '-' + sk : ''}`;
@@ -1591,11 +2229,11 @@ let recipes = [], autoRecipe = null, selRecipe = null;
 try { const o = JSON.parse(localStorage.getItem(RKEY) || '{}'); recipes = o.list || []; autoRecipe = o.auto || null; } catch (e) { }
 function saveRecipes() { try { localStorage.setItem(RKEY, JSON.stringify({ list: recipes, auto: autoRecipe })); return true; } catch (e) { toast('Este navegador no deja guardar ediciones', 4000); return false; } }
 function recipeFrom(st) {
-  return JSON.parse(JSON.stringify({ enhance: st.enhance, preset: st.preset, presetAmt: st.presetAmt, adj: st.adj, fx: st.fx, bg: st.bg, skin: st.skin, light: st.light, print: st.print }));
+  return JSON.parse(JSON.stringify({ enhance: st.enhance, bw: st.bw, hsl: st.hsl, cg: st.cg, curves: st.curves, cal: st.cal, preset: st.preset, presetAmt: st.presetAmt, adj: st.adj, fx: st.fx, bg: st.bg, skin: st.skin, light: st.light, print: st.print }));
 }
 function applyRecipe(st, r) {
   const c = JSON.parse(JSON.stringify(r.cfg));
-  Object.assign(st, c); st.adj = { ...DEF_ADJ, ...c.adj }; st.fx = { ...DEF_FX, ...c.fx };
+  Object.assign(st, c); st.adj = { ...DEF_ADJ, ...c.adj }; st.fx = { ...DEF_FX, ...c.fx }; st.hsl = Object.assign(defHSL(), c.hsl || {}); st.cg = Object.assign(DEF_CG(), c.cg || {}); st.curves = Object.assign(DEF_CURVES(), c.curves || {}); st.cal = Object.assign(DEF_CAL(), c.cal || {});
   st.maskMode = 'auto'; st.manual = null;
   return st;
 }
@@ -1626,6 +2264,154 @@ function recipeAction(act, id) {
 }
 
 
+
+/* ---------- Editor de curva ---------- */
+function setupCurve() {
+  const cv = $('#curveCv'), ctx = cv.getContext('2d'), Wc = cv.width;
+  const col = { rgb: '#e6e6e6', r: '#e2453c', g: '#4cae4c', b: '#3b6fe0' }[curveCh];
+  const pts = () => state.curves[curveCh];
+  const draw = () => {
+    ctx.fillStyle = '#151515'; ctx.fillRect(0, 0, Wc, Wc);
+    ctx.strokeStyle = '#2e2e2e'; ctx.lineWidth = 2; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(Wc * i / 4, 0); ctx.lineTo(Wc * i / 4, Wc); ctx.moveTo(0, Wc * i / 4); ctx.lineTo(Wc, Wc * i / 4); ctx.stroke(); }
+    ctx.strokeStyle = '#444'; ctx.beginPath(); ctx.moveTo(0, Wc); ctx.lineTo(Wc, 0); ctx.stroke();
+    const f = curveFn(pts()); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath();
+    for (let i = 0; i <= 200; i++) { const xx = i / 200, yy = f(xx); i ? ctx.lineTo(xx * Wc, (1 - yy) * Wc) : ctx.moveTo(xx * Wc, (1 - yy) * Wc); } ctx.stroke();
+    for (const p of pts()) { ctx.beginPath(); ctx.arc(p[0] * Wc, (1 - p[1]) * Wc, 11, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke(); }
+  };
+  let drag = -1, lastTap = 0, lastIdx = -1;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [clamp01((e.clientX - r.left) / r.width), clamp01(1 - (e.clientY - r.top) / r.height)]; };
+  cv.onpointerdown = e => {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    const [x, y] = pos(e), P = pts(); let best = -1, bd = .06;
+    P.forEach((p, i) => { const dd = Math.hypot(p[0] - x, p[1] - y); if (dd < bd) { bd = dd; best = i; } });
+    const now = Date.now();
+    if (best >= 0 && best === lastIdx && now - lastTap < 350 && best > 0 && best < P.length - 1) { P.splice(best, 1); drag = -1; draw(); requestRender(true); pushHistory(); return; }
+    lastTap = now; lastIdx = best;
+    if (best < 0) { P.push([x, y]); P.sort((a, b) => a[0] - b[0]); best = P.findIndex(p => p[0] === x && p[1] === y); }
+    drag = best; draw(); requestRender(true);
+  };
+  cv.onpointermove = e => {
+    if (drag < 0) return; const [x, y] = pos(e), P = pts();
+    const lo = drag > 0 ? P[drag - 1][0] + .01 : 0, hi = drag < P.length - 1 ? P[drag + 1][0] - .01 : 1;
+    P[drag] = [drag === 0 ? 0 : drag === P.length - 1 ? 1 : Math.min(hi, Math.max(lo, x)), y]; draw(); requestRender(true);
+  };
+  cv.onpointerup = () => { if (drag >= 0) { drag = -1; pushHistory(); requestRender(false); } };
+  draw();
+}
+
+/* ---------- Selector de puntos con lupa (para los ojos) ---------- */
+function pickTwoPoints(src, title, sub, what = 'el centro de un ojo', other = 'el centro del otro ojo') {
+  return new Promise(resolve => {
+    const M = $('#pickModal'), cv = $('#pickCv'), ctx = cv.getContext('2d');
+    let view = { x: 0, y: 0, w: src.width, h: src.height }, pts = [], zoomed = false;
+    const draw = () => {
+      const maxW = Math.min(innerWidth - 24, 900), maxH = innerHeight - 190, k = Math.min(maxW / view.w, maxH / view.h);
+      cv.width = Math.round(view.w * k); cv.height = Math.round(view.h * k);
+      ctx.imageSmoothingQuality = 'high'; ctx.drawImage(src, view.x, view.y, view.w, view.h, 0, 0, cv.width, cv.height);
+      for (const p of pts) { const px = (p.x * src.width - view.x) / view.w * cv.width, py = (p.y * src.height - view.y) / view.h * cv.height; ctx.beginPath(); ctx.arc(px, py, 8, 0, 7); ctx.fillStyle = 'rgba(55,142,240,.9)'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
+      $('#pickT').textContent = title; $('#pickS').textContent = !zoomed ? 'Tocá la cara para acercarte' : pts.length === 0 ? sub + ': tocá ' + what : 'Ahora tocá ' + other;
+    };
+    cv.onclick = e => {
+      const r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      const X = view.x + fx * view.w, Y = view.y + fy * view.h;
+      if (!zoomed) { const z = Math.min(src.width, src.height) * .32, a = src.width / src.height; let w2 = a >= 1 ? z * a : z, h2 = a >= 1 ? z : z / a; w2 = Math.min(w2, src.width); h2 = Math.min(h2, src.height); view = { x: Math.max(0, Math.min(src.width - w2, X - w2 / 2)), y: Math.max(0, Math.min(src.height - h2, Y - h2 / 2)), w: w2, h: h2 }; zoomed = true; draw(); return; }
+      pts.push({ x: X / src.width, y: Y / src.height }); draw();
+      if (pts.length === 2) setTimeout(() => { M.style.display = 'none'; resolve(pts); }, 250);
+    };
+    $('#pickAll').onclick = () => { view = { x: 0, y: 0, w: src.width, h: src.height }; zoomed = false; pts = []; draw(); };
+    $('#pickNoZoom').onclick = () => { zoomed = true; draw(); };
+    $('#pickX').onclick = () => { M.style.display = 'none'; resolve(null); };
+    M.style.display = 'flex'; draw();
+  });
+}
+async function pickEyesTarget() {
+  if (!prevSrc) return;
+  const pts = await pickTwoPoints(prevSrc, 'Ojos cerrados', 'Esta foto'); if (!pts) return;
+  state.eyes.pts = pts; commit(); buildPanel();
+  if (!state.eyes.dpts.length) pickEyesDonor();
+}
+async function chooseDonor(title) {
+  const others = photos.filter(p => p.id !== curId);
+  if (!others.length) { toast('Agregá a la biblioteca la otra foto de la misma persona', 4000); return null; }
+  const M = $('#donorModal'); M.querySelector('.mhead b').textContent = title; $('#donorGrid').innerHTML = others.map(p => `<img src="${p.thumbEd || p.thumb}" data-did="${p.id}" alt="">`).join(''); M.style.display = 'flex';
+  const id = await new Promise(res => { $('#donorGrid').onclick = e => { const im = e.target.closest('[data-did]'); if (im) res(im.dataset.did); }; $('#donorX').onclick = () => res(null); });
+  M.style.display = 'none'; if (!id) return null;
+  busy(true); try { const dn = await loadDonor(id); busy(false); return { id, dn }; } catch (e) { busy(false); toast(e.message, 4000); return null; }
+}
+const CORNER = ['una comisura (punta) de la boca', 'la otra comisura de la boca'];
+async function pickMouthTarget() { if (!prevSrc) return; const pts = await pickTwoPoints(prevSrc, 'Boca en esta foto', 'Esta foto', CORNER[0], CORNER[1]); if (!pts) return; state.mouth.pts = pts; commit(); buildPanel(); if (!state.mouth.dpts.length) pickMouthDonor(); }
+async function pickMouthDonor() {
+  const r = await chooseDonor('Elegí la foto donde está sonriendo'); if (!r) return;
+  const pts = await pickTwoPoints(r.dn.prev, 'Sonrisa', 'Foto elegida', CORNER[0], CORNER[1]); if (!pts) return;
+  state.mouth.donorId = r.id; state.mouth.dpts = pts; commit(); buildPanel(); toast('😊 Sonrisa copiada. Ajustá el tamaño si hace falta.', 3500);
+}
+async function pickSmileAuto() { if (!prevSrc) return; const pts = await pickTwoPoints(prevSrc, 'Sonrisa leve', 'Esta foto', CORNER[0], CORNER[1]); if (!pts) return; state.smile.pts = pts; if (!state.smile.amt) state.smile.amt = 50; commit(); buildPanel(); toast('Ajustá cuánto sonríe con el deslizador', 2500); }
+async function pickEyesDonor() {
+  const others = photos.filter(p => p.id !== curId);
+  if (!others.length) { toast('Agregá a la biblioteca la otra foto donde la persona tiene los ojos abiertos', 4000); return; }
+  const M = $('#donorModal'); $('#donorGrid').innerHTML = others.map(p => `<img src="${p.thumbEd || p.thumb}" data-did="${p.id}" alt="">`).join(''); M.style.display = 'flex';
+  const id = await new Promise(res => { $('#donorGrid').onclick = e => { const im = e.target.closest('[data-did]'); if (im) res(im.dataset.did); }; $('#donorX').onclick = () => res(null); });
+  M.style.display = 'none'; if (!id) return;
+  busy(true); let dn; try { dn = await loadDonor(id); } catch (e) { busy(false); toast(e.message, 4000); return; } busy(false);
+  const pts = await pickTwoPoints(dn.prev, 'Ojos abiertos', 'Foto elegida'); if (!pts) return;
+  state.eyes.donorId = id; state.eyes.dpts = pts; commit(); buildPanel(); toast('👁️ Ojos copiados. Ajustá el tamaño y el suavizado si hace falta.', 3500);
+}
+
+
+/* ---------- Panel izquierdo (Lightroom Classic): navegador, ajustes, instantáneas, historial ---------- */
+const LBL = { exposure: 'Exposición', contrast: 'Contraste', highlights: 'Iluminaciones', shadows: 'Sombras', whites: 'Blancos', blacks: 'Negros', temp: 'Temperatura', tint: 'Matiz', vibrance: 'Intensidad', saturation: 'Saturación', clarity: 'Claridad', sharpen: 'Nitidez', denoise: 'Ruido luminancia', texture: 'Textura', dehaze: 'Quitar neblina', cHl: 'Curva: iluminaciones', cLi: 'Curva: claros', cDa: 'Curva: oscuros', cSh: 'Curva: sombras', sRadius: 'Radio de enfoque', sDetail: 'Detalle de enfoque', sMask: 'Máscara de enfoque', nrColor: 'Ruido de color', ca: 'Aberración cromática', lensVig: 'Viñeta del lente', sky: 'Realzar cielo',
+  vignette: 'Viñeta', vigMid: 'Viñeta: punto medio', vigRound: 'Viñeta: redondez', vigFeather: 'Viñeta: desvanecer', vigHl: 'Viñeta: iluminaciones', grain: 'Grano', grainSize: 'Grano: tamaño', grainRough: 'Grano: aspereza', glow: 'Brillo soñado', hdr: 'HDR', tilt: 'Miniatura', leak: 'Luz cálida', flare: 'Destello solar', haze: 'Bruma',
+  enhance: 'Auto', bw: 'Blanco y negro', preset: 'Ajuste preestablecido', presetAmt: 'Cantidad del ajuste', hsl: 'Mezcla de colores', cg: 'Gradación de color', curves: 'Curva de tonos', cal: 'Calibración', geo: 'Recortar / transformar', spots: 'Eliminar manchas', redeye: 'Ojos rojos', eyes: 'Abrir ojos', mouth: 'Copiar sonrisa', smile: 'Sonrisa leve', skin: 'Piel suave', light: 'Destacar persona', bg: 'Desenfoque y fondo', rot: 'Girar', flip: 'Espejar', print: 'Impresión', maskMode: 'Selección de persona', manual: 'Selección a mano' };
+function diffLabel(a, b) {
+  for (const k of Object.keys(b)) {
+    if (JSON.stringify(a[k]) === JSON.stringify(b[k])) continue;
+    if ((k === 'adj' || k === 'fx') && a[k]) { for (const kk of Object.keys(b[k])) if (a[k][kk] !== b[k][kk]) { const v = b[k][kk]; return (LBL[kk] || kk) + (typeof v === 'number' ? ' ' + (v > 0 ? '+' : '') + v : ''); } }
+    if (k === 'preset') { const pr = PRESETS.find(p => p.id === b.preset); return 'Perfil: ' + (pr ? pr.n : b.preset); }
+    if (k === 'enhance' || k === 'bw') return (LBL[k]) + (b[k] ? ' activado' : ' desactivado');
+    return LBL[k] || 'Ajuste';
+  }
+  return 'Ajuste';
+}
+function renderHistory() {
+  const L = $('#lhist'); if (!L) return;
+  const n = hist.length, items = [];
+  for (let j = n; j >= 1; j--) items.push(`<button data-hstep="${j}" class="${j === n ? 'act' : ''}">${escapeH(histLabels[j - 1] || 'Ajuste')}</button>`);
+  items.push(`<button data-hstep="0" class="${n === 0 ? 'act' : ''}">Abrir foto</button>`);
+  L.innerHTML = items.join('');
+}
+function goHistory(j) { let n = hist.length; while (n > j) { undo(); n--; } }
+function renderNavigator() {
+  const c = $('#navCv'); if (!c || !lastOut || getComputedStyle($('#lpanel')).display === 'none') return;
+  const w = 234, h = Math.round(w * lastOut.height / lastOut.width); c.width = w; c.height = Math.min(h, 200);
+  const k = Math.min(w / lastOut.width, c.height / lastOut.height), dw = lastOut.width * k, dh = lastOut.height * k;
+  const x = c.getContext('2d'); x.fillStyle = '#111'; x.fillRect(0, 0, c.width, c.height); x.drawImage(lastOut, (w - dw) / 2, (c.height - dh) / 2, dw, dh);
+}
+function renderLeftPresets() {
+  const L = $('#lpresets'); if (!L) return;
+  const open = new Set([...L.querySelectorAll('details[open]')].map(d => d.dataset.cat));
+  let h = '';
+  if (recipes.length) h += `<details data-cat="_u" ${open.has('_u') ? 'open' : ''}><summary>Ajustes del usuario (${recipes.length})</summary>${recipes.map(r => `<button data-lrec="${r.id}">${autoRecipe === r.id ? '⚡ ' : ''}${escapeH(r.name)}</button>`).join('')}</details>`;
+  for (const c of PCATS) { const list = PRESETS.filter(p => p.c === c); h += `<details data-cat="${c}" ${open.has(c) ? 'open' : ''}><summary>${c} (${list.length})</summary>${list.map(p => `<button data-lpre="${p.id}" class="${state.preset === p.id ? 'act' : ''}">${escapeH(p.n)}</button>`).join('')}</details>`; }
+  L.innerHTML = h;
+}
+function renderSnaps() {
+  const L = $('#lsnaps'), p = curPhoto(); if (!L) return;
+  const S = (p && p.snaps) || [];
+  L.innerHTML = S.length ? S.map((sn, i) => `<button data-snap="${i}" title="Volver a esta versión">📷 ${escapeH(sn.name)}</button>`).join('') : '<p class="note" style="padding:4px 12px">Tocá ＋ para guardar una versión de la edición.</p>';
+}
+function renderLeft() { renderLeftPresets(); renderSnaps(); renderHistory(); renderNavigator(); }
+$('#lpanel').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.cmd2) e.preventDefault();
+  if (d.lpre) { state.preset = d.lpre; if (!state.presetAmt) state.presetAmt = 100; commit(); buildPanel(); renderLeftPresets(); }
+  else if (d.lrec) { const r = recipes.find(x => x.id === d.lrec); if (r) { applyRecipe(state, r); commit(); buildPanel(); } }
+  else if (d.hstep) goHistory(+d.hstep);
+  else if (d.snap) { const p = curPhoto(), sn = p && p.snaps && p.snaps[+d.snap]; if (sn) { pushHistory(); const keep = state.print; state = normState(sn.state); state.print = keep; lastSnap = snap(); buildSources(); buildPanel(); requestRender(false); toast('Volviste a «' + sn.name + '»'); } }
+  else if (d.cmd2 === 'snap') { const p = curPhoto(); if (!p) return; p.snaps = p.snaps || []; const now = new Date(); p.snaps.push({ name: `Instantánea ${p.snaps.length + 1} · ${now.toLocaleDateString()} ${now.toLocaleTimeString().slice(0, 5)}`, state: JSON.parse(snap()) }); IDB.put(p); renderSnaps(); t.closest('details').open = true; toast('Instantánea guardada'); }
+  else if (d.cmd2 === 'clrHist') { hist = []; histLabels = []; redoStack = []; redoLabels = []; updateUndo(); }
+});
+let prevPhotoSettings = null;
+
 /* ---------- Biblioteca (como Lightroom): cada foto con su propia edición ---------- */
 let photos = [], curId = null, libFilter = 'all', selMode = false, selected = new Set(), copied = null;
 const IDB = {
@@ -1651,6 +2437,9 @@ function normState(st) {
   o.adj = { ...DEF_ADJ, ...(s2.adj || {}) }; o.fx = { ...DEF_FX, ...(s2.fx || {}) };
   o.hsl = Object.assign(defHSL(), s2.hsl || {}); o.bg = Object.assign(freshState().bg, s2.bg || {});
   o.smile = Object.assign({ pts: [], amt: 50 }, s2.smile || {}); o.print = Object.assign(freshState().print, s2.print || {});
+  o.cg = Object.assign(DEF_CG(), s2.cg || {}); o.curves = Object.assign(DEF_CURVES(), s2.curves || {}); o.cal = Object.assign(DEF_CAL(), s2.cal || {}); o.geo = Object.assign(DEF_GEO(), s2.geo || {}); o.spots = s2.spots || []; o.redeye = s2.redeye || [];
+  o.eyes = Object.assign({ pts: [], donorId: null, dpts: [], size: 110, feather: 50 }, s2.eyes || {});
+  o.mouth = Object.assign({ pts: [], donorId: null, dpts: [], size: 100, feather: 60 }, s2.mouth || {});
   return o;
 }
 function thumbOf(src, max = 320) {
@@ -1682,7 +2471,7 @@ async function importFiles(files) {
   renderLibrary(); renderFilm();
   return ids;
 }
-function editSig(st) { const o = normState(st); return JSON.stringify([o.enhance, o.bw, o.preset, o.preset === 'original' ? 100 : o.presetAmt, o.adj, o.fx, o.hsl, o.bg.mode, o.skin, o.light, o.smile.pts.length ? o.smile.amt : 0, o.rot, o.flip]); }
+function editSig(st) { const o = normState(st); return JSON.stringify([o.enhance, o.bw, o.preset, o.preset === 'original' ? 100 : o.presetAmt, o.adj, o.fx, o.hsl, o.cg, o.curves, o.cal, o.geo, o.spots.length, o.redeye.length, o.eyes.dpts.length, o.mouth.dpts.length, o.bg.mode, o.skin, o.light, o.smile.pts.length ? o.smile.amt : 0, o.rot, o.flip]); }
 function isEdited(st) { return editSig(st) !== editSig({}); }
 function curPhoto() { return photos.find(p => p.id === curId); }
 let saveT = null, thumbT = null;
@@ -1696,6 +2485,7 @@ function updateThumbs(p) {
   document.querySelectorAll(`[data-pid="${p.id}"] img, img[data-pid="${p.id}"]`).forEach(im => im.src = p.thumbEd || p.thumb);
 }
 function setView(v) {
+  document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('act', b.dataset.mod === (v === 'library' ? 'library' : v === 'edit' ? (curTab === 'print' ? 'print' : 'develop') : curModule)));
   if (v === 'library' && document.body.dataset.view === 'edit') saveCurrent();
   document.body.dataset.view = v;
   if (v === 'library') { if (tapMode) startTap(null); renderLibrary(); }
@@ -1727,6 +2517,7 @@ function renderFilm() {
 async function openPhoto(id) {
   const p = photos.find(x => x.id === id); if (!p) return;
   if (id === curId && prevSrc) { setView('edit'); return; }
+  if (prevSrc && curId && isEdited(state)) { prevPhotoSettings = recipeFrom(state); delete prevPhotoSettings.print; }
   saveCurrent(); busy(true);
   let im;
   try { im = await decodeAny(p.file); } catch (e) { busy(false); toast(e.message, 5000); return; }
@@ -1735,14 +2526,17 @@ async function openPhoto(id) {
   buildSources();
   $('#fname').textContent = p.name; $('#view').style.display = 'block';
   ['#bBefore', '#bSave'].forEach(s => $(s).disabled = false);
-  setView('edit'); updateUndo(); buildPanel(); requestRender(false); busy(false);
+  try { localStorage.setItem('riva-last', id); } catch (e) { }
+  histLabels = []; redoLabels = [];
+  setView('edit'); updateUndo(); buildPanel(); renderLeft(); requestRender(false); busy(false);
   if (needsMask()) ensureMask();
+  [state.eyes && state.eyes.donorId, state.mouth && state.mouth.donorId].filter(Boolean).forEach(id => { if (!donorCache[id]) loadDonor(id).then(() => requestRender(false)).catch(() => { }); });
 }
 function stepPhoto(d) { const l = visiblePhotos(), i = l.findIndex(p => p.id === curId); if (i >= 0 && l[i + d]) openPhoto(l[i + d].id); }
 function setRating(n) { const p = curPhoto(); if (!p) return; p.rating = p.rating === n ? 0 : n; IDB.put(p); renderFilm(); toast(p.rating ? '★'.repeat(p.rating) : 'Sin estrellas', 900); }
 function setFlag(f) { const p = curPhoto(); if (!p) return; p.flag = p.flag === f ? 0 : f; IDB.put(p); renderFilm(); toast(p.flag === 1 ? '⚑ Marcada' : p.flag === -1 ? '✕ Rechazada' : 'Sin marca', 900); }
 function copySettings() { if (!prevSrc) return; copied = recipeFrom(state); delete copied.print; toast('📋 Ajustes copiados. Pegalos en otra foto o en varias desde la biblioteca.', 3000); }
-function pasteInto(st) { const c = JSON.parse(JSON.stringify(copied)); Object.assign(st, c); st.adj = { ...DEF_ADJ, ...c.adj }; st.fx = { ...DEF_FX, ...c.fx }; st.hsl = Object.assign(defHSL(), c.hsl || {}); return st; }
+function pasteInto(st) { const c = JSON.parse(JSON.stringify(copied)); Object.assign(st, c); st.adj = { ...DEF_ADJ, ...c.adj }; st.fx = { ...DEF_FX, ...c.fx }; st.hsl = Object.assign(defHSL(), c.hsl || {}); st.cg = Object.assign(DEF_CG(), c.cg || {}); st.curves = Object.assign(DEF_CURVES(), c.curves || {}); st.cal = Object.assign(DEF_CAL(), c.cal || {}); return st; }
 function pasteSettings() { if (!copied) { toast('Primero copiá los ajustes de una foto (menú ⋯ → Copiar ajustes)', 3500); return; } pasteInto(state); commit(); buildPanel(); toast('📥 Ajustes pegados'); }
 
 /* eventos de la biblioteca */
@@ -1794,7 +2588,7 @@ async function refreshThumbs(ids) {
     try {
       const im = await decodeAny(p.file); const k = Math.min(1, 480 / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
       state = normState(p.state);
-      const S = makeSources(im, state.rot, state.flip); auto = S.auto; maskBase = null; maskCache = {}; prevSrc = S.prev; srcFull = S.full;
+      const S = makeSources(im, state.rot, state.flip, state.geo); auto = S.auto; maskBase = null; maskCache = {}; prevSrc = S.prev; srcFull = S.full;
       const out = render(S.prev, Math.max(1, Math.round(S.prev.width * .45)), Math.max(1, Math.round(S.prev.height * .45)));
       p.thumbEd = thumbOf(out); IDB.put(p); updateThumbs(p);
     } catch (e) { }
@@ -1827,14 +2621,16 @@ async function exportMany(kind, ids) {
       await new Promise(r => setTimeout(r, 20));
       let im; try { im = await decodeAny(p.file); } catch (e) { failed++; continue; }
       state = normState(p.state); state.print = printCfg;
-      const S = makeSources(im, state.rot, state.flip);
+      const S = makeSources(im, state.rot, state.flip, state.geo);
       srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
       const nm = state.maskMode === 'auto' && (state.bg.mode !== 'none' || state.skin || state.light || state.fx.tilt);
       if (nm || kind === 'pdf') { try { maskBase = await detectMaskFor(prevSrc); } catch (e) { maskBase = null; } }
+      for (const did of [state.eyes && state.eyes.donorId, state.mouth && state.mouth.donorId].filter(Boolean)) { try { await loadDonor(did); } catch (e) { } }
       const out = render(srcFull, srcFull.width, srcFull.height);
       let base = (p.name || 'foto').replace(/\.[^.]+$/, ''); used[base] = (used[base] || 0) + 1; if (used[base] > 1) base += '-' + used[base];
-      if (zip) zip.file(base + '-riva.jpg', await canvasBlob(out, .93));
+      if (zip) { applyWM(out); zip.file(base + '-riva.jpg', await withExif(await canvasBlob(out, (prefs.jpgQ || 93) / 100), p)); }
       else {
+        applyWM(out, true);
         const pc = composePrint(out, MM);
         if (activeSheet() !== 'single') {
           if (!T) { T = sheetTilerFor(activeSheet(), sizeDef()); T.scale = Math.min(MM, pxPerMM(T.SW, T.SH)); }
@@ -1863,7 +2659,408 @@ async function exportMany(kind, ids) {
   const all = await IDB.all();
   if (all && all.length) { photos = all.sort((a, b) => b.added - a.added); }
   renderLibrary();
+  let last = null; try { last = localStorage.getItem('riva-last'); } catch (e) { }
+  const start = photos.find(p => p.id === last) || photos[0];
+  if (start) { curModule = 'develop'; document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('act', b.dataset.mod === 'develop')); openPhoto(start.id); } else document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('act', b.dataset.mod === 'library'));
 })();
+
+
+/* =================== Módulos, menús y metadatos (como Lightroom Classic) =================== */
+const PKEY = 'riva-pro-prefs';
+let prefs = { author: '', copyright: '', jpgQ: 93, wm: { on: false, text: 'Riva Fotografía', pos: 'br', opacity: 55, size: 4, color: '#ffffff', print: true } };
+try { const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (o) prefs = Object.assign(prefs, o, { wm: Object.assign(prefs.wm, o.wm || {}) }); } catch (e) { }
+function savePrefs() { try { localStorage.setItem(PKEY, JSON.stringify(prefs)); } catch (e) { } }
+let curModule = 'library', compareSplit = false, splitX = .5, stackOpen = new Set();
+
+/* --- marca de agua --- */
+function applyWM(c, forPrint) {
+  const w = prefs.wm; if (!w.on || !w.text || (forPrint && !w.print)) return c;
+  const x = c.getContext('2d'), fs = Math.max(10, c.width * w.size / 100);
+  x.save(); x.globalAlpha = w.opacity / 100; x.fillStyle = w.color; x.font = `600 ${fs}px Inter, sans-serif`; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = fs * .15;
+  const m = fs * .8, tw = x.measureText(w.text).width;
+  const pos = { br: [c.width - tw - m, c.height - m], bl: [m, c.height - m], tr: [c.width - tw - m, m + fs], tl: [m, m + fs], c: [(c.width - tw) / 2, c.height / 2 + fs / 3] }[w.pos] || [m, c.height - m];
+  x.fillText(w.text, pos[0], pos[1]); x.restore(); return c;
+}
+/* --- EXIF: leer y escribir --- */
+async function piexifReady() { if (!window.piexif) await loadScript('lib/piexif.js'); return window.piexif; }
+function dmsToDeg(v, ref) { if (!v) return null; const d = v[0][0] / v[0][1] + v[1][0] / v[1][1] / 60 + v[2][0] / v[2][1] / 3600; return (ref === 'S' || ref === 'W') ? -d : d; }
+async function readExif(file) {
+  try {
+    const name = (file.name || '').toLowerCase(); if (!/\.(jpe?g|jfif)$/.test(name) && file.type !== 'image/jpeg') return null;
+    const px = await piexifReady(), buf = new Uint8Array(await file.slice(0, 262144).arrayBuffer());
+    let bin = ''; for (let i = 0; i < buf.length; i += 8192) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+    const ex = px.load(bin), z = ex['0th'] || {}, e = ex.Exif || {}, g = ex.GPS || {}, I = px.ImageIFD, X = px.ExifIFD, G = px.GPSIFD;
+    const rat = v => v ? (Array.isArray(v) ? v[0] / v[1] : v) : null;
+    const out = { make: z[I.Make], model: z[I.Model], date: e[X.DateTimeOriginal] || z[I.DateTime], iso: e[X.ISOSpeedRatings], exp: e[X.ExposureTime], f: rat(e[X.FNumber]), focal: rat(e[X.FocalLength]), lens: e[X.LensModel], artist: z[I.Artist], copyright: z[I.Copyright] };
+    const lat = dmsToDeg(g[G.GPSLatitude], g[G.GPSLatitudeRef]), lng = dmsToDeg(g[G.GPSLongitude], g[G.GPSLongitudeRef]);
+    if (lat != null && lng != null) out.gps = { lat, lng };
+    Object.keys(out).forEach(k => { if (typeof out[k] === 'string') out[k] = out[k].replace(/\0/g, '').trim(); });
+    return out;
+  } catch (e) { return null; }
+}
+async function withExif(blob, p) { // agrega autor, copyright, título y fecha al JPG exportado
+  try {
+    const m = Object.assign({}, p && p.meta), author = m.author || prefs.author, copy = m.copyright || prefs.copyright;
+    if (!author && !copy && !m.title && !(p && p.exif)) return blob;
+    const px = await piexifReady(), I = px.ImageIFD, X = px.ExifIFD;
+    const z = { [I.Software]: 'Riva Fotos Pro' }; if (author) z[I.Artist] = author; if (copy) z[I.Copyright] = copy; if (m.title || m.caption) z[I.ImageDescription] = [m.title, m.caption].filter(Boolean).join(' - ');
+    const ex = {}; const d = m.date || (p && p.exif && p.exif.date); if (d) ex[X.DateTimeOriginal] = d;
+    const exifStr = px.dump({ '0th': z, Exif: ex });
+    const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+    const out = px.insert(exifStr, url), b64 = atob(out.split(',')[1]), u8 = new Uint8Array(b64.length); for (let i = 0; i < b64.length; i++) u8[i] = b64.charCodeAt(i);
+    return new Blob([u8], { type: 'image/jpeg' });
+  } catch (e) { console.warn('exif', e); return blob; }
+}
+/* --- render de una foto de la biblioteca con su edición (para módulos) --- */
+async function renderEdited(p, maxSide, opts = {}) {
+  const saved = { state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut };
+  let out = null;
+  try {
+    const im = await decodeAny(p.file); state = normState(p.state);
+    const S = makeSources(im, state.rot, state.flip, state.geo, maxSide <= PREVIEW_MAX);
+    srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
+    const nm = state.maskMode === 'auto' && (state.bg.mode !== 'none' || state.skin || state.light || state.fx.tilt || state.adj.sky);
+    if (nm || opts.mask) { try { maskBase = await detectMaskFor(prevSrc); } catch (e) { } }
+    for (const did of [state.eyes && state.eyes.donorId, state.mouth && state.mouth.donorId].filter(Boolean)) { try { await loadDonor(did); } catch (e) { } }
+    const src = maxSide <= PREVIEW_MAX ? S.prev : S.full, [w, h] = fitSize(src.width, src.height, maxSide);
+    out = render(src, w, h); out._mask = maskBase;
+  } finally { ({ state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut } = saved); }
+  return out;
+}
+function sourcePhotos(src) {
+  if (src === 'sel') return photos.filter(p => selected.has(p.id));
+  if (src === 'flag') return photos.filter(p => p.flag === 1);
+  if (src === 'stars') return photos.filter(p => p.rating >= 3);
+  if (src === 'all') return photos.slice();
+  return visiblePhotos();
+}
+const SRC_SEL = (id, val) => `<label>Fotos<select id="${id}"><option value="vis" ${val === 'vis' ? 'selected' : ''}>Las del filtro actual</option><option value="all" ${val === 'all' ? 'selected' : ''}>Todas (${photos.length})</option><option value="flag" ${val === 'flag' ? 'selected' : ''}>Solo marcadas ⚑</option><option value="stars" ${val === 'stars' ? 'selected' : ''}>3 estrellas o más</option><option value="sel" ${val === 'sel' ? 'selected' : ''}>Las seleccionadas (${selected.size})</option></select></label>`;
+
+/* --- cambio de módulo --- */
+function setModule(m) {
+  curModule = m; document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('act', b.dataset.mod === m));
+  $('#menu').style.display = 'none';
+  if (m === 'library') { setView('library'); return; }
+  if (m === 'develop' || m === 'print') {
+    const target = curId || (visiblePhotos()[0] || photos[0] || {}).id;
+    if (!target) { toast('Primero agregá fotos a la biblioteca'); setModule('library'); return; }
+    curTab = m === 'print' ? 'print' : (curTab === 'print' ? 'edit' : curTab);
+    if (target === curId && prevSrc) { setView('edit'); buildPanel(); requestRender(false); } else openPhoto(target);
+    return;
+  }
+  if (document.body.dataset.view === 'edit') saveCurrent();
+  document.body.dataset.view = 'mod'; renderModule(m);
+}
+const modState = { book: { size: 'sq20', tpl: 'auto', margin: 6, gap: 4, bg: '#ffffff', src: 'vis', title: '', sub: '', cover: true, captions: false }, show: { dur: 4, trans: 'fade', src: 'vis', caption: false }, web: { title: 'Mi galería', sub: '', style: 'dark', size: 1600, src: 'vis' } };
+function renderModule(m) {
+  const V = $('#modview'); let h = '<div class="mod">';
+  if (m === 'map') {
+    h += `<h2>🗺️ Mapa</h2><p class="note">Las fotos que tienen ubicación GPS (las que saca el celular con la ubicación activada) aparecen acá. Tocá "Ver en el mapa" para abrirla en Google Maps. También podés escribir el lugar a mano en Metadatos.</p><div class="btnrow"><button class="btn" data-cmd="readExif">Leer ubicación de todas las fotos</button></div><div class="mcards" id="mapCards"></div>`;
+    V.innerHTML = h + '</div>'; renderMapCards(); return;
+  }
+  if (m === 'book') {
+    const b = modState.book;
+    h += `<h2>📖 Libro (álbum)</h2><p class="note">Armá un álbum con tus fotos editadas y bajalo en PDF para imprimir o mandar a encuadernar.</p><div class="mform">
+    <label>Tamaño<select data-bk="size">${[['sq20', 'Cuadrado 20×20 cm'], ['sq30', 'Cuadrado 30×30 cm'], ['a4h', 'A4 horizontal'], ['a4v', 'A4 vertical'], ['h3020', 'Horizontal 30×20 cm'], ['v2030', 'Vertical 20×30 cm']].map(([k, l]) => `<option value="${k}" ${b.size === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Diseño de páginas<select data-bk="tpl">${[['auto', 'Automático (variado)'], ['1', '1 foto por página'], ['2', '2 fotos por página'], ['3', '1 grande + 2 chicas'], ['4', '4 fotos por página']].map(([k, l]) => `<option value="${k}" ${b.tpl === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Margen (mm)<input type="number" data-bk="margin" value="${b.margin}" min="0" max="30"></label><label>Espacio entre fotos (mm)<input type="number" data-bk="gap" value="${b.gap}" min="0" max="20"></label>
+    <label>Fondo<select data-bk="bg">${[['#ffffff', 'Blanco'], ['#111111', 'Negro'], ['#f4ecdf', 'Crema']].map(([k, l]) => `<option value="${k}" ${b.bg === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    ${SRC_SEL('bkSrc', b.src)}<label>Título de la portada<input type="text" data-bk="title" value="${escapeH(b.title)}" placeholder="Ej.: Mis XV · Sofía"></label><label>Subtítulo<input type="text" data-bk="sub" value="${escapeH(b.sub)}" placeholder="Ej.: 14 de diciembre de 2026"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-bk="cover" ${b.cover ? 'checked' : ''}> Portada con la primera foto</label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-bk="captions" ${b.captions ? 'checked' : ''}> Mostrar título de cada foto</label></div>
+    <div class="btnrow"><button class="btn" data-bkact="prev">👁️ Vista previa</button><button class="btn primary" data-bkact="pdf">📖 Crear PDF del libro</button></div><div id="bookPrev"></div>`;
+  }
+  if (m === 'show') {
+    const sh = modState.show;
+    h += `<h2>🎞️ Proyección</h2><p class="note">Pasá tus fotos editadas a pantalla completa, con transiciones y música. Ideal para mostrar en la fiesta o en la tele.</p><div class="mform">
+    <label>Segundos por foto<input type="number" data-sw="dur" value="${sh.dur}" min="1" max="30"></label>
+    <label>Transición<select data-sw="trans">${[['fade', 'Fundido'], ['kb', 'Fundido con zoom suave (Ken Burns)'], ['cut', 'Corte directo']].map(([k, l]) => `<option value="${k}" ${sh.trans === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    ${SRC_SEL('shSrc', sh.src)}<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-sw="caption" ${sh.caption ? 'checked' : ''}> Mostrar título de la foto</label></div>
+    <div class="btnrow"><button class="btn" data-cmd="music">🎵 ${showMusic ? 'Música: ' + escapeH(showMusic.name) : 'Elegir música (opcional)'}</button><button class="btn primary" data-cmd="play">▶ Reproducir</button></div>`;
+  }
+  if (m === 'web') {
+    const w = modState.web;
+    h += `<h2>🌐 Web</h2><p class="note">Crea una galería web lista para subir a tu página o mandar por WhatsApp: un ZIP con la página y las fotos. Al abrir la página se ven en cuadrícula y se amplían con un toque.</p><div class="mform">
+    <label>Título<input type="text" data-wb2="title" value="${escapeH(w.title)}"></label><label>Subtítulo<input type="text" data-wb2="sub" value="${escapeH(w.sub)}"></label>
+    <label>Estilo<select data-wb2="style"><option value="dark" ${w.style === 'dark' ? 'selected' : ''}>Oscuro</option><option value="light" ${w.style === 'light' ? 'selected' : ''}>Claro</option></select></label>
+    <label>Tamaño de las fotos<select data-wb2="size">${[[1200, 'Liviano (1200 px)'], [1600, 'Normal (1600 px)'], [2048, 'Grande (2048 px)']].map(([k, l]) => `<option value="${k}" ${+w.size === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${SRC_SEL('wbSrc', w.src)}</div>
+    <div class="btnrow"><button class="btn primary" data-cmd="makeWeb">🌐 Crear galería (ZIP)</button></div>`;
+  }
+  V.innerHTML = h + '</div>';
+}
+function renderMapCards() {
+  const withG = photos.filter(p => p.exif && p.exif.gps), withL = photos.filter(p => !(p.exif && p.exif.gps) && p.meta && p.meta.location);
+  const card = (p, sub, url) => `<div class="mcard"><img src="${p.thumbEd || p.thumb}" alt=""><div><b>${escapeH(p.name)}</b><br>${sub}<br><a href="${url}" target="_blank" rel="noopener">📍 Ver en el mapa</a></div></div>`;
+  $('#mapCards').innerHTML = withG.map(p => card(p, `${p.exif.gps.lat.toFixed(5)}, ${p.exif.gps.lng.toFixed(5)}`, `https://www.google.com/maps?q=${p.exif.gps.lat},${p.exif.gps.lng}`)).join('') +
+    withL.map(p => card(p, escapeH(p.meta.location), `https://www.google.com/maps/search/${encodeURIComponent(p.meta.location)}`)).join('') ||
+    `<p class="note">Ninguna foto tiene ubicación todavía. Tocá "Leer ubicación de todas las fotos", o escribí el lugar en Metadatos.</p>`;
+}
+$('#modview').addEventListener('change', e => {
+  const t = e.target, d = t.dataset, v = t.type === 'checkbox' ? t.checked : t.type === 'number' ? +t.value : t.value;
+  if (d.bk) modState.book[d.bk] = v; if (d.sw) modState.show[d.sw] = v; if (d.wb2) modState.web[d.wb2] = v;
+  if (t.id === 'bkSrc') modState.book.src = v; if (t.id === 'shSrc') modState.show.src = v; if (t.id === 'wbSrc') modState.web.src = v;
+});
+$('#modview').addEventListener('input', e => { const t = e.target, d = t.dataset; if (t.type === 'text') { if (d.bk) modState.book[d.bk] = t.value; if (d.wb2) modState.web[d.wb2] = t.value; } });
+$('#modview').addEventListener('click', e => { const b = e.target.closest('[data-bkact]'); if (b) makeBook(b.dataset.bkact === 'pdf'); });
+
+/* --- Libro --- */
+const BOOK_SIZES = { sq20: [200, 200], sq30: [300, 300], a4h: [297, 210], a4v: [210, 297], h3020: [300, 200], v2030: [200, 300] };
+function bookSlots(tpl, W, H, m, g) {
+  const iw = W - 2 * m, ih = H - 2 * m, land = W >= H;
+  if (tpl === 1) return [[m, m, iw, ih]];
+  if (tpl === 2) return land ? [[m, m, (iw - g) / 2, ih], [m + (iw + g) / 2, m, (iw - g) / 2, ih]] : [[m, m, iw, (ih - g) / 2], [m, m + (ih + g) / 2, iw, (ih - g) / 2]];
+  if (tpl === 3) { if (land) { const bw = iw * .62; return [[m, m, bw, ih], [m + bw + g, m, iw - bw - g, (ih - g) / 2], [m + bw + g, m + (ih + g) / 2, iw - bw - g, (ih - g) / 2]]; } const bh = ih * .62; return [[m, m, iw, bh], [m, m + bh + g, (iw - g) / 2, ih - bh - g], [m + (iw + g) / 2, m + bh + g, (iw - g) / 2, ih - bh - g]]; }
+  return [[m, m, (iw - g) / 2, (ih - g) / 2], [m + (iw + g) / 2, m, (iw - g) / 2, (ih - g) / 2], [m, m + (ih + g) / 2, (iw - g) / 2, (ih - g) / 2], [m + (iw + g) / 2, m + (ih + g) / 2, (iw - g) / 2, (ih - g) / 2]];
+}
+function drawCover(x, img, X, Y, W, H, mask) {
+  const ir = img.width / img.height, br = W / H; let sw = img.width, sh = img.height; if (ir > br) sw = sh * br; else sh = sw / br;
+  const c = mask ? centroid(mask.d, mask.w, mask.h) : { x: .5, y: .45 };
+  const sx = Math.min(img.width - sw, Math.max(0, c.x * img.width - sw / 2)), sy = Math.min(img.height - sh, Math.max(0, c.y * img.height - sh * .45));
+  x.drawImage(img, sx, sy, sw, sh, X, Y, W, H);
+}
+async function makeBook(pdf) {
+  const b = modState.book, list = sourcePhotos(b.src); if (!list.length) { toast('No hay fotos para el libro con esa selección', 3000); return; }
+  const [PW, PH] = BOOK_SIZES[b.size], m = +b.margin || 0, g = +b.gap || 0, scale = pdf ? Math.min(MM * .8, pxPerMM(PW, PH)) : 1.1;
+  const pattern = b.tpl === 'auto' ? [1, 2, 3, 4, 2, 1, 3, 4] : [+b.tpl];
+  const pages = []; let i = 0, pi = 0;
+  if (b.cover) pages.push({ cover: true, items: [list[0]] }), i = 1;
+  while (i < list.length) { const n = pattern[pi++ % pattern.length]; pages.push({ tpl: n, items: list.slice(i, i + n) }); i += n; }
+  if (!pdf) pages.splice(4);
+  let doc = null; if (pdf) { await loadPDF(); try { await document.fonts.load('600 40px Caveat'); } catch (e) { } }
+  const prevBox = $('#bookPrev'); if (!pdf) prevBox.innerHTML = '';
+  progress(true, pdf ? 'Armando el libro…' : 'Vista previa…', 0);
+  for (let k = 0; k < pages.length; k++) {
+    const pg = pages[k]; progress(true, null, k / pages.length, `Página ${k + 1} de ${pages.length}`);
+    const c = document.createElement('canvas'); c.width = Math.round(PW * scale); c.height = Math.round(PH * scale);
+    const x = c.getContext('2d'); x.fillStyle = b.bg; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
+    const dark = b.bg === '#111111';
+    if (pg.cover) {
+      const img = await renderEdited(pg.items[0], pdf ? 2400 : 700, { mask: true }); drawCover(x, img, 0, 0, c.width, c.height, img._mask);
+      if (b.title || b.sub) {
+        const gr = x.createLinearGradient(0, c.height * .6, 0, c.height); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = gr; x.fillRect(0, c.height * .6, c.width, c.height * .4);
+        x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `600 ${c.width * .075}px Caveat, cursive`; if (b.title) x.fillText(b.title, c.width / 2, c.height * .86);
+        x.font = `500 ${c.width * .028}px Inter, sans-serif`; if (b.sub) x.fillText(b.sub, c.width / 2, c.height * .93);
+      }
+    } else {
+      const slots = bookSlots(pg.tpl, PW, PH, m, g);
+      for (let j = 0; j < pg.items.length; j++) {
+        const [X, Y, W2, H2] = slots[j], capH = b.captions ? 6 : 0, img = await renderEdited(pg.items[j], pdf ? 2000 : 520, { mask: true });
+        drawCover(x, img, X * scale, Y * scale, W2 * scale, (H2 - capH) * scale, img._mask);
+        if (b.captions) { const t = (pg.items[j].meta && pg.items[j].meta.title) || ''; if (t) { x.fillStyle = dark ? '#ddd' : '#333'; x.font = `500 ${3.2 * scale}px Inter, sans-serif`; x.textAlign = 'center'; x.fillText(t, (X + W2 / 2) * scale, (Y + H2 - 1.5) * scale); } }
+      }
+    }
+    if (pdf) { const data = c.toDataURL('image/jpeg', .9), o = PW > PH ? 'l' : 'p'; if (!doc) { const { jsPDF } = window.jspdf; doc = new jsPDF({ unit: 'mm', format: [PW, PH], orientation: o, compress: true }); } else doc.addPage([PW, PH], o); doc.addImage(data, 'JPEG', 0, 0, PW, PH); c.width = 0; }
+    else prevBox.appendChild(c);
+    await new Promise(r => setTimeout(r, 0));
+  }
+  progress(false);
+  if (pdf && doc) await saveBlob(doc.output('blob'), `libro-${(b.title || 'riva').replace(/[^\w]+/g, '-').toLowerCase()}.pdf`, null);
+}
+/* --- Proyección --- */
+let showMusic = null, showAudio = null, show = null;
+async function playShow() {
+  const sh = modState.show, list = sourcePhotos(sh.src); if (!list.length) { toast('No hay fotos para proyectar con esa selección', 3000); return; }
+  const O = $('#show'), cv = $('#showCv'), ctx = cv.getContext('2d'); O.style.display = 'block';
+  const fit = () => { cv.width = innerWidth * Math.min(2, devicePixelRatio || 1); cv.height = innerHeight * Math.min(2, devicePixelRatio || 1); };
+  fit(); window.addEventListener('resize', fit);
+  if (showMusic) { try { if (!showAudio) showAudio = new Audio(); showAudio.src = URL.createObjectURL(showMusic); showAudio.loop = true; await showAudio.play(); } catch (e) { } }
+  const maxS = Math.min(2400, Math.max(cv.width, cv.height)), cache = {};
+  const get = async i => { if (!cache[i]) cache[i] = renderEdited(list[i], maxS); return cache[i]; };
+  show = { i: 0, playing: true, list, t0: 0, prev: null, cur: null, stop: false };
+  const drawImg = (img, a, z) => { if (!img) return; const k = Math.min(cv.width / img.width, cv.height / img.height) * z, w = img.width * k, h = img.height * k; ctx.globalAlpha = a; ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h); ctx.globalAlpha = 1; };
+  const go = async i => { show.i = (i + list.length) % list.length; show.prev = show.cur; show.cur = await get(show.i); show.t0 = performance.now(); get((show.i + 1) % list.length); $('#showCap').textContent = sh.caption ? ((list[show.i].meta && list[show.i].meta.title) || list[show.i].name) : ''; };
+  show.go = go; await go(0);
+  const loop = now => {
+    if (!show || show.stop) return;
+    const el = (now - show.t0) / 1000, dur = Math.max(1, +sh.dur), tr = sh.trans === 'cut' ? 0 : .9;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const zc = sh.trans === 'kb' ? 1 + .06 * Math.min(1, el / (dur + tr)) : 1;
+    if (show.prev && el < tr) { drawImg(show.prev, 1, sh.trans === 'kb' ? 1.06 : 1); drawImg(show.cur, el / tr, zc); } else drawImg(show.cur, 1, zc);
+    if (show.playing && el > dur + tr) go(show.i + 1);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+$('#show').addEventListener('click', e => {
+  const b = e.target.closest('[data-sh]'); if (!b || !show) return; const a = b.dataset.sh;
+  if (a === 'x') { show.stop = true; $('#show').style.display = 'none'; if (showAudio) showAudio.pause(); show = null; }
+  else if (a === 'play') { show.playing = !show.playing; b.textContent = show.playing ? '❚❚' : '▶'; if (showAudio) show.playing ? showAudio.play().catch(() => { }) : showAudio.pause(); }
+  else if (a === 'next') show.go(show.i + 1); else if (a === 'prev') show.go(show.i - 1);
+});
+/* --- Web --- */
+async function makeWeb() {
+  const w = modState.web, list = sourcePhotos(w.src); if (!list.length) { toast('No hay fotos para la galería con esa selección', 3000); return; }
+  if (!window.JSZip) await loadScript('lib/jszip.min.js');
+  const zip = new JSZip(), items = [];
+  progress(true, 'Creando galería web…', 0);
+  for (let i = 0; i < list.length; i++) {
+    progress(true, null, i / list.length, `${i + 1} de ${list.length}`);
+    const img = await renderEdited(list[i], +w.size); applyWM(img);
+    const nm = `foto-${String(i + 1).padStart(3, '0')}.jpg`, t = document.createElement('canvas'), k = 480 / Math.max(img.width, img.height);
+    t.width = Math.round(img.width * k); t.height = Math.round(img.height * k); t.getContext('2d').drawImage(img, 0, 0, t.width, t.height);
+    zip.file('fotos/' + nm, await canvasBlob(img, .88)); zip.file('miniaturas/' + nm, await canvasBlob(t, .8));
+    items.push({ f: nm, t: (list[i].meta && list[i].meta.title) || '' });
+  }
+  const dark = w.style === 'dark', bg = dark ? '#111' : '#f6f6f4', fg = dark ? '#eee' : '#222';
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeH(w.title)}</title><style>body{margin:0;background:${bg};color:${fg};font-family:system-ui,sans-serif}header{text-align:center;padding:36px 16px 18px}h1{margin:0;font-weight:600;font-size:30px}p{opacity:.7;margin:6px 0 0}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;padding:10px;max-width:1400px;margin:0 auto}.g img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;display:block}#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center}#lb img{max-width:96vw;max-height:88vh}#lb span{position:absolute;bottom:16px;color:#fff;opacity:.85}#lb b{position:absolute;top:50%;color:#fff;font-size:40px;cursor:pointer;padding:20px;user-select:none}#lb .l{left:0}#lb .r{right:0}#lb .x{top:10px;right:10px;font-size:30px}footer{text-align:center;opacity:.5;font-size:12px;padding:24px}</style></head><body><header><h1>${escapeH(w.title)}</h1>${w.sub ? `<p>${escapeH(w.sub)}</p>` : ''}</header><div class="g">${items.map((it, i) => `<img src="miniaturas/${it.f}" data-i="${i}" alt="${escapeH(it.t)}" loading="lazy">`).join('')}</div><div id="lb"><b class="l">‹</b><img><span></span><b class="r">›</b><b class="x">✕</b></div><footer>Hecho con Riva Fotos Pro</footer><script>const F=${JSON.stringify(items)};let c=0;const lb=document.getElementById('lb'),im=lb.querySelector('img'),sp=lb.querySelector('span');function o(i){c=(i+F.length)%F.length;im.src='fotos/'+F[c].f;sp.textContent=F[c].t;lb.style.display='flex'}document.querySelector('.g').onclick=e=>{if(e.target.dataset.i)o(+e.target.dataset.i)};lb.querySelector('.l').onclick=()=>o(c-1);lb.querySelector('.r').onclick=()=>o(c+1);lb.querySelector('.x').onclick=()=>lb.style.display='none';document.onkeydown=e=>{if(lb.style.display!=='flex')return;if(e.key==='ArrowRight')o(c+1);if(e.key==='ArrowLeft')o(c-1);if(e.key==='Escape')lb.style.display='none'}<\/script></body></html>`;
+  zip.file('index.html', html);
+  progress(true, 'Guardando…', 1);
+  await saveBlob(await zip.generateAsync({ type: 'blob' }), `galeria-${w.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').toLowerCase() || 'riva'}.zip`, null);
+  progress(false);
+}
+/* --- Metadatos --- */
+let metaTargets = [];
+async function openMeta(ids) {
+  metaTargets = (ids && ids.length ? ids : curId ? [curId] : []).map(id => photos.find(p => p.id === id)).filter(Boolean);
+  if (!metaTargets.length) { toast('Abrí o seleccioná una foto'); return; }
+  const p = metaTargets[0];
+  if (p.exif === undefined) { p.exif = await readExif(p.file); IDB.put(p); }
+  const m = Object.assign({ title: '', caption: '', author: prefs.author, copyright: prefs.copyright, keywords: '', location: '', date: '' }, p.meta || {}), e = p.exif || {};
+  const row = (k, v) => v ? `<tr><td>${k}</td><td>${escapeH(String(v))}</td></tr>` : '';
+  $('#metaT').textContent = metaTargets.length > 1 ? `Metadatos de ${metaTargets.length} fotos` : 'Metadatos · ' + p.name;
+  $('#metaBody').innerHTML = `<div class="mform" style="grid-template-columns:1fr 1fr">
+   <label>Título<input type="text" data-me="title" value="${escapeH(m.title)}"></label><label>Autor<input type="text" data-me="author" value="${escapeH(m.author)}"></label>
+   <label style="grid-column:1/3">Descripción<input type="text" data-me="caption" value="${escapeH(m.caption)}"></label>
+   <label>Copyright<input type="text" data-me="copyright" value="${escapeH(m.copyright)}" placeholder="© 2026 Tu nombre"></label><label>Palabras clave<input type="text" data-me="keywords" value="${escapeH(m.keywords)}" placeholder="XV, fiesta, vals"></label>
+   <label>Ubicación<input type="text" data-me="location" value="${escapeH(m.location)}" placeholder="Salón, ciudad"></label><label>Fecha<input type="text" data-me="date" value="${escapeH(m.date || e.date || '')}" placeholder="2026:12:14 21:30:00"></label></div>
+   ${metaTargets.length > 1 ? '<p class="note">Los campos que completes se aplican a todas las fotos elegidas.</p>' : ''}
+   <div class="subt">Datos de la cámara</div><table class="metatbl">${row('Cámara', [e.make, e.model].filter(Boolean).join(' '))}${row('Lente', e.lens)}${row('Fecha de captura', e.date)}${row('ISO', e.iso)}${row('Velocidad', e.exp ? (Array.isArray(e.exp) ? (e.exp[0] / e.exp[1] < 1 ? '1/' + Math.round(e.exp[1] / e.exp[0]) : e.exp[0] / e.exp[1]) + ' s' : e.exp) : '')}${row('Diafragma', e.f ? 'f/' + (+e.f).toFixed(1) : '')}${row('Distancia focal', e.focal ? Math.round(e.focal) + ' mm' : '')}${row('GPS', e.gps ? e.gps.lat.toFixed(5) + ', ' + e.gps.lng.toFixed(5) : '')}${!e.make && !e.date ? '<tr><td colspan="2" class="note">Esta foto no trae datos de la cámara (o no es JPG).</td></tr>' : ''}</table>
+   <p class="note">Al exportar en JPG, el autor, el copyright, el título y la fecha quedan guardados dentro del archivo.</p>`;
+  $('#metaModal').style.display = 'flex';
+}
+$('#metaModal').addEventListener('click', e => {
+  const b = e.target.closest('[data-mm]'); if (!b) return;
+  if (b.dataset.mm === 'ok') {
+    const vals = {}; document.querySelectorAll('#metaBody [data-me]').forEach(i => vals[i.dataset.me] = i.value.trim());
+    metaTargets.forEach(p => { p.meta = Object.assign({}, p.meta || {}); Object.entries(vals).forEach(([k, v]) => { if (v || metaTargets.length === 1) p.meta[k] = v; }); IDB.put(p); });
+    toast('Metadatos guardados');
+  }
+  $('#metaModal').style.display = 'none';
+});
+/* --- Preferencias --- */
+function openPrefs() {
+  const w = prefs.wm;
+  $('#prefsBody').innerHTML = `<div class="subt">Autor por defecto</div><div class="mform" style="grid-template-columns:1fr 1fr"><label>Autor<input type="text" data-pf="author" value="${escapeH(prefs.author)}"></label><label>Copyright<input type="text" data-pf="copyright" value="${escapeH(prefs.copyright)}" placeholder="© 2026 Riva Fotografía"></label><label>Calidad JPG al exportar<select data-pf="jpgQ">${[[85, 'Buena (archivos livianos)'], [93, 'Muy alta'], [98, 'Máxima']].map(([k, l]) => `<option value="${k}" ${+prefs.jpgQ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  <div class="subt">Marca de agua</div><div class="mform" style="grid-template-columns:1fr 1fr"><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-wm="on" ${w.on ? 'checked' : ''}> Poner marca de agua al exportar</label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-wm="print" ${w.print ? 'checked' : ''}> También al imprimir</label>
+  <label>Texto<input type="text" data-wm="text" value="${escapeH(w.text)}"></label><label>Posición<select data-wm="pos">${[['br', 'Abajo a la derecha'], ['bl', 'Abajo a la izquierda'], ['tr', 'Arriba a la derecha'], ['tl', 'Arriba a la izquierda'], ['c', 'Centro']].map(([k, l]) => `<option value="${k}" ${w.pos === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+  <label>Opacidad (%)<input type="number" data-wm="opacity" value="${w.opacity}" min="5" max="100"></label><label>Tamaño (% del ancho)<input type="number" data-wm="size" value="${w.size}" min="1" max="15"></label>
+  <label>Color<select data-wm="color"><option value="#ffffff" ${w.color === '#ffffff' ? 'selected' : ''}>Blanco</option><option value="#000000" ${w.color === '#000000' ? 'selected' : ''}>Negro</option></select></label></div>`;
+  $('#prefsModal').style.display = 'flex';
+}
+$('#prefsModal').addEventListener('click', e => {
+  const b = e.target.closest('[data-pm]'); if (!b) return;
+  if (b.dataset.pm === 'ok') {
+    document.querySelectorAll('#prefsBody [data-pf]').forEach(i => prefs[i.dataset.pf] = i.tagName === 'SELECT' && i.dataset.pf === 'jpgQ' ? +i.value : i.value);
+    document.querySelectorAll('#prefsBody [data-wm]').forEach(i => prefs.wm[i.dataset.wm] = i.type === 'checkbox' ? i.checked : i.type === 'number' ? +i.value : i.value);
+    savePrefs(); toast('Preferencias guardadas'); if (curTab === 'print') updatePrintPreview();
+  }
+  $('#prefsModal').style.display = 'none';
+});
+/* --- Copia de seguridad del catálogo --- */
+async function backupCatalog() {
+  if (!photos.length) { toast('La biblioteca está vacía'); return; }
+  if (!window.JSZip) await loadScript('lib/jszip.min.js');
+  const zip = new JSZip(); progress(true, 'Copia de seguridad…', 0);
+  const cat = photos.map(p => { const { file, _dirty, ...r } = p; return r; });
+  zip.file('catalogo.json', JSON.stringify({ app: 'Riva Fotos Pro', version: 6, fecha: new Date().toISOString(), fotos: cat, recetas: recipes, prefs }));
+  photos.forEach((p, i) => zip.file(`originales/${p.id}__${p.name}`, p.file));
+  const blob = await zip.generateAsync({ type: 'blob' }, m => progress(true, null, m.percent / 100, 'Comprimiendo…'));
+  progress(false); await saveBlob(blob, `catalogo-riva-${new Date().toISOString().slice(0, 10)}.zip`, null);
+}
+$('#fRestore').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    if (!window.JSZip) await loadScript('lib/jszip.min.js');
+    progress(true, 'Restaurando catálogo…', 0);
+    const zip = await JSZip.loadAsync(f), cat = JSON.parse(await zip.file('catalogo.json').async('string'));
+    let n = 0;
+    for (const r of cat.fotos) {
+      if (photos.some(p => p.id === r.id)) continue;
+      const ent = zip.file(`originales/${r.id}__${r.name}`); if (!ent) continue;
+      const blob = await ent.async('blob'), file = new File([blob], r.name, { type: blob.type || '' });
+      const ph = Object.assign({}, r, { file }); photos.push(ph); IDB.put(ph); n++;
+      progress(true, null, n / cat.fotos.length, r.name);
+    }
+    if (cat.recetas && cat.recetas.length) { cat.recetas.forEach(rc => { if (!recipes.some(x => x.id === rc.id)) recipes.push(rc); }); saveRecipes(); }
+    photos.sort((a, b) => b.added - a.added); progress(false); setModule('library'); toast(`Catálogo restaurado: ${n} fotos`, 3000);
+  } catch (err) { progress(false); toast('No se pudo restaurar: ' + err.message, 5000); }
+});
+$('#fPresets').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const o = JSON.parse(await f.text()), list = o.recetas || o.list || o; let n = 0; list.forEach(r => { if (r && r.cfg && !recipes.some(x => x.id === r.id)) { recipes.push(r); n++; } }); saveRecipes(); toast(`${n} ajustes preestablecidos cargados`); buildPanel(); }
+  catch (err) { toast('Archivo no válido', 3000); }
+});
+$('#fMusic').addEventListener('change', e => { showMusic = e.target.files[0] || null; e.target.value = ''; if (curModule === 'show') renderModule('show'); });
+/* --- estrellas, marcas, etiquetas, pilas --- */
+function setLabel(c) { const tg = selMode && selected.size ? [...selected].map(id => photos.find(p => p.id === id)) : [curPhoto()]; tg.filter(Boolean).forEach(p => { p.label = p.label === c ? '' : c; IDB.put(p); }); renderFilm(); renderLibrary(); }
+function stackSelected() { const ids = [...selected]; if (ids.length < 2) { toast('Seleccioná 2 o más fotos para apilarlas'); return; } const sid = 's' + Date.now().toString(36); ids.forEach((id, i) => { const p = photos.find(x => x.id === id); p.stack = sid; p.stackTop = i === 0; IDB.put(p); }); selected.clear(); selMode = false; renderLibrary(); toast(`Pila de ${ids.length} fotos`); }
+function unstack() { const ids = selMode && selected.size ? [...selected] : curId ? [curId] : []; const sids = new Set(ids.map(id => (photos.find(p => p.id === id) || {}).stack).filter(Boolean)); photos.forEach(p => { if (sids.has(p.stack)) { delete p.stack; delete p.stackTop; IDB.put(p); } }); renderLibrary(); toast('Pila deshecha'); }
+/* --- comparación antes / después lado a lado --- */
+function toggleCompare() { compareSplit = !compareSplit; if (lastOut) drawView(lastOut); toast(compareSplit ? 'Antes | Después: arrastrá la línea' : 'Comparación desactivada', 1500); }
+/* --- comandos de menú --- */
+function runCmd(c) {
+  document.querySelectorAll('.mm.open').forEach(m => m.classList.remove('open')); $('#menu').style.display = 'none';
+  const inEdit = document.body.dataset.view === 'edit';
+  if (c.startsWith('mod:')) return setModule(c.slice(4));
+  if (c.startsWith('lbl:')) return setLabel(c.slice(4));
+  if (c.startsWith('star')) { const n = +c.slice(4); if (inEdit) { const p = curPhoto(); if (p) { p.rating = n; IDB.put(p); renderFilm(); } } else [...selected].forEach(id => { const p = photos.find(x => x.id === id); p.rating = n; IDB.put(p); }), renderLibrary(); return; }
+  const needPhoto = () => { if (!prevSrc || !inEdit) { toast('Abrí una foto en Revelar'); return true; } return false; };
+  switch (c) {
+    case 'import': { const i = document.querySelector('.addbtn .filein') || document.querySelector('.filein'); i && i.click(); break; }
+    case 'exportCur': if (!needPhoto()) $('#bSave').click(); break;
+    case 'exportSel': if (!selected.size) { setModule('library'); selMode = true; renderLibrary(); toast('Seleccioná las fotos y tocá Exportar'); } else exportMany('zip', [...selected]); break;
+    case 'backup': backupCatalog(); break;
+    case 'restore': $('#fRestore').click(); break;
+    case 'loadPresets': $('#fPresets').click(); break;
+    case 'savePresets': saveBlob(new Blob([JSON.stringify({ recetas: recipes }, null, 1)], { type: 'application/json' }), 'mis-ajustes-riva.json', null); break;
+    case 'undo': undo(); break; case 'redo': redo(); break;
+    case 'copy': if (!needPhoto()) copySettings(); break; case 'paste': if (!needPhoto()) pasteSettings(); break;
+    case 'pasteSel': if (!copied) toast('Primero copiá ajustes'); else { setModule('library'); selMode = true; renderLibrary(); toast('Seleccioná las fotos y tocá Pegar ajustes'); } break;
+    case 'selAll': setModule('library'); selMode = true; visiblePhotos().forEach(p => selected.add(p.id)); renderLibrary(); break;
+    case 'selNone': selected.clear(); renderLibrary(); break;
+    case 'prefs': openPrefs(); break;
+    case 'rotl': case 'rotr': case 'flip': if (!needPhoto()) { if (c === 'flip') state.flip = !state.flip; else state.rot = (state.rot + (c === 'rotr' ? 90 : 270)) % 360; pushHistory(); buildSources(); requestRender(false); } break;
+    case 'flag': setFlag(1); break; case 'reject': setFlag(-1); break; case 'unflag': { const p = curPhoto(); if (p) { p.flag = 0; IDB.put(p); renderFilm(); } break; }
+    case 'stack': setModule('library'); stackSelected(); break; case 'unstack': unstack(); break;
+    case 'remove': setModule('library'); selMode = true; renderLibrary(); toast('Seleccioná y tocá Quitar'); break;
+    case 'meta': openMeta(selMode && selected.size ? [...selected] : null); break;
+    case 'metaAll': openPrefs(); break;
+    case 'readExif': (async () => { progress(true, 'Leyendo datos de la cámara…', 0); for (let i = 0; i < photos.length; i++) { const p = photos[i]; if (p.exif === undefined || p.exif === null) { p.exif = await readExif(p.file); IDB.put(p); } progress(true, null, i / photos.length); } progress(false); if (curModule === 'map') renderMapCards(); toast('Listo'); })(); break;
+    case 'compare': if (!needPhoto()) toggleCompare(); break;
+    case 'histo': histOn = !histOn; if (lastOut) drawHisto(lastOut); break;
+    case 'guides': if (!needPhoto()) { curTab = 'geo'; buildPanel(); requestRender(false); } break;
+    case 'togglePanel': document.body.classList.toggle('nopanel'); break;
+    case 'toggleFilm': document.body.classList.toggle('nofilm'); break;
+    case 'help': $('#helpBody').innerHTML = [['G', 'Biblioteca (cuadrícula)'], ['D', 'Revelar'], ['← →', 'Foto anterior / siguiente'], ['0 a 5', 'Estrellas'], ['6 7 8 9', 'Etiqueta roja, amarilla, verde, azul'], ['P / X / U', 'Marcar / rechazar / quitar marca'], ['Y', 'Comparar antes y después'], ['I', 'Metadatos'], ['Ctrl+Z / Ctrl+Y', 'Deshacer / rehacer'], ['Ctrl+C / Ctrl+V', 'Copiar / pegar ajustes'], ['Tab', 'Ocultar paneles'], ['Esc', 'Volver a la biblioteca']].map(([k, d]) => `<b style="display:inline-block;min-width:150px">${k}</b>${d}`).join('<br>'); $('#helpModal').style.display = 'flex'; break;
+    case 'about': toast('Riva Fotos Pro · versión 6 · tus fotos se procesan en tu dispositivo', 4000); break;
+    case 'music': $('#fMusic').click(); break;
+    case 'play': playShow(); break;
+    case 'makeWeb': makeWeb(); break;
+  }
+}
+document.addEventListener('click', e => {
+  const mb = e.target.closest('.mmb');
+  if (mb) { const mm = mb.parentElement, was = mm.classList.contains('open'); document.querySelectorAll('.mm.open').forEach(m => m.classList.remove('open')); if (!was) mm.classList.add('open'); return; }
+  if (!e.target.closest('.mm')) document.querySelectorAll('.mm.open').forEach(m => m.classList.remove('open'));
+  const c = e.target.closest('[data-cmd]'); if (c) { runCmd(c.dataset.cmd); return; }
+  const m = e.target.closest('[data-mod]'); if (m) setModule(m.dataset.mod);
+});
+document.addEventListener('mouseover', e => { const mb = e.target.closest('.mmb'); if (mb && document.querySelector('.mm.open') && !mb.parentElement.classList.contains('open')) { document.querySelectorAll('.mm.open').forEach(m => m.classList.remove('open')); mb.parentElement.classList.add('open'); } });
+$('#helpModal').addEventListener('click', e => { if (e.target.closest('[data-hm]')) $('#helpModal').style.display = 'none'; });
+$('#film').addEventListener('click', e => { const l = e.target.closest('[data-lbl]'); if (l) setLabel(l.dataset.lbl); });
+document.addEventListener('keydown', e => {
+  if (/input|select|textarea/i.test(e.target.tagName || '')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'c' && document.body.dataset.view === 'edit') { e.preventDefault(); copySettings(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'v' && document.body.dataset.view === 'edit') { e.preventDefault(); pasteSettings(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === 'd' && photos.length) setModule('develop');
+  else if (k === 'y' && document.body.dataset.view === 'edit') toggleCompare();
+  else if (k === 'i' && (curId || selected.size)) openMeta(selMode && selected.size ? [...selected] : null);
+  else if (k === 'u' && document.body.dataset.view === 'edit') runCmd('unflag');
+  else if (e.key === 'Tab') { e.preventDefault(); document.body.classList.toggle('nopanel'); }
+  else if (e.key === 'F6') { e.preventDefault(); document.body.classList.toggle('nofilm'); }
+  else if (/^[6-9]$/.test(e.key) && document.body.dataset.view === 'edit') setLabel(['red', 'yellow', 'green', 'blue'][+e.key - 6]);
+});
 
 /* ---------- Versión para la compu ---------- */
 if (window.__RIVA_OFFLINE) { $('#bPC').style.display = 'none'; const b2 = $('#bPC2'); if (b2) b2.parentElement.style.display = 'none'; }
@@ -1898,7 +3095,7 @@ function showInstall() {
   if (!deferredInstall && !ios) return;
   const b = document.createElement('div'); b.id = 'instBar';
   b.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:12px;z-index:28;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:13.5px';
-  b.innerHTML = `<img src="icons/icon-192.png" style="width:40px;height:40px;border-radius:9px"><div style="flex:1">${deferredInstall ? '<b>Instalá Riva Foto</b><br><span style="color:#aaa">Queda con su ícono, como una app</span>' : '<b>Instalá Riva Foto</b><br><span style="color:#aaa">Tocá <b>Compartir</b> ⬆️ y después <b>Agregar a inicio</b></span>'}</div>${deferredInstall ? '<button class="btn primary" id="instGo">Instalar</button>' : ''}<button class="ib" id="instX" aria-label="Cerrar">✕</button>`;
+  b.innerHTML = `<img src="icons/icon-192.png" style="width:40px;height:40px;border-radius:9px"><div style="flex:1">${deferredInstall ? '<b>Instalá Riva Fotos</b><br><span style="color:#aaa">Queda con su ícono, como una app</span>' : '<b>Instalá Riva Fotos</b><br><span style="color:#aaa">Tocá <b>Compartir</b> ⬆️ y después <b>Agregar a inicio</b></span>'}</div>${deferredInstall ? '<button class="btn primary" id="instGo">Instalar</button>' : ''}<button class="ib" id="instX" aria-label="Cerrar">✕</button>`;
   document.body.appendChild(b);
   $('#instX').onclick = () => b.remove();
   if (deferredInstall) $('#instGo').onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; b.remove(); };
