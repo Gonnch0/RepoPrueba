@@ -271,6 +271,62 @@ body.nofilm #film{display:none!important}
 #lpresets button.act,#lhist button.act{background:#3a3a3a;color:#fff}
 #lhist{max-height:260px;overflow-y:auto}#lhist button{padding-left:14px}#lsnaps button{padding-left:14px}
 .lfoot{margin-top:auto;display:flex;gap:6px;padding:10px;border-top:1px solid #2a2a2a;position:sticky;bottom:0;background:var(--panel)}.lfoot button{flex:1}
+
+#library{display:flex;flex-direction:column}
+#ltree{display:none}
+#lmain{flex:1;min-height:0;overflow-y:auto;position:relative}
+.ltools{align-items:center}
+#lsearch{background:#222;border:1px solid #3a3a3a;border-radius:999px;color:#eee;padding:6px 12px;font-size:13px;width:150px;font-family:inherit}
+#lsize{width:110px}
+#lgrid{display:block!important;padding:0 6px 120px!important}
+.fsec{margin:10px 4px 18px}
+.fhead{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #2a2a2a;margin-bottom:8px}
+.fhead .fic{font-size:30px;line-height:1}.fhead b{font-size:17px;font-weight:600}.fhead .fd{font-size:12px;color:#999}
+.fdesc{background:none;border:none;color:#aaa;font-size:13px;width:100%;padding:2px 6px 8px;font-style:italic;font-family:inherit}.fdesc:focus{outline:1px solid #444;color:#eee;font-style:normal}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--th,150px),1fr));gap:8px}
+.fgrid .li{aspect-ratio:1;background:#1c1c1c;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;border-radius:3px;overflow:hidden}
+.fgrid .li img{max-width:92%;max-height:92%;width:auto!important;height:auto!important;object-fit:contain!important;box-shadow:0 2px 8px rgba(0,0,0,.6);border:3px solid #fff}
+.fgrid .li.sel{background:#1d3550;outline:2px solid #378ef0}
+.fgrid .li .ph{width:60%;height:60%;background:#2a2a2a;border-radius:3px}
+#tray{display:flex;align-items:center;gap:10px;background:#1b1b1b;border-top:1px solid #333;padding:8px 12px calc(8px + env(safe-area-inset-bottom));flex-wrap:wrap}
+#trayInfo{display:flex;align-items:center;gap:10px;font-size:13px;color:#ccc;flex:1;min-width:200px}#trayInfo img{height:42px;border:2px solid #fff;box-shadow:0 2px 6px #000}
+.tacts{display:flex;gap:4px;flex-wrap:wrap}
+.tacts button{background:#262626;border:1px solid #3a3a3a;color:#eee;border-radius:6px;padding:6px 10px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+.tacts button span{font-size:11px;color:#bbb}
+body.selmode #tray{display:none}
+#pprint{position:fixed;inset:0;background:#141414;z-index:31;display:none}
+#pprint.on{display:flex}
+.pp-left{width:300px;flex:0 0 300px;background:#1e1e1e;border-right:1px solid #333;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.pp-h{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#999;margin:12px 0 4px;font-weight:600}
+.pp-lay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pp-lay button{background:#262626;border:1.5px solid #3a3a3a;border-radius:6px;color:#ddd;padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pp-lay button.act{border-color:#378ef0;background:#1d2a3a;color:#fff}
+.pp-lay svg{width:34px;height:42px}
+.pp-btns{display:flex;flex-direction:column;gap:6px;margin-top:16px}.pp-btns .btn{padding:11px}
+.pp-main{flex:1;overflow-y:auto;padding:16px}
+.pp-top{color:#ccc;font-size:14px;margin-bottom:12px}
+#ppPages{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+#ppPages figure{margin:0;text-align:center}#ppPages canvas{box-shadow:0 4px 18px rgba(0,0,0,.7);background:#fff;max-width:100%}
+#ppPages figcaption{font-size:12px;color:#999;margin-top:6px}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea img{display:block;page-break-after:always;break-after:page;margin:0}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+}
+@media (max-width:800px){ #pprint.on{flex-direction:column} .pp-left{width:auto;flex:0 0 auto;max-height:52vh;border-right:none;border-bottom:1px solid #333} }
+@media (min-width:900px){
+  #library{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  #ltree{display:flex;flex-direction:column;grid-row:1;grid-column:1;overflow-y:auto;background:#1a1a1a;border-right:1px solid #2c2c2c;padding:6px 0}
+  #lmain{grid-row:1;grid-column:2}
+  #tray{grid-row:2;grid-column:1/3}
+}
+.tsec{font-size:12.5px;font-weight:600;color:#ddd;padding:8px 10px 4px;background:#222;margin-top:4px}
+.tnode{display:block;width:100%;text-align:left;background:none;border:none;color:#ccc;font-size:13px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnode em{color:#888;font-style:normal;font-size:12px}.tnode:hover{background:#2a2a2a}.tnode.act{background:#2f5f94;color:#fff}.tnode.act em{color:#dde}
+.tnode.lock{color:#e6b450}
+.tadd{display:block;width:calc(100% - 16px);margin:8px;background:#262626;border:1px dashed #555;color:#ccc;border-radius:6px;padding:8px;font-size:12.5px}
 #printPrev{display:block;max-width:100%;max-height:150px;margin:6px auto;box-shadow:0 2px 12px rgba(0,0,0,.6);background:#fff}
 #saveModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;padding:16px;gap:12px}
 #saveModal img{max-width:100%;max-height:72vh;box-shadow:0 4px 30px #000}
@@ -335,10 +391,13 @@ body.nofilm #film{display:none!important}
     <button data-cmd="restore">♻️ Restaurar catálogo</button>
     <button data-cmd="prefs">⚙️ Preferencias y marca de agua</button>
     <button id="bPC">💻 Descargar para la compu (sin internet)</button>
-    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Fotos Pro · versión 7.1 (imprimir varias)</div>
+    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Fotos Pro · versión 8 (biblioteca Picasa)</div>
   </div>
   <div id="library">
-    <div class="ltools"><div class="chips" id="lfilter"></div><div class="lsort note" id="lsel"></div></div>
+    <aside id="ltree"></aside>
+    <div id="lmain">
+    <div class="ltools"><button class="btn" data-cmd="addFolder">📁 Agregar carpeta</button><div class="chips" id="lfilter"></div><input type="text" id="lsearch" placeholder="🔍 Buscar"><input type="range" id="lsize" min="80" max="280" value="150" title="Tamaño de las miniaturas"><div class="lsort note" id="lsel"></div></div>
+    <div class="chips only-mob" id="lfoldm"></div>
     <div id="lgrid"></div>
     <div id="lempty">
       <svg viewBox="0 0 24 24" fill="none" stroke="#378ef0" stroke-width="1.2" width="64" height="64"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
@@ -349,6 +408,11 @@ body.nofilm #film{display:none!important}
       <p><button class="btn" id="bPC2" style="margin-top:4px">💻 Descargar para la compu (sin internet)</button></p>
       <p style="margin-top:14px;font-size:12px">Las fotos se procesan en tu dispositivo, no se suben a ningún lado.</p>
     </div>
+    </div>
+    <div id="tray"><div id="trayInfo"></div><div class="tacts">
+      <button data-tray="rotl" title="Girar a la izquierda">⟲</button><button data-tray="rotr" title="Girar a la derecha">⟳</button><button data-tray="star" title="Marcar">⚑</button>
+      <button data-tray="print">🖨️<span>Imprimir</span></button><button data-tray="mail">✉️<span>Correo</span></button><button data-tray="export">📤<span>Exportar</span></button><button data-tray="edit">🎨<span>Editar</span></button><button data-tray="eyes">👁️<span>Ojos</span></button>
+    </div></div>
     <span class="fab pick only-mob" title="Agregar fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><input type="file" class="filein" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.hif,.jxl,.tif,.tiff,.svg,.ico,.psd,.dng,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.rwl,.pef,.ptx,.srw,.x3f,.3fr,.erf,.kdc,.dcr,.mrw,.mos,.mef,.iiq,.raw,.gpr,.fff" multiple></span>
     <div id="selbar">
       <span id="selN">0 seleccionadas</span>
@@ -390,7 +454,17 @@ body.nofilm #film{display:none!important}
 <div id="metaModal" class="modal2"><div class="mhead"><b id="metaT">Metadatos</b><button class="btn" data-mm="x">Cancelar</button><button class="btn primary" data-mm="ok">Guardar</button></div><div id="metaBody" style="width:100%;max-width:640px"></div></div>
 <div id="prefsModal" class="modal2"><div class="mhead"><b>Preferencias</b><button class="btn" data-pm="x">Cancelar</button><button class="btn primary" data-pm="ok">Guardar</button></div><div id="prefsBody" style="width:100%;max-width:640px"></div></div>
 <div id="helpModal" class="modal2"><div class="mhead"><b>Atajos de teclado</b><button class="btn" data-hm="x">Cerrar</button></div><div id="helpBody" style="width:100%;max-width:640px;line-height:1.9;font-size:14px"></div></div>
-<input type="file" id="fRestore" accept=".zip" style="display:none"><input type="file" id="fPresets" accept=".json" style="display:none"><input type="file" id="fMusic" accept="audio/*" style="display:none">
+<input type="file" id="fDir" webkitdirectory multiple style="display:none"><input type="file" id="fRestore" accept=".zip" style="display:none"><input type="file" id="fPresets" accept=".json" style="display:none"><input type="file" id="fMusic" accept="audio/*" style="display:none">
+<div id="pprint"><div class="pp-left">
+  <div class="pp-h">Diseño de impresión</div><div class="pp-lay" id="ppLay"></div>
+  <div class="pp-h">Papel</div><select class="sel" id="ppPaper"></select>
+  <div class="pp-h">Ajuste</div><div class="chips" id="ppFit"></div>
+  <div class="pp-h">Bordes y texto</div><div class="chips" id="ppBorder"></div>
+  <div class="pp-h">Copias por imagen</div><div class="row" style="gap:10px"><button class="btn" data-ppc="-1">−</button><b id="ppCopies" style="min-width:26px;text-align:center;font-size:16px">1</b><button class="btn" data-ppc="1">＋</button></div>
+  <div class="pp-btns"><button class="btn primary" id="ppPrint">🖨️ Imprimir</button><button class="btn" id="ppPdf">📄 Guardar PDF</button><button class="btn" id="ppBack">← Volver a la biblioteca</button></div>
+  <p class="note" id="ppNote"></p>
+ </div><div class="pp-main"><div class="pp-top" id="ppInfo"></div><div id="ppPages"></div></div></div>
+<div id="printArea"></div><style id="pageStyle"></style>
 <div id="prog"><div class="pbox"><b id="progT">Procesando…</b><div class="pbar"><div id="progB"></div></div><span id="progS" class="note"></span></div></div>
 <div id="saveModal">
   <img id="saveImg" alt="Foto lista">
@@ -29652,7 +29726,7 @@ function donorIds(st) { return [...new Set([st.eyes && st.eyes.donorId, st.mouth
 async function loadDonor(id) {
   if (!id) return null; if (donorCache[id]) return donorCache[id];
   const p = photos.find(x => x.id === id); if (!p) return null;
-  const im = await decodeAny(p.file), st = normState(p.state);
+  const im = await decodeAny(await fileOf(p)), st = normState(p.state);
   const S = makeSources(im, st.rot, st.flip, st.geo), c = S.full;
   donorOrder.push(id); while (donorOrder.length > 8) { const old = donorOrder.shift(); if (!donorIds(state).includes(old)) delete donorCache[old]; else donorOrder.push(old); if (donorOrder.length > 16) break; }
   donorCache[id] = { w: c.width, h: c.height, data: c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, prev: S.prev };
@@ -30809,6 +30883,7 @@ $('#panel').addEventListener('click', e => {
   else if (d.pset) { state.print[d.pset] = d.v; pushHistory(); savePrintPref(); buildPanel(); }
   else if (d.rec) recipeAction('rec', d.rec);
   else if (d.act && d.act.startsWith('rec')) recipeAction(d.act);
+  else if (d.act === 'ppOpen') openPicasaPrint(printList().filter((v, i, a) => a.indexOf(v) === i));
   else if (d.act === 'pdf') exportPrint('pdf');
   else if (d.act === 'pjpg') exportPrint('jpg');
 });
@@ -30933,7 +31008,7 @@ function printPanel() {
   h += `<div class="grp">Qué fotos imprimir</div><div class="chips">${wc('one', 'Solo esta foto')}${wc('all', `Todas (${nAll})`)}${wc('sel', `Seleccionadas (${nSel})`, !nSel)}${wc('flag', `Marcadas ⚑ (${nFlag})`, !nFlag)}</div>`;
   h += `<div class="grp">Copias de cada foto</div><div class="row" style="gap:10px"><button class="btn" data-copies="-1">−</button><b style="min-width:28px;text-align:center;font-size:16px">${p.copies || 1}</b><button class="btn" data-copies="1">＋</button><span class="note">${(p.copies || 1) > 1 ? 'Se repite cada foto ' + (p.copies || 1) + ' veces' : 'Cada foto sale una sola vez'}</span></div>`;
   h += `<canvas id="printPrev"></canvas><p class="note" id="printInfo" style="text-align:center"></p>`;
-  h += `<div class="btnrow"><button class="btn primary" data-act="pdf">🖨️ PDF para imprimir</button><button class="btn" data-act="pjpg">Guardar JPG</button></div><p class="note">Con varias por hoja, cada lugar lleva una foto distinta en el orden en que las subiste. La misma foto se repite solo si subís las copias.</p>`;
+  h += `<div class="btnrow"><button class="btn primary" data-act="ppOpen">🖨️ Imprimir (estilo Picasa)</button></div><div class="btnrow"><button class="btn" data-act="pdf">📄 PDF</button><button class="btn" data-act="pjpg">Guardar JPG</button></div><p class="note">Con varias por hoja, cada lugar lleva una foto distinta en el orden en que las subiste. La misma foto se repite solo si subís las copias.</p>`;
   return h;
 }
 const MM = 300 / 25.4;
@@ -31292,7 +31367,7 @@ async function analyzeFaces(canvas) {
 const EAR_CLOSED = .17, EAR_OPEN = .21;
 async function facesOf(p) {
   if (p.faces) return p.faces;
-  const im = await decodeAny(p.file), st = normState(p.state), S = makeSources(im, st.rot, st.flip, st.geo, true);
+  const im = await decodeAny(await fileOf(p)), st = normState(p.state), S = makeSources(im, st.rot, st.flip, st.geo, true);
   p.faces = await analyzeFaces(S.prev); p.facesGeo = JSON.stringify(st.geo) + st.rot + st.flip; IDB.put(p); return p.faces;
 }
 function photoTime(p) { const d = p.exif && p.exif.date; if (d) { const m = /(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/.exec(d); if (m) return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]); } return null; }
@@ -31303,7 +31378,7 @@ async function autoFixEyes(ids, opts = {}) {
   try {
     for (let i = 0; i < targets.length; i++) {
       const p = targets[i]; progress(true, null, i / targets.length, `${i + 1} de ${targets.length}: ${p.name}`);
-      if (p.exif === undefined) p.exif = await readExif(p.file);
+      if (p.exif === undefined) p.exif = await readExif(await fileOf(p));
       const faces = await facesOf(p), st = normState(p.state);
       const avgE = f => (f.ear[0] + f.ear[1]) / 2;
       const closed = faces.filter(f => avgE(f) < .26); // candidatos (cerrados o medio cerrados); se confirma comparando con la misma persona
@@ -31341,6 +31416,202 @@ async function autoFixEyes(ids, opts = {}) {
   return fixed;
 }
 
+
+/* =================== Biblioteca estilo Picasa: carpetas, bandeja e impresión directa =================== */
+let libFolder = '*', libSearch = '', thumbSize = 150, lastClickIdx = -1, dirRoots = [];
+function importFolderName() { const d = new Date(); return `Importadas el ${d.toLocaleDateString('es-AR')}`; }
+async function fileOf(p) {
+  if (p.file) return p.file;
+  if (p.fh) { try { return await p.fh.getFile(); } catch (e) { throw new Error('Volvé a conectar la carpeta «' + (p.folder || '').split('/')[0] + '» (tocala en la lista de carpetas)'); } }
+  throw new Error('No encuentro el archivo de ' + p.name);
+}
+async function fastThumb(f) {
+  try { const bm = await createImageBitmap(f, { resizeWidth: 360, resizeQuality: 'medium' }); const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); bm.close && bm.close(); return c.toDataURL('image/jpeg', .8); }
+  catch (e) { const im = await decodeAny(f); return thumbOf(im); }
+}
+const IMG_EXT = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|heic|heif|hif|tiff?|psd|dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|raf|orf|rw2|rwl|pef|srw|x3f|3fr|erf|kdc|dcr|mrw|raw)$/i;
+async function walkDir(h, path, out) {
+  for await (const [name, e] of h.entries()) {
+    if (name.startsWith('.')) continue;
+    if (e.kind === 'directory') await walkDir(e, path + '/' + name, out);
+    else if (IMG_EXT.test(name)) out.push({ fh: e, name, folder: path, path: path + '/' + name });
+  }
+}
+let thumbQ = [], thumbBusy = 0;
+function queueThumb(p) { if (!thumbQ.includes(p)) thumbQ.push(p); pumpThumbs(); }
+async function pumpThumbs() {
+  while (thumbBusy < 2 && thumbQ.length) {
+    const p = thumbQ.shift(); thumbBusy++;
+    (async () => { try { const f = await fileOf(p); p.mtime = f.lastModified; p.thumb = await fastThumb(f); IDB.put(p); updateThumbs(p); } catch (e) { } thumbBusy--; pumpThumbs(); })();
+  }
+}
+async function scanRoot(root, quiet) {
+  const found = []; if (!quiet) progress(true, 'Leyendo la carpeta «' + root.name + '»…', 0, 'Buscando fotos…');
+  try { await walkDir(root.h, root.name, found); } catch (e) { progress(false); toast('No pude leer la carpeta: ' + e.message, 4000); return; }
+  const byPath = new Map(photos.filter(p => p.dirId === root.id).map(p => [p.path, p])), seen = new Set(), ar = recipes.find(r => r.id === autoRecipe), added = [];
+  for (const it of found) {
+    seen.add(it.path); const ex = byPath.get(it.path);
+    if (ex) { ex.fh = it.fh; continue; }
+    const st = freshState(); if (ar) applyRecipe(st, ar);
+    const ph = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: it.name, fh: it.fh, file: null, dirId: root.id, path: it.path, folder: it.folder, thumb: '', thumbEd: null, state: JSON.parse(JSON.stringify(st)), flag: 0, rating: 0, added: Date.now() + added.length, edited: !!ar, mtime: 0 };
+    photos.push(ph); added.push(ph); IDB.put(ph);
+  }
+  const gone = photos.filter(p => p.dirId === root.id && !seen.has(p.path)); gone.forEach(p => IDB.del(p.id)); photos = photos.filter(p => !gone.includes(p));
+  root.locked = false; progress(false); renderLibrary();
+  photos.filter(p => p.dirId === root.id && !p.thumb).forEach(queueThumb);
+  if (!quiet) toast(`📁 «${root.name}»: ${found.length} fotos${added.length && added.length !== found.length ? ` (${added.length} nuevas)` : ''}`, 3500);
+  if (added.length && added.length <= 150 && prefs.autoEyes !== false && photos.length > 1) setTimeout(() => autoFixEyes(added.map(p => p.id), { quiet: true }), 1500);
+}
+async function addFolder() {
+  if (window.showDirectoryPicker && !window.claude) {
+    try {
+      const h = await showDirectoryPicker({ mode: 'read', id: 'riva-fotos' });
+      const root = { id: 'd' + Date.now().toString(36), name: h.name, h }; dirRoots.push(root); await IDB.putDir({ id: root.id, name: root.name, h });
+      libFolder = root.name; await scanRoot(root); return;
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  $('#fDir').click(); // alternativa: copiar las fotos de la carpeta a la app
+}
+async function reconnect(root) {
+  try { if ((await root.h.requestPermission({ mode: 'read' })) === 'granted') await scanRoot(root); } catch (e) { toast('No se pudo volver a conectar', 3000); }
+}
+function folderList() {
+  const m = new Map(); for (const p of photos) { const f = p.folder || 'Importadas'; const e = m.get(f) || { name: f, n: 0, t0: Infinity, t1: 0 }; e.n++; const t = photoTime(p) || p.mtime || p.added; e.t0 = Math.min(e.t0, t); e.t1 = Math.max(e.t1, t); m.set(f, e); }
+  return [...m.values()].sort((a, b) => b.t1 - a.t1);
+}
+function folderDesc(f, v) { try { const o = JSON.parse(localStorage.getItem('riva-fdesc') || '{}'); if (v === undefined) return o[f] || ''; o[f] = v; localStorage.setItem('riva-fdesc', JSON.stringify(o)); } catch (e) { return ''; } }
+const fmtD = t => t && isFinite(t) ? new Date(t).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+function renderTree() {
+  const T = $('#ltree'); if (!T) return;
+  const F = folderList(), nFlag = photos.filter(p => p.flag === 1).length, nEd = photos.filter(p => p.edited).length, recentCut = Date.now() - 3 * 864e5, nRec = photos.filter(p => p.added > recentCut).length;
+  const it = (key, ic, name, n, extra = '') => `<button class="tnode ${libFolder === key ? 'act' : ''}" data-fold="${escapeH(key)}" ${extra}>${ic} <span>${escapeH(name)}</span> <em>(${n})</em></button>`;
+  let h = `<div class="tsec">▾ Álbumes</div>` + it('*', '🗂️', 'Todas las fotos', photos.length) + it('#rec', '🕒', 'Actualizado recientemente', nRec) + it('#flag', '⚑', 'Marcadas', nFlag) + it('#ed', '✎', 'Editadas', nEd);
+  h += `<div class="tsec">▾ Carpetas (${F.length})</div>`;
+  const roots = new Set(dirRoots.map(r => r.name));
+  for (const r of dirRoots) { if (r.locked) h += `<button class="tnode lock" data-reconn="${r.id}">🔒 <span>${escapeH(r.name)}</span> <em>tocá para reconectar</em></button>`; }
+  const tops = {}; F.forEach(f => { const top = f.name.split('/')[0]; (tops[top] = tops[top] || []).push(f); });
+  for (const [top, list] of Object.entries(tops)) {
+    const linked = roots.has(top), total = list.reduce((a, f) => a + f.n, 0);
+    if (list.length === 1 && list[0].name === top) { h += it(top, linked ? '💻' : '📁', top, total); continue; }
+    h += it(top + '/*', linked ? '💻' : '📁', top, total);
+    list.forEach(f => { h += it(f.name, '&nbsp;&nbsp;&nbsp;📁', f.name.split('/').slice(1).join(' / ') || top, f.n); });
+  }
+  h += `<button class="tadd" data-cmd="addFolder">＋ Agregar carpeta de la compu</button><button class="tadd" data-cmd="import">＋ Importar fotos</button>`;
+  T.innerHTML = h;
+}
+function inFolder(p) {
+  if (libFolder === '*') return true; if (libFolder === '#flag') return p.flag === 1; if (libFolder === '#ed') return p.edited; if (libFolder === '#rec') return p.added > Date.now() - 3 * 864e5;
+  const f = p.folder || 'Importadas'; if (libFolder.endsWith('/*')) return f === libFolder.slice(0, -2) || f.startsWith(libFolder.slice(0, -1)); return f === libFolder;
+}
+function trayTargets() { if (selected.size) return [...selected]; return visiblePhotos().map(p => p.id); }
+function renderTray() {
+  const sel = selected.size, vis = visiblePhotos(), ids = trayTargets(), first = photos.find(p => p.id === ids[0]);
+  const where = libFolder === '*' ? 'Todas las fotos' : libFolder.startsWith('#') ? ({ '#flag': 'Marcadas', '#ed': 'Editadas', '#rec': 'Recientes' })[libFolder] : libFolder.replace('/*', '');
+  $('#trayInfo').innerHTML = `${first ? `<img src="${first.thumbEd || first.thumb}" alt="">` : ''}<span>${sel ? `<b>${sel}</b> foto${sel > 1 ? 's' : ''} seleccionada${sel > 1 ? 's' : ''}` : `Carpeta <b>${escapeH(where)}</b> · ${vis.length} foto${vis.length !== 1 ? 's' : ''}`}</span>`;
+}
+async function printDirect(ids, copies) {
+  if (!ids.length) { toast('No hay fotos para imprimir'); return; }
+  openPicasaPrint(ids);
+}
+
+
+/* ---------- Compartir por correo / WhatsApp ---------- */
+async function shareFiles(ids) {
+  ids = ids.slice(0, 10);
+  if (!navigator.share || window.claude) { toast('Para compartir, exportá las fotos (📤) y adjuntalas en el correo o WhatsApp.', 4500); exportMany('zip', ids, 1, true); return; }
+  progress(true, 'Preparando para compartir…', 0); const files = [];
+  for (let i = 0; i < ids.length; i++) { const p = photos.find(x => x.id === ids[i]); progress(true, null, i / ids.length); try { const c = applyWM(await renderEdited(p, 2048)); files.push(new File([await canvasBlob(c, .9)], p.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })); } catch (e) { } }
+  progress(false);
+  try { if (navigator.canShare && !navigator.canShare({ files })) throw new Error('x'); await navigator.share({ files, title: 'Fotos' }); } catch (e) { if (e.name !== 'AbortError') toast('Este dispositivo no deja compartir directo; usá Exportar.', 4000); }
+}
+/* ---------- Impresión estilo Picasa ---------- */
+const PP_LAYOUTS = [
+  ['full', 'Página completa', null, [[1, 1]]], ['two', '2 por hoja', null, [[1, 2]]], ['four', '4 por hoja', null, [[2, 2]]], ['nine', 'Cartera (9)', null, [[3, 3]]],
+  ['10x15', '10×15', [102, 152]], ['13x18', '13×18', [127, 178]], ['15x20', '15×20', [152, 203]], ['c4x4', 'Carnet 4×4', [40, 40]], ['contact', 'Contactos', null, [[5, 6]]]];
+const PP_PAPERS = { a4: ['Hoja A4', 210, 297], carta: ['Carta', 216, 279], oficio: ['Oficio', 216, 356], a3: ['A3', 297, 420], p10x15: ['Papel foto 10×15', 102, 152], p13x18: ['Papel foto 13×18', 127, 178], p20x25: ['Papel foto 20×25', 203, 254] };
+let pp = Object.assign({ lay: 'two', paper: 'a4', fit: 'fill', border: 'none', copies: 1 }, (() => { try { return JSON.parse(localStorage.getItem('riva-pp') || '{}'); } catch (e) { return {}; } })()), ppIds = [];
+function savePP() { try { localStorage.setItem('riva-pp', JSON.stringify(pp)); } catch (e) { } }
+function ppGeometry() { // devuelve tamaño de papel, celdas por página y tamaño de cada celda (mm)
+  const P = PP_PAPERS[pp.paper] || PP_PAPERS.a4, L = PP_LAYOUTS.find(l => l[0] === pp.lay) || PP_LAYOUTS[1];
+  let PW = P[1], PH = P[2]; const mar = pp.paper.startsWith('p') ? 0 : 6, gap = pp.lay === 'full' ? 0 : 4;
+  if (L[3]) { let [c, r] = L[3][0]; if (pp.lay === 'two' && PW > PH) [c, r] = [2, 1]; const cw = (PW - 2 * mar - (c - 1) * gap) / c, ch = (PH - 2 * mar - (r - 1) * gap) / r; return { PW, PH, cells: Array.from({ length: c * r }, (_, i) => [mar + (i % c) * (cw + gap), mar + Math.floor(i / c) * (ch + gap), cw, ch]), contact: pp.lay === 'contact' }; }
+  let [w, h] = L[2]; const T1 = tiler(PW, PH, mar, w, h); let T = T1;
+  if (T.per < 1) { const k = Math.min((PW - 2 * mar) / w, (PH - 2 * mar) / h); w *= k; h *= k; T = tiler(PW, PH, mar, w, h); }
+  const cells = []; for (let i = 0; i < T.per; i++) { const r = Math.floor(i / T.cols), k = i % T.cols; cells.push([T.ox + k * (T.tw + T.gap), T.oy + r * (T.th + T.gap), T.tw, T.th]); }
+  return { PW, PH, cells, fixed: [w, h] };
+}
+function ppItems() { const out = []; ppIds.forEach(id => { for (let k = 0; k < pp.copies; k++) out.push(id); }); return out; }
+function drawCell(x, img, mask, X, Y, W, H, label) {
+  const capH = pp.border === 'caption' || label ? Math.min(H * .14, 8 * (x.canvas.width / 210)) : 0, b = pp.border !== 'none' ? Math.min(W, H) * .035 : 0;
+  if (b) { x.fillStyle = '#fff'; x.fillRect(X, Y, W, H); }
+  const iw = W - 2 * b, ih = H - 2 * b - capH, rot = (img.width > img.height) !== (iw > ih) && pp.lay !== 'contact';
+  x.save(); x.beginPath(); x.rect(X + b, Y + b, iw, ih); x.clip();
+  if (rot) { x.translate(X + b + iw / 2, Y + b + ih / 2); x.rotate(Math.PI / 2); var dX = -ih / 2, dY = -iw / 2, dW = ih, dH = iw; } else { var dX = X + b, dY = Y + b, dW = iw, dH = ih; }
+  if (pp.fit === 'fit') { const k = Math.min(dW / img.width, dH / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, dX + (dW - w) / 2, dY + (dH - h) / 2, w, h); }
+  else drawCover(x, img, dX, dY, dW, dH, mask);
+  x.restore();
+  if (capH) { const t = label || ''; x.fillStyle = '#333'; x.font = `500 ${capH * .55}px Inter, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; let tt = t; while (x.measureText(tt).width > W * .95 && tt.length > 4) tt = tt.slice(0, -2); x.fillText(tt === t ? t : tt + '…', X + W / 2, Y + H - b - capH / 2); }
+}
+async function ppRenderPages(full) {
+  const G = ppGeometry(), items = ppItems(), per = G.cells.length, nPages = Math.ceil(items.length / per), scale = full ? Math.min(MM, pxPerMM(G.PW, G.PH)) : Math.min(2.2, 520 / Math.max(G.PW, G.PH) * 1.0 + .6);
+  const pages = [], cache = {};
+  for (let pg = 0; pg < nPages; pg++) {
+    if (full) progress(true, 'Preparando hojas…', pg / nPages, `Hoja ${pg + 1} de ${nPages}`);
+    const c = document.createElement('canvas'); c.width = Math.round(G.PW * scale); c.height = Math.round(G.PH * scale);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
+    for (let i = 0; i < per; i++) {
+      const id = items[pg * per + i]; if (!id) break; const p = photos.find(q => q.id === id); if (!p) continue;
+      const [X, Y, W, H] = G.cells[i]; let img, mask = null;
+      if (full || G.contact) { if (!cache[id]) { const r = await renderEdited(p, G.contact ? 900 : Math.min(2600, Math.max(W, H) * scale * 1.1), { mask: true }); cache[id] = r; } img = cache[id]; mask = img._mask; if (full) applyWM(img, true); }
+      else { img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = p.thumbEd || p.thumb; }); if (!img) continue; }
+      drawCell(x, img, mask, X * scale, Y * scale, W * scale, H * scale, G.contact || pp.border === 'caption' ? ((p.meta && p.meta.title) || p.name) : '');
+    }
+    if (pp.border !== 'none' || per > 1) { x.strokeStyle = '#d0d0d0'; x.lineWidth = Math.max(1, scale * .12); for (let i = 0; i < per && items[pg * per + i]; i++) { const [X, Y, W, H] = G.cells[i]; x.strokeRect(X * scale, Y * scale, W * scale, H * scale); } }
+    pages.push({ c, w: G.PW, h: G.PH });
+  }
+  if (full) progress(false);
+  return pages;
+}
+let ppTimer = null;
+function ppRefreshUI() {
+  const ic = l => { const G = l[3] ? l[3][0] : null; let r = ''; if (G) { const [c, rr] = G; for (let i = 0; i < c * rr && i < 30; i++) r += `<rect x="${3 + (i % c) * (28 / c)}" y="${3 + Math.floor(i / c) * (36 / rr)}" width="${28 / c - 1.5}" height="${36 / rr - 1.5}" fill="#6a9fe0"/>`; } else r = `<rect x="9" y="8" width="16" height="${l[2][1] > l[2][0] ? 22 : 14}" fill="#6a9fe0"/>`; return `<svg viewBox="0 0 34 42"><rect x="1" y="1" width="32" height="40" fill="#fff" stroke="#888"/>${r}</svg>`; };
+  $('#ppLay').innerHTML = PP_LAYOUTS.map(l => `<button class="${pp.lay === l[0] ? 'act' : ''}" data-pl="${l[0]}">${ic(l)}${l[1]}</button>`).join('');
+  $('#ppPaper').innerHTML = Object.entries(PP_PAPERS).map(([k, v]) => `<option value="${k}" ${pp.paper === k ? 'selected' : ''}>${v[0]}</option>`).join('');
+  $('#ppFit').innerHTML = [['fill', 'Recortar para ajustar'], ['fit', 'Reducir para ajustar']].map(([k, l]) => `<button class="chip ${pp.fit === k ? 'act' : ''}" data-pf3="${k}">${l}</button>`).join('');
+  $('#ppBorder').innerHTML = [['none', 'Sin bordes'], ['white', 'Borde blanco'], ['caption', 'Borde + nombre']].map(([k, l]) => `<button class="chip ${pp.border === k ? 'act' : ''}" data-pb="${k}">${l}</button>`).join('');
+  $('#ppCopies').textContent = pp.copies;
+  const G = ppGeometry(), items = ppItems(), n = Math.ceil(items.length / G.cells.length);
+  $('#ppInfo').innerHTML = `<b>${ppIds.length}</b> foto${ppIds.length !== 1 ? 's' : ''}${pp.copies > 1 ? ` × ${pp.copies} copias` : ''} · <b>${G.cells.length}</b> por ${PP_PAPERS[pp.paper][0]} · <b>${n}</b> hoja${n !== 1 ? 's' : ''}`;
+  $('#ppNote').textContent = window.claude ? 'Dentro de la app de Claude no se puede abrir la impresora: tocá Imprimir y se baja un PDF. En tu link o en la compu imprime directo.' : 'Imprimir abre la ventana de tu impresora. Elegí tamaño de papel ' + PP_PAPERS[pp.paper][0] + ', sin márgenes y escala 100 %.';
+  clearTimeout(ppTimer); ppTimer = setTimeout(async () => {
+    const pages = await ppRenderPages(false), box = $('#ppPages'); box.innerHTML = '';
+    pages.slice(0, 24).forEach((pg, i) => { const f = document.createElement('figure'); pg.c.style.width = Math.min(360, pg.c.width) + 'px'; f.appendChild(pg.c); const cap = document.createElement('figcaption'); cap.textContent = `Página ${i + 1} de ${pages.length}`; f.appendChild(cap); box.appendChild(f); });
+    if (pages.length > 24) box.insertAdjacentHTML('beforeend', `<p class="note">…y ${pages.length - 24} hojas más</p>`);
+  }, 120);
+}
+function openPicasaPrint(ids) { ppIds = ids.slice(); if (document.body.dataset.view === 'edit') saveCurrent(); $('#pprint').classList.add('on'); ppRefreshUI(); }
+$('#pprint').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.pl) { pp.lay = d.pl; if (pp.lay === 'contact') pp.fit = 'fill'; savePP(); ppRefreshUI(); }
+  else if (d.pf3) { pp.fit = d.pf3; savePP(); ppRefreshUI(); }
+  else if (d.pb) { pp.border = d.pb; savePP(); ppRefreshUI(); }
+  else if (d.ppc) { pp.copies = Math.max(1, Math.min(50, pp.copies + +d.ppc)); savePP(); ppRefreshUI(); }
+  else if (t.id === 'ppBack') $('#pprint').classList.remove('on');
+  else if (t.id === 'ppPdf' || (t.id === 'ppPrint' && window.claude)) {
+    const pages = await ppRenderPages(true); await loadPDF(); const { jsPDF } = window.jspdf; let doc = null;
+    for (const pg of pages) { const o = pg.w > pg.h ? 'l' : 'p'; if (!doc) doc = new jsPDF({ unit: 'mm', format: [pg.w, pg.h], orientation: o, compress: true }); else doc.addPage([pg.w, pg.h], o); doc.addImage(pg.c.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, pg.w, pg.h); }
+    if (doc) await saveBlob(doc.output('blob'), `impresion-${pages.length}hojas.pdf`, null);
+  } else if (t.id === 'ppPrint') {
+    const pages = await ppRenderPages(true), A = $('#printArea'); A.innerHTML = '';
+    $('#pageStyle').textContent = `@page{size:${pages[0].w}mm ${pages[0].h}mm;margin:0}`;
+    await Promise.all(pages.map(pg => new Promise(res => { const im = new Image(); im.onload = res; im.src = pg.c.toDataURL('image/jpeg', .94); im.style.width = pg.w + 'mm'; im.style.height = pg.h + 'mm'; A.appendChild(im); })));
+    setTimeout(() => { try { window.print(); } catch (e) { toast('No se pudo abrir la impresora', 3000); } }, 200);
+  }
+});
+$('#ppPaper').addEventListener('change', e => { pp.paper = e.target.value; savePP(); ppRefreshUI(); });
+window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
+$('#fDir').addEventListener('change', async e => { const fs = Array.from(e.target.files || []).filter(f => IMG_EXT.test(f.name)); e.target.value = ''; if (!fs.length) { toast('No encontré fotos en esa carpeta'); return; } const ids = await importFiles(fs); if (ids.length) { libFolder = (fs[0].webkitRelativePath || '').split('/')[0] || '*'; setModule('library'); } });
+
 /* ---------- Biblioteca (como Lightroom): cada foto con su propia edición ---------- */
 let photos = [], curId = null, libFilter = 'all', selMode = false, selected = new Set(), copied = null;
 const IDB = {
@@ -31349,16 +31620,19 @@ const IDB = {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
       try {
-        const r = indexedDB.open('riva-foto-pro', 1);
-        r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' });
+        const r = indexedDB.open('riva-foto-pro', 2);
+        r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' }); if (!db.objectStoreNames.contains('dirs')) db.createObjectStore('dirs', { keyPath: 'id' }); };
         r.onsuccess = () => { this.db = r.result; res(r.result); }; r.onerror = () => rej(r.error);
       } catch (e) { rej(e); }
     });
   },
-  async run(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('photos', mode), st = t.objectStore('photos'), q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); },
+  async run(mode, fn, store = 'photos') { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction(store, mode), st = t.objectStore(store), q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); },
   put(p) { const { _dirty, ...rec } = p; return this.run('readwrite', st => st.put(rec)).catch(() => { }); },
   del(id) { return this.run('readwrite', st => st.delete(id)).catch(() => { }); },
-  all() { return this.run('readonly', st => st.getAll()).catch(() => []); }
+  all() { return this.run('readonly', st => st.getAll()).catch(() => []); },
+  putDir(d) { return this.run('readwrite', st => st.put(d), 'dirs').catch(() => { }); },
+  delDir(id) { return this.run('readwrite', st => st.delete(id), 'dirs').catch(() => { }); },
+  dirs() { return this.run('readonly', st => st.getAll(), 'dirs').catch(() => []); }
 };
 function normState(st) {
   const f = freshState(), s2 = JSON.parse(JSON.stringify(st || {}));
@@ -31381,16 +31655,17 @@ function progress(on, t, frac, sub) {
   $('#prog').style.display = on ? 'flex' : 'none'; if (!on) return;
   if (t) $('#progT').textContent = t; $('#progB').style.width = Math.round((frac || 0) * 100) + '%'; $('#progS').textContent = sub || '';
 }
-async function importFiles(files) {
+async function importFiles(files, opts = {}) {
   const ids = [], ar = recipes.find(r => r.id === autoRecipe), many = files.length > 1;
   if (many) progress(true, 'Agregando fotos…', 0); else busy(true);
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
     if (many) progress(true, 'Agregando fotos…', i / files.length, `${i + 1} de ${files.length}: ${f.name || ''}`);
     try {
-      const im = await decodeAny(f);
+      const th = await fastThumb(f);
       const st = freshState(); if (ar) applyRecipe(st, ar);
-      const ph = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: f.name || 'foto', file: f, thumb: thumbOf(im), thumbEd: null, state: JSON.parse(JSON.stringify(st)), flag: 0, rating: 0, added: Date.now() + i, edited: isEdited(st) };
+      const rel = f.webkitRelativePath || '', fold = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : (opts.folder || importFolderName());
+      const ph = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: f.name || 'foto', file: f, folder: fold, mtime: f.lastModified || Date.now(), thumb: th, thumbEd: null, state: JSON.parse(JSON.stringify(st)), flag: 0, rating: 0, added: Date.now() + i, edited: isEdited(st) };
       try { ph.exif = await readExif(f); } catch (e) { ph.exif = null; }
       photos.unshift(ph); ids.push(ph.id); IDB.put(ph);
     } catch (e) { toast(e.message, 5000); }
@@ -31399,7 +31674,7 @@ async function importFiles(files) {
   if (many) progress(false); else busy(false);
   if (ar && ids.length) toast('⚡ Edición «' + ar.name + '» aplicada a ' + ids.length + (ids.length > 1 ? ' fotos' : ' foto'), 3000);
   renderLibrary(); renderFilm();
-  if (ids.length && photos.length > 1 && prefs.autoEyes !== false) setTimeout(() => autoFixEyes(ids, { quiet: true }), 400);
+  if (ids.length && photos.length > 1 && prefs.autoEyes !== false && ids.length <= 150) setTimeout(() => autoFixEyes(ids, { quiet: true }), 400);
   return ids;
 }
 function editSig(st) { const o = normState(st); return JSON.stringify([o.enhance, o.bw, o.preset, o.preset === 'original' ? 100 : o.presetAmt, o.adj, o.fx, o.hsl, o.cg, o.curves, o.cal, o.geo, o.spots.length, o.redeye.length, o.eyes.dpts.length, o.mouth.dpts.length, o.autoEyes.length, o.bg.mode, o.skin, o.light, o.smile.pts.length ? o.smile.amt : 0, o.rot, o.flip]); }
@@ -31423,7 +31698,14 @@ function setView(v) {
   else renderFilm();
 }
 function visiblePhotos() {
-  return photos.filter(p => libFilter === 'all' ? p.flag !== -1 || true : libFilter === 'flag' ? p.flag === 1 : libFilter === 'stars' ? p.rating >= 3 : libFilter === 'edited' ? p.edited : libFilter === 'rej' ? p.flag === -1 : true);
+  const q = libSearch.trim().toLowerCase();
+  return photos.filter(p => (libFilter === 'all' ? true : libFilter === 'flag' ? p.flag === 1 : libFilter === 'stars' ? p.rating >= 3 : libFilter === 'edited' ? p.edited : libFilter === 'rej' ? p.flag === -1 : true)
+    && inFolder(p) && (!q || (p.name + ' ' + (p.folder || '') + ' ' + JSON.stringify(p.meta || {})).toLowerCase().includes(q)))
+    .sort((a, b) => (a.folder || '').localeCompare(b.folder || '') || (photoTime(a) || a.mtime || a.added) - (photoTime(b) || b.mtime || b.added) || a.name.localeCompare(b.name));
+}
+function liHTML(p) {
+  const src = p.thumbEd || p.thumb;
+  return `<div class="li ${selected.has(p.id) ? 'sel' : ''} ${p.flag === -1 ? 'rej' : ''}" data-pid="${p.id}">${src ? `<img src="${src}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span class="ck"></span><span class="bd">${p.flag === 1 ? '⚑' : ''}${p.rating ? '★' + p.rating : ''}</span>${p.label ? `<span class="lb" style="background:${({ red: '#e2453c', yellow: '#e6cf35', green: '#4cae4c', blue: '#3b6fe0', purple: '#8a4fe0' })[p.label]}"></span>` : ''}${p.edited ? '<svg class="ed" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/></svg>' : ''}</div>`;
 }
 function renderLibrary() {
   $('#libCount').textContent = photos.length ? ` · ${photos.length} foto${photos.length > 1 ? 's' : ''}` : '';
@@ -31431,11 +31713,21 @@ function renderLibrary() {
   $('#lfilter').innerHTML = photos.length ? F.map(([k, l]) => `<button class="chip ${libFilter === k ? 'act' : ''}" data-lf="${k}">${l}</button>`).join('') : '';
   const list = visiblePhotos();
   $('#lempty').style.display = photos.length ? 'none' : 'block';
-  $('#lgrid').innerHTML = list.map(p => `<div class="li ${selected.has(p.id) ? 'sel' : ''} ${p.flag === -1 ? 'rej' : ''}" data-pid="${p.id}"><img src="${p.thumbEd || p.thumb}" alt="" loading="lazy"><span class="ck"></span><span class="bd">${p.flag === 1 ? '⚑' : ''}${p.rating ? '★' + p.rating : ''}</span>${p.edited ? '<svg class="ed" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/></svg>' : ''}</div>`).join('');
-  if (photos.length && !list.length) $('#lgrid').innerHTML = '<p class="note" style="grid-column:1/-1;text-align:center;margin:30px">No hay fotos con este filtro.</p>';
+  document.documentElement.style.setProperty('--th', thumbSize + 'px');
+  const groups = []; let cur = null;
+  for (const p of list) { const f = p.folder || 'Importadas'; if (!cur || cur.f !== f) { cur = { f, items: [] }; groups.push(cur); } cur.items.push(p); }
+  $('#lgrid').innerHTML = groups.map(g => {
+    const ts = g.items.map(p => photoTime(p) || p.mtime || p.added).filter(Boolean), t0 = Math.min(...ts), t1 = Math.max(...ts), d0 = fmtD(t0), d1 = fmtD(t1);
+    return `<section class="fsec"><div class="fhead"><span class="fic">📁</span><div><b>${escapeH(g.f.split('/').pop())}</b><div class="fd">${d0}${d1 && d1 !== d0 ? ' a ' + d1 : ''} · ${g.items.length} foto${g.items.length !== 1 ? 's' : ''}${g.f.includes('/') ? ' · ' + escapeH(g.f) : ''}</div></div></div>
+    <input class="fdesc" data-fdesc="${escapeH(g.f)}" placeholder="Añadir una descripción" value="${escapeH(folderDesc(g.f))}"><div class="fgrid">${g.items.map(liHTML).join('')}</div></section>`;
+  }).join('');
+  if (photos.length && !list.length) $('#lgrid').innerHTML = '<p class="note" style="text-align:center;margin:30px">No hay fotos acá con este filtro.</p>';
+  const FL = folderList();
+  $('#lfoldm').innerHTML = photos.length ? [`<button class="chip ${libFolder === '*' ? 'act' : ''}" data-fold="*">🗂️ Todas</button>`].concat(FL.map(f => `<button class="chip ${libFolder === f.name ? 'act' : ''}" data-fold="${escapeH(f.name)}">📁 ${escapeH(f.name.split('/').pop())} (${f.n})</button>`)).concat([`<button class="chip" data-cmd="addFolder">＋ Carpeta</button>`]).join('') : '';
   document.body.classList.toggle('selmode', selMode);
   $('#bSelect').textContent = selMode ? 'Listo' : 'Seleccionar';
   $('#selN').textContent = `${selected.size} seleccionada${selected.size !== 1 ? 's' : ''}` + (copied ? '' : ' · copiá ajustes desde una foto para pegarlos');
+  renderTree(); renderTray();
 }
 function renderFilm() {
   const list = visiblePhotos();
@@ -31451,7 +31743,7 @@ async function openPhoto(id) {
   if (prevSrc && curId && isEdited(state)) { prevPhotoSettings = recipeFrom(state); delete prevPhotoSettings.print; }
   saveCurrent(); busy(true);
   let im;
-  try { im = await decodeAny(p.file); } catch (e) { busy(false); toast(e.message, 5000); return; }
+  try { im = await decodeAny(await fileOf(p)); } catch (e) { busy(false); toast(e.message, 5000); return; }
   curId = id; imgEl = im; fileName = (p.name || 'foto').replace(/\.[^.]+$/, '');
   state = normState(p.state); hist = []; redoStack = []; lastSnap = snap(); tapMode = null; hint(null);
   buildSources();
@@ -31473,9 +31765,32 @@ function pasteSettings() { if (!copied) { toast('Primero copiá los ajustes de u
 /* eventos de la biblioteca */
 $('#lgrid').addEventListener('click', e => {
   const it = e.target.closest('[data-pid]'); if (!it) return;
-  const id = it.dataset.pid;
-  if (selMode) { selected.has(id) ? selected.delete(id) : selected.add(id); it.classList.toggle('sel'); $('#selN').textContent = `${selected.size} seleccionada${selected.size !== 1 ? 's' : ''}`; return; }
-  openPhoto(id);
+  const id = it.dataset.pid, list = visiblePhotos(), idx = list.findIndex(p => p.id === id);
+  if (selMode) { selected.has(id) ? selected.delete(id) : selected.add(id); it.classList.toggle('sel'); $('#selN').textContent = `${selected.size} seleccionada${selected.size !== 1 ? 's' : ''}`; renderTray(); return; }
+  if (!isDesk()) { openPhoto(id); return; }
+  if (e.shiftKey && lastClickIdx >= 0) { const [a1, b1] = [Math.min(lastClickIdx, idx), Math.max(lastClickIdx, idx)]; for (let i = a1; i <= b1; i++) selected.add(list[i].id); }
+  else if (e.ctrlKey || e.metaKey) { selected.has(id) ? selected.delete(id) : selected.add(id); lastClickIdx = idx; }
+  else { selected.clear(); selected.add(id); lastClickIdx = idx; }
+  document.querySelectorAll('#lgrid .li').forEach(el => el.classList.toggle('sel', selected.has(el.dataset.pid))); renderTray();
+});
+$('#lgrid').addEventListener('dblclick', e => { const it = e.target.closest('[data-pid]'); if (it) openPhoto(it.dataset.pid); });
+$('#lgrid').addEventListener('change', e => { const t = e.target; if (t.dataset.fdesc != null) folderDesc(t.dataset.fdesc, t.value); });
+$('#lsearch').addEventListener('input', e => { libSearch = e.target.value; renderLibrary(); });
+$('#lsize').addEventListener('input', e => { thumbSize = +e.target.value; document.documentElement.style.setProperty('--th', thumbSize + 'px'); });
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fold]'); if (f) { libFolder = f.dataset.fold; selected.clear(); lastClickIdx = -1; renderLibrary(); $('#lmain').scrollTop = 0; return; }
+  const rc = e.target.closest('[data-reconn]'); if (rc) { const r = dirRoots.find(x => x.id === rc.dataset.reconn); if (r) reconnect(r); }
+});
+$('#tray').addEventListener('click', async e => {
+  const b = e.target.closest('[data-tray]'); if (!b) return; const a = b.dataset.tray, ids = trayTargets();
+  if (!ids.length) { toast('No hay fotos'); return; }
+  if (a === 'print') openPicasaPrint(ids);
+  else if (a === 'export') exportMany('zip', ids, 1, true);
+  else if (a === 'edit') openPhoto(ids[0]);
+  else if (a === 'eyes') autoFixEyes(ids);
+  else if (a === 'mail') shareFiles(ids);
+  else if (a === 'star') { const all = ids.every(id => (photos.find(p => p.id === id) || {}).flag === 1); ids.forEach(id => { const p = photos.find(x => x.id === id); p.flag = all ? 0 : 1; IDB.put(p); }); renderLibrary(); }
+  else if (a === 'rotl' || a === 'rotr') { ids.forEach(id => { const p = photos.find(x => x.id === id), st = normState(p.state); st.rot = (st.rot + (a === 'rotr' ? 90 : 270)) % 360; p.state = st; p.edited = isEdited(st); p.thumbEd = null; IDB.put(p); }); refreshThumbs(ids); if (ids.includes(curId)) { state.rot = normState(curPhoto().state).rot; lastSnap = snap(); buildSources(); } }
 });
 $('#lfilter').addEventListener('click', e => { const b = e.target.closest('[data-lf]'); if (!b) return; libFilter = b.dataset.lf; renderLibrary(); });
 $('#bSelect').onclick = () => { selMode = !selMode; if (!selMode) selected.clear(); renderLibrary(); };
@@ -31496,7 +31811,7 @@ $('#selbar').addEventListener('click', async e => {
     ids.forEach(id => { const p = photos.find(x => x.id === id); p.state = pasteInto(normState(p.state)); p.edited = true; p.thumbEd = null; IDB.put(p); });
     if (ids.includes(curId)) { state = normState(curPhoto().state); lastSnap = snap(); requestRender(false); }
     toast(`📥 Ajustes pegados en ${ids.length} foto${ids.length > 1 ? 's' : ''}`); renderLibrary(); refreshThumbs(ids);
-  } else if (act === 'pdf') { const pp = loadPrintPref() || {}; if (curPhoto() && prevSrc) { state.print.who = 'sel'; savePrintPref(); curTab = 'print'; setView('edit'); buildPanel(); toast('Elegí el tamaño y tocá «PDF para imprimir»', 3000); } else exportMany('pdf', ids, Math.max(1, +pp.copies || 1)); }
+  } else if (act === 'pdf') { openPicasaPrint(ids); return; const pp = loadPrintPref() || {}; if (curPhoto() && prevSrc) { state.print.who = 'sel'; savePrintPref(); curTab = 'print'; setView('edit'); buildPanel(); toast('Elegí el tamaño y tocá «PDF para imprimir»', 3000); } else exportMany('pdf', ids, Math.max(1, +pp.copies || 1)); }
   else if (act === 'zip') exportMany(act, ids);
   else if (act === 'del') {
     if (!delArm) { delArm = true; b.textContent = `¿Quitar ${ids.length}? Tocá de nuevo`; setTimeout(() => { delArm = false; b.textContent = '🗑️ Quitar'; }, 3000); return; }
@@ -31520,7 +31835,7 @@ async function refreshThumbs(ids) {
   for (const id of ids) {
     const p = photos.find(x => x.id === id); if (!p) continue;
     try {
-      const im = await decodeAny(p.file); const k = Math.min(1, 480 / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
+      const im = await decodeAny(await fileOf(p)); const k = Math.min(1, 480 / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
       state = normState(p.state);
       const S = makeSources(im, state.rot, state.flip, state.geo); auto = S.auto; maskBase = null; maskCache = {}; prevSrc = S.prev; srcFull = S.full;
       const out = render(S.prev, Math.max(1, Math.round(S.prev.width * .45)), Math.max(1, Math.round(S.prev.height * .45)));
@@ -31556,7 +31871,7 @@ async function exportMany(kind, ids, copies = 1, keepSel) {
       const p = items[i];
       progress(true, null, i / items.length, `${i + 1} de ${items.length}: ${p.name}`);
       await new Promise(r => setTimeout(r, 20));
-      let im; try { im = await decodeAny(p.file); } catch (e) { failed++; continue; }
+      let im; try { im = await decodeAny(await fileOf(p)); } catch (e) { failed++; continue; }
       state = normState(p.state); state.print = printCfg;
       const S = makeSources(im, state.rot, state.flip, state.geo);
       srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
@@ -31600,6 +31915,8 @@ async function exportMany(kind, ids, copies = 1, keepSel) {
   document.body.dataset.view = 'library';
   const all = await IDB.all();
   if (all && all.length) { photos = all.sort((a, b) => b.added - a.added); }
+  try { const ds = await IDB.dirs(); for (const d of ds) { const r = { id: d.id, name: d.name, h: d.h, locked: true }; dirRoots.push(r); try { if (r.h && (await r.h.queryPermission({ mode: 'read' })) === 'granted') { r.locked = false; scanRoot(r, true); } } catch (e) { } } } catch (e) { }
+  photos.filter(p => !p.thumb && (p.file || p.fh)).forEach(queueThumb);
   renderLibrary();
   let last = null; try { last = localStorage.getItem('riva-last'); } catch (e) { }
   const start = photos.find(p => p.id === last) || photos[0];
@@ -31658,7 +31975,7 @@ async function renderEdited(p, maxSide, opts = {}) {
   const saved = { state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut };
   let out = null;
   try {
-    const im = await decodeAny(p.file); state = normState(p.state);
+    const im = await decodeAny(await fileOf(p)); state = normState(p.state);
     const S = makeSources(im, state.rot, state.flip, state.geo, maxSide <= PREVIEW_MAX);
     srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
     const nm = state.maskMode === 'auto' && (state.bg.mode !== 'none' || state.skin || state.light || state.fx.tilt || state.adj.sky);
@@ -31683,6 +32000,7 @@ function setModule(m) {
   curModule = m; document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('act', b.dataset.mod === m));
   $('#menu').style.display = 'none';
   if (m === 'library') { setView('library'); return; }
+  if (m === 'print' && document.body.dataset.view !== 'edit') { if (!photos.length) { toast('Primero agregá fotos'); return; } openPicasaPrint(trayTargets()); return; }
   if (m === 'develop' || m === 'print') {
     const target = curId || (visiblePhotos()[0] || photos[0] || {}).id;
     if (!target) { toast('Primero agregá fotos a la biblioteca'); setModule('library'); return; }
@@ -31855,7 +32173,7 @@ async function openMeta(ids) {
   metaTargets = (ids && ids.length ? ids : curId ? [curId] : []).map(id => photos.find(p => p.id === id)).filter(Boolean);
   if (!metaTargets.length) { toast('Abrí o seleccioná una foto'); return; }
   const p = metaTargets[0];
-  if (p.exif === undefined) { p.exif = await readExif(p.file); IDB.put(p); }
+  if (p.exif === undefined) { p.exif = await readExif(await fileOf(p)); IDB.put(p); }
   const m = Object.assign({ title: '', caption: '', author: prefs.author, copyright: prefs.copyright, keywords: '', location: '', date: '' }, p.meta || {}), e = p.exif || {};
   const row = (k, v) => v ? `<tr><td>${k}</td><td>${escapeH(String(v))}</td></tr>` : '';
   $('#metaT').textContent = metaTargets.length > 1 ? `Metadatos de ${metaTargets.length} fotos` : 'Metadatos · ' + p.name;
@@ -31903,9 +32221,9 @@ async function backupCatalog() {
   if (!photos.length) { toast('La biblioteca está vacía'); return; }
   if (!window.JSZip) await loadScript('lib/jszip.min.js');
   const zip = new JSZip(); progress(true, 'Copia de seguridad…', 0);
-  const cat = photos.map(p => { const { file, _dirty, ...r } = p; return r; });
+  const cat = photos.map(p => { const { file, fh, _dirty, ...r } = p; return r; });
   zip.file('catalogo.json', JSON.stringify({ app: 'Riva Fotos Pro', version: 6, fecha: new Date().toISOString(), fotos: cat, recetas: recipes, prefs }));
-  photos.forEach((p, i) => zip.file(`originales/${p.id}__${p.name}`, p.file));
+  for (const p of photos) { try { zip.file(`originales/${p.id}__${p.name}`, await fileOf(p)); } catch (e) { } }
   const blob = await zip.generateAsync({ type: 'blob' }, m => progress(true, null, m.percent / 100, 'Comprimiendo…'));
   progress(false); await saveBlob(blob, `catalogo-riva-${new Date().toISOString().slice(0, 10)}.zip`, null);
 }
@@ -31962,7 +32280,8 @@ function runCmd(c) {
     case 'selNone': selected.clear(); renderLibrary(); break;
     case 'prefs': openPrefs(); break;
     case 'syncAll': if (!needPhoto()) syncAll(null); break;
-    case 'printAll': if (!photos.length) { toast('No hay fotos'); break; } setModule('print'); setTimeout(() => { state.print.who = 'all'; savePrintPref(); buildPanel(); }, 400); break;
+    case 'addFolder': addFolder(); break;
+    case 'printAll': if (!photos.length) { toast('No hay fotos'); break; } openPicasaPrint(photos.slice().sort((a, b) => a.added - b.added).map(p => p.id)); break;
     case 'fixEyes': saveCurrent(); autoFixEyes(photos.map(p => p.id)); break;
     case 'rotl': case 'rotr': case 'flip': if (!needPhoto()) { if (c === 'flip') state.flip = !state.flip; else state.rot = (state.rot + (c === 'rotr' ? 90 : 270)) % 360; pushHistory(); buildSources(); requestRender(false); } break;
     case 'flag': setFlag(1); break; case 'reject': setFlag(-1); break; case 'unflag': { const p = curPhoto(); if (p) { p.flag = 0; IDB.put(p); renderFilm(); } break; }
@@ -31970,7 +32289,7 @@ function runCmd(c) {
     case 'remove': setModule('library'); selMode = true; renderLibrary(); toast('Seleccioná y tocá Quitar'); break;
     case 'meta': openMeta(selMode && selected.size ? [...selected] : null); break;
     case 'metaAll': openPrefs(); break;
-    case 'readExif': (async () => { progress(true, 'Leyendo datos de la cámara…', 0); for (let i = 0; i < photos.length; i++) { const p = photos[i]; if (p.exif === undefined || p.exif === null) { p.exif = await readExif(p.file); IDB.put(p); } progress(true, null, i / photos.length); } progress(false); if (curModule === 'map') renderMapCards(); toast('Listo'); })(); break;
+    case 'readExif': (async () => { progress(true, 'Leyendo datos de la cámara…', 0); for (let i = 0; i < photos.length; i++) { const p = photos[i]; if (p.exif === undefined || p.exif === null) { p.exif = await readExif(await fileOf(p)); IDB.put(p); } progress(true, null, i / photos.length); } progress(false); if (curModule === 'map') renderMapCards(); toast('Listo'); })(); break;
     case 'compare': if (!needPhoto()) toggleCompare(); break;
     case 'histo': histOn = !histOn; if (lastOut) drawHisto(lastOut); break;
     case 'guides': if (!needPhoto()) { curTab = 'geo'; buildPanel(); requestRender(false); } break;
