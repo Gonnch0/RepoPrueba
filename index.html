@@ -169,13 +169,13 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
 .txtb{width:auto!important;padding:0 10px!important;font-size:13.5px;font-weight:600}
 .addbtn{width:auto!important;padding:0 10px!important;color:#fff!important}
 .addbtn .lbl{font-size:13px;font-weight:600}
-#film{background:#181818;border-top:1px solid #2c2c2c;display:flex;align-items:center;gap:8px;padding:5px 8px;height:62px}
+#film{min-width:0;overflow:hidden;background:#181818;border-top:1px solid #2c2c2c;display:flex;align-items:center;gap:8px;padding:5px 8px;height:62px}
 #film .rate{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 #film .rate button{background:none;border:none;color:#777;font-size:15px;padding:4px 3px}
 #film .rate button.on{color:#fff}
 #film .rate .stars button.on{color:#f5c518}
 #film .rate button[data-flag="-1"].on{color:#e2453c}
-.strip2{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;height:100%;align-items:center}
+.strip2{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;height:100%;align-items:center}
 .strip2::-webkit-scrollbar{display:none}
 .strip2 img{height:48px;width:48px;object-fit:cover;border:2px solid transparent;border-radius:3px;cursor:pointer;flex:0 0 auto}
 .strip2 img.cur{border-color:#fff}
@@ -207,7 +207,9 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
   #toast{top:84px}
 }
 @media (min-width:900px){
-  #app{display:grid;grid-template-columns:1fr 340px 62px;grid-template-rows:auto 1fr auto}
+  #app{display:grid;grid-template-columns:minmax(0,1fr) 340px 62px;grid-template-rows:auto minmax(0,1fr) auto;width:100vw;max-width:100%;overflow:hidden}
+  #stage,#film,#panel,nav,#library,header{min-width:0}
+  #panel,#panel.tall{overflow-y:auto;overflow-x:hidden}
   header{grid-column:1/4}
   #library{grid-column:1/4;grid-row:2/4}
   #lgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;padding:10px}
@@ -244,7 +246,7 @@ body.selmode #selbar{display:flex} body.selmode .fab{display:none}
     <button id="mReset" class="only-edit">↺ Restablecer toda la edición</button>
     <button id="mSelAll" class="only-lib">☑️ Seleccionar todas</button>
     <button id="bPC">💻 Descargar para la compu (sin internet)</button>
-    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Foto Pro · versión 5 (estructura Lightroom)</div>
+    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Foto Pro · versión 5.1 (estructura Lightroom)</div>
   </div>
   <div id="library">
     <div class="ltools"><div class="chips" id="lfilter"></div><div class="lsort note" id="lsel"></div></div>
