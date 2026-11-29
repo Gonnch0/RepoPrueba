@@ -395,7 +395,7 @@ body.selmode #tray{display:none}
     <button data-cmd="restore">♻️ Restaurar catálogo</button>
     <button data-cmd="prefs">⚙️ Preferencias y marca de agua</button>
     <button id="bPC">💻 Descargar para la compu (sin internet)</button>
-    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Fotos Pro · versión 8 (biblioteca Picasa)</div>
+    <div style="padding:8px 12px 4px;font-size:11px;color:#777">Riva Fotos Pro · versión 9 (muchas fotos)</div>
   </div>
   <div id="library">
     <aside id="ltree"></aside>
@@ -1620,7 +1620,8 @@ async function ensureMask() {
   if (maskBase || detecting || !prevSrc) return;
   detecting = true; toast('Detectando a la persona…', 0);
   try {
-    const mb = await detectMaskFor(prevSrc);
+    const src0 = prevSrc, mb = await detectMaskFor(src0);
+    if (prevSrc !== src0) return;
     if (!mb) { toast('No encontré una persona. Tocá la foto para marcarla a mano.', 4500); state.maskMode = 'manual'; startTap('focus'); buildPanel(); }
     else { maskBase = mb; maskCache = {}; toast('¡Persona detectada!', 1500); }
   } catch (e) {
@@ -1638,7 +1639,7 @@ function requestRender(fast) {
   clearTimeout(idleT); if (fast) idleT = setTimeout(() => requestRender(false), 280);
 }
 function doRender() {
-  pend = false; if (!prevSrc) return;
+  pend = false; if (ctxDepth) { ctxPendingRender = true; return; } if (!prevSrc) return;
   if (needsMask() && !maskBase) ensureMask();
   const [w, h] = pendFast ? fitSize(prevSrc.width, prevSrc.height, FAST_MAX) : [prevSrc.width, prevSrc.height];
   lastOut = render(prevSrc, w, h); lastFull = !pendFast;
@@ -2583,22 +2584,27 @@ async function facesOf(p) {
   p.faces = await analyzeFaces(S.prev); p.facesGeo = JSON.stringify(st.geo) + st.rot + st.flip; IDB.put(p); return p.faces;
 }
 function photoTime(p) { const d = p.exif && p.exif.date; if (d) { const m = /(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/.exec(d); if (m) return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]); } return null; }
+let eyesRunning = false, eyesQueue = [];
+function bgBadge(t) { let b = document.getElementById('bgBadge'); if (!b) { b = document.createElement('div'); b.id = 'bgBadge'; b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(20,22,26,.92);color:#ddd;font-size:12px;padding:7px 11px;border-radius:14px;border:1px solid #333;pointer-events:none'; document.body.appendChild(b); } b.style.display = t ? 'block' : 'none'; if (t) b.textContent = t; }
 async function autoFixEyes(ids, opts = {}) {
   const targets = ids.map(id => photos.find(p => p.id === id)).filter(Boolean); if (!targets.length) return 0;
   let fixed = 0, closedFound = 0, failed = false;
-  progress(true, '👁️ Buscando ojos cerrados…', 0);
+  const bg = !!opts.quiet, prog = (on, t, f, sub) => bg ? bgBadge(on ? '👁️ Revisando ojos ' + (sub ? sub.split(':')[0] : '') : null) : progress(on, t, f, sub);
+  if (bg) { if (eyesRunning) { eyesQueue.push(...ids); return 0; } eyesRunning = true; }
+  prog(true, '👁️ Buscando ojos cerrados…', 0);
   try {
     for (let i = 0; i < targets.length; i++) {
-      const p = targets[i]; progress(true, null, i / targets.length, `${i + 1} de ${targets.length}: ${p.name}`);
+      const p = targets[i]; prog(true, null, i / targets.length, `${i + 1} de ${targets.length}: ${p.name}`);
+      if (bg) await new Promise(r => setTimeout(r, 30));
       if (p.exif === undefined) p.exif = await readExif(await fileOf(p));
-      const faces = await facesOf(p), st = normState(p.state);
+      const faces = await facesOf(p);
       const avgE = f => (f.ear[0] + f.ear[1]) / 2;
       const closed = faces.filter(f => avgE(f) < .26); // candidatos (cerrados o medio cerrados); se confirma comparando con la misma persona
       if (!closed.length) continue;
       // candidatas: las fotos más cercanas en el tiempo (misma tanda de disparos)
       const t0 = photoTime(p), idx = photos.indexOf(p);
       const cands = photos.filter(q => q !== p).map(q => { const tq = photoTime(q); return { q, dt: t0 != null && tq != null ? Math.abs(tq - t0) / 1000 : Math.abs(photos.indexOf(q) - idx) * 3 }; }).sort((a, b) => a.dt - b.dt).slice(0, 10);
-      const newAuto = st.autoEyes.filter(a => !a.auto);
+      const newAuto = [];
       for (const f of closed) {
         let best = null; const ef = avgE(f);
         for (const { q, dt } of cands) {
@@ -2615,16 +2621,18 @@ async function autoFixEyes(ids, opts = {}) {
         if (best || ef < EAR_CLOSED) closedFound++;
         if (best) { newAuto.push({ auto: true, pts: f.eyes.map(e => ({ x: e[0], y: e[1] })), donorId: best.q.id, dpts: best.g.eyes.map(e => ({ x: e[0], y: e[1] })), size: 110, feather: 50 }); fixed++; }
       }
-      st.autoEyes = newAuto; p.state = JSON.parse(JSON.stringify(st)); p.edited = isEdited(st); p.thumbEd = null; IDB.put(p);
+      if (p.id === curId && prevSrc) saveCurrent();
+      const st = normState(p.state); st.autoEyes = st.autoEyes.filter(a => !a.auto).concat(newAuto); p.state = JSON.parse(JSON.stringify(st)); p.edited = isEdited(st); p.thumbEd = null; IDB.put(p);
       if (p.id === curId) { state.autoEyes = st.autoEyes; lastSnap = snap(); donorIds(state).forEach(id => loadDonor(id).then(() => requestRender(false)).catch(() => { })); }
     }
   } catch (e) { console.warn(e); failed = true; }
-  progress(false);
+  prog(false);
+  if (bg) { eyesRunning = false; if (eyesQueue.length) { const q = [...new Set(eyesQueue)]; eyesQueue = []; setTimeout(() => autoFixEyes(q, opts), 500); } }
   if (failed) toast('No se pudo usar el detector de rostros en este dispositivo.', 4000);
   else if (fixed) { toast(`👁️ Arreglé los ojos cerrados de ${fixed} persona${fixed > 1 ? 's' : ''} copiando sus ojos abiertos de otra foto. Revisalo en Retoque.`, 6000); refreshThumbs(targets.filter(p => p.state.autoEyes && p.state.autoEyes.length).map(p => p.id)); }
   else if (closedFound && !opts.quiet) toast(`Encontré ${closedFound} con ojos cerrados, pero no otra foto de la misma persona con los ojos abiertos.`, 5000);
   else if (!opts.quiet) toast('No encontré ojos cerrados 👍', 2500);
-  renderLibrary(); renderFilm(); if (document.body.dataset.view === 'edit') buildPanel();
+  renderLibrary(); renderFilm(); if (document.body.dataset.view === 'edit' && !bg) buildPanel();
   return fixed;
 }
 
@@ -2672,7 +2680,7 @@ async function scanRoot(root, quiet) {
   root.locked = false; progress(false); renderLibrary();
   photos.filter(p => p.dirId === root.id && !p.thumb).forEach(queueThumb);
   if (!quiet) toast(`📁 «${root.name}»: ${found.length} fotos${added.length && added.length !== found.length ? ` (${added.length} nuevas)` : ''}`, 3500);
-  if (added.length && added.length <= 150 && prefs.autoEyes !== false && photos.length > 1) setTimeout(() => autoFixEyes(added.map(p => p.id), { quiet: true }), 1500);
+  if (added.length && prefs.autoEyes !== false && photos.length > 1) setTimeout(() => autoFixEyes(added.map(p => p.id), { quiet: true }), 1500);
 }
 async function addFolder() {
   if (window.showDirectoryPicker && !window.claude) {
@@ -2713,7 +2721,7 @@ function renderTree() {
 }
 function inFolder(p) {
   if (libFolder === '*') return true; if (libFolder === '#flag') return p.flag === 1; if (libFolder === '#ed') return p.edited; if (libFolder === '#rec') return p.added > Date.now() - 3 * 864e5;
-  const f = p.folder || 'Importadas'; if (libFolder.endsWith('/*')) return f === libFolder.slice(0, -2) || f.startsWith(libFolder.slice(0, -1)); return f === libFolder;
+  const f = p.folder || 'Importadas'; if (libFolder.endsWith('/*')) return f === libFolder.slice(0, -2) || f.startsWith(libFolder.slice(0, -1)); return f === libFolder || f.startsWith(libFolder + '/');
 }
 function trayTargets() { if (selected.size) return [...selected]; return visiblePhotos().map(p => p.id); }
 function renderTray() {
@@ -2868,6 +2876,7 @@ function progress(on, t, frac, sub) {
   if (t) $('#progT').textContent = t; $('#progB').style.width = Math.round((frac || 0) * 100) + '%'; $('#progS').textContent = sub || '';
 }
 async function importFiles(files, opts = {}) {
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
   const ids = [], ar = recipes.find(r => r.id === autoRecipe), many = files.length > 1;
   if (many) progress(true, 'Agregando fotos…', 0); else busy(true);
   for (let i = 0; i < files.length; i++) {
@@ -2886,7 +2895,7 @@ async function importFiles(files, opts = {}) {
   if (many) progress(false); else busy(false);
   if (ar && ids.length) toast('⚡ Edición «' + ar.name + '» aplicada a ' + ids.length + (ids.length > 1 ? ' fotos' : ' foto'), 3000);
   renderLibrary(); renderFilm();
-  if (ids.length && photos.length > 1 && prefs.autoEyes !== false && ids.length <= 150) setTimeout(() => autoFixEyes(ids, { quiet: true }), 400);
+  if (ids.length && photos.length > 1 && prefs.autoEyes !== false) setTimeout(() => autoFixEyes(ids, { quiet: true }), 400);
   return ids;
 }
 function editSig(st) { const o = normState(st); return JSON.stringify([o.enhance, o.bw, o.preset, o.preset === 'original' ? 100 : o.presetAmt, o.adj, o.fx, o.hsl, o.cg, o.curves, o.cal, o.geo, o.spots.length, o.redeye.length, o.eyes.dpts.length, o.mouth.dpts.length, o.autoEyes.length, o.bg.mode, o.skin, o.light, o.smile.pts.length ? o.smile.amt : 0, o.rot, o.flip]); }
@@ -2895,10 +2904,10 @@ function curPhoto() { return photos.find(p => p.id === curId); }
 let saveT = null, thumbT = null;
 function schedSave() { clearTimeout(saveT); saveT = setTimeout(saveCurrent, 350); }
 function saveCurrent() {
-  clearTimeout(saveT); const p = curPhoto(); if (!p || !prevSrc) return;
+  clearTimeout(saveT); if (ctxDepth) { schedSave(); return; } const p = curPhoto(); if (!p || !prevSrc) return;
   p.state = JSON.parse(snap()); p.edited = isEdited(state); IDB.put(p);
 }
-function schedThumb() { clearTimeout(thumbT); thumbT = setTimeout(() => { const p = curPhoto(); if (!p || !lastOut) return; p.thumbEd = thumbOf(lastOut); IDB.put(p); updateThumbs(p); }, 700); }
+function schedThumb() { clearTimeout(thumbT); thumbT = setTimeout(() => { if (ctxDepth) return schedThumb(); const p = curPhoto(); if (!p || !lastOut) return; p.thumbEd = thumbOf(lastOut); IDB.put(p); updateThumbs(p); }, 700); }
 function updateThumbs(p) {
   document.querySelectorAll(`[data-pid="${p.id}"] img, img[data-pid="${p.id}"]`).forEach(im => im.src = p.thumbEd || p.thumb);
 }
@@ -2949,13 +2958,15 @@ function renderFilm() {
   document.querySelectorAll('#film [data-star]').forEach(b => b.classList.toggle('on', !!p && p.rating >= +b.dataset.star));
   document.querySelectorAll('#film [data-flag]').forEach(b => b.classList.toggle('on', !!p && p.flag === +b.dataset.flag));
 }
+let openTok = 0;
 async function openPhoto(id) {
   const p = photos.find(x => x.id === id); if (!p) return;
   if (id === curId && prevSrc) { setView('edit'); return; }
   if (prevSrc && curId && isEdited(state)) { prevPhotoSettings = recipeFrom(state); delete prevPhotoSettings.print; }
   saveCurrent(); busy(true);
-  let im;
-  try { im = await decodeAny(await fileOf(p)); } catch (e) { busy(false); toast(e.message, 5000); return; }
+  const tok = ++openTok; let im;
+  try { im = await decodeAny(await fileOf(p)); } catch (e) { busy(false); if (tok === openTok) toast(e.message, 5000); return; }
+  if (tok !== openTok) return;
   curId = id; imgEl = im; fileName = (p.name || 'foto').replace(/\.[^.]+$/, '');
   state = normState(p.state); hist = []; redoStack = []; lastSnap = snap(); tapMode = null; hint(null);
   buildSources();
@@ -3043,19 +3054,27 @@ document.addEventListener('keydown', e => {
 
 /* miniaturas editadas en segundo plano (después de pegar ajustes) */
 async function refreshThumbs(ids) {
-  const saved = { state, srcFull, prevSrc, auto, maskBase, maskCache };
   for (const id of ids) {
     const p = photos.find(x => x.id === id); if (!p) continue;
     try {
-      const im = await decodeAny(await fileOf(p)); const k = Math.min(1, 480 / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
-      state = normState(p.state);
-      const S = makeSources(im, state.rot, state.flip, state.geo); auto = S.auto; maskBase = null; maskCache = {}; prevSrc = S.prev; srcFull = S.full;
-      const out = render(S.prev, Math.max(1, Math.round(S.prev.width * .45)), Math.max(1, Math.round(S.prev.height * .45)));
-      p.thumbEd = thumbOf(out); IDB.put(p); updateThumbs(p);
+      const im = await decodeAny(await fileOf(p));
+      withCtx(() => {
+        state = normState(p.state);
+        const S = makeSources(im, state.rot, state.flip, state.geo); auto = S.auto; maskBase = null; maskCache = {}; prevSrc = S.prev; srcFull = S.full;
+        const out = render(S.prev, Math.max(1, Math.round(S.prev.width * .45)), Math.max(1, Math.round(S.prev.height * .45)));
+        p.thumbEd = thumbOf(out);
+      });
+      if (p.id !== curId) { IDB.put(p); updateThumbs(p); }
     } catch (e) { }
     await new Promise(r => setTimeout(r, 0));
   }
-  ({ state, srcFull, prevSrc, auto, maskBase, maskCache } = saved);
+}
+/* usa temporalmente el "contexto" de otra foto sin que se mezcle con la que estás editando */
+let ctxDepth = 0, ctxPendingRender = false;
+function withCtx(fn) {
+  const saved = { state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut, imgEl };
+  ctxDepth++;
+  try { return fn(); } finally { ({ state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut, imgEl } = saved); ctxDepth--; if (!ctxDepth && ctxPendingRender) { ctxPendingRender = false; requestRender(false); } }
 }
 
 /* exportar o imprimir varias fotos, cada una con su propia edición */
@@ -3084,16 +3103,17 @@ async function exportMany(kind, ids, copies = 1, keepSel) {
       progress(true, null, i / items.length, `${i + 1} de ${items.length}: ${p.name}`);
       await new Promise(r => setTimeout(r, 20));
       let im; try { im = await decodeAny(await fileOf(p)); } catch (e) { failed++; continue; }
-      state = normState(p.state); state.print = printCfg;
-      const S = makeSources(im, state.rot, state.flip, state.geo);
-      srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
-      const nm = state.maskMode === 'auto' && (state.bg.mode !== 'none' || state.skin || state.light || state.fx.tilt);
-      if (nm || kind === 'pdf') { try { maskBase = await detectMaskFor(prevSrc); } catch (e) { maskBase = null; } }
-      for (const did of donorIds(state)) { try { await loadDonor(did); } catch (e) { } }
-      const out = render(srcFull, srcFull.width, srcFull.height);
+      const st = normState(p.state); st.print = printCfg;
+      const S = makeSources(im, st.rot, st.flip, st.geo);
+      let mb = null;
+      const nm = st.maskMode === 'auto' && (st.bg.mode !== 'none' || st.skin || st.light || st.fx.tilt);
+      if (nm || kind === 'pdf') { try { mb = await detectMaskFor(S.prev); } catch (e) { mb = null; } }
+      for (const did of donorIds(st)) { try { await loadDonor(did); } catch (e) { } }
+      const out = withCtx(() => { state = st; srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = mb; maskCache = {}; return render(S.full, S.full.width, S.full.height); });
       let base = (p.name || 'foto').replace(/\.[^.]+$/, ''); used[base] = (used[base] || 0) + 1; if (used[base] > 1) base += '-' + used[base];
       if (zip) { applyWM(out); zip.file(base + '-riva.jpg', await withExif(await canvasBlob(out, (prefs.jpgQ || 93) / 100), p)); }
-      else {
+      else withCtx(() => {
+        state = st;
         applyWM(out, true);
         const pc = composePrint(out, MM);
         if (activeSheet() !== 'single') {
@@ -3103,7 +3123,7 @@ async function exportMany(kind, ids, copies = 1, keepSel) {
           if (slot >= T.per) { addPage(sheet, T.SW, T.SH); sheet = null; slot = 0; }
         } else addPage(pc.c, pc.w, pc.h);
         pc.c.width = 0;
-      }
+      });
       out.width = 0; S.full.width = 0; done++;
     }
     if (sheet) addPage(sheet, T.SW, T.SH);
@@ -3184,19 +3204,17 @@ async function withExif(blob, p) { // agrega autor, copyright, título y fecha a
 }
 /* --- render de una foto de la biblioteca con su edición (para módulos) --- */
 async function renderEdited(p, maxSide, opts = {}) {
-  const saved = { state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut };
-  let out = null;
-  try {
-    const im = await decodeAny(await fileOf(p)); state = normState(p.state);
-    const S = makeSources(im, state.rot, state.flip, state.geo, maxSide <= PREVIEW_MAX);
-    srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = null; maskCache = {};
-    const nm = state.maskMode === 'auto' && (state.bg.mode !== 'none' || state.skin || state.light || state.fx.tilt || state.adj.sky);
-    if (nm || opts.mask) { try { maskBase = await detectMaskFor(prevSrc); } catch (e) { } }
-    for (const did of donorIds(state)) { try { await loadDonor(did); } catch (e) { } }
+  const im = await decodeAny(await fileOf(p)), st = normState(p.state);
+  const S = makeSources(im, st.rot, st.flip, st.geo, maxSide <= PREVIEW_MAX);
+  let mb = null;
+  const nm = st.maskMode === 'auto' && (st.bg.mode !== 'none' || st.skin || st.light || st.fx.tilt || st.adj.sky);
+  if (nm || opts.mask) { try { mb = await detectMaskFor(S.prev); } catch (e) { } }
+  for (const did of donorIds(st)) { try { await loadDonor(did); } catch (e) { } }
+  return withCtx(() => {
+    state = st; srcFull = S.full; prevSrc = S.prev; auto = S.auto; maskBase = mb; maskCache = {};
     const src = maxSide <= PREVIEW_MAX ? S.prev : S.full, [w, h] = fitSize(src.width, src.height, maxSide);
-    out = render(src, w, h); out._mask = maskBase;
-  } finally { ({ state, srcFull, prevSrc, auto, maskBase, maskCache, lastOut } = saved); }
-  return out;
+    const out = render(src, w, h); out._mask = mb; return out;
+  });
 }
 function sourcePhotos(src) {
   if (src === 'sel') return photos.filter(p => selected.has(p.id));
@@ -3562,7 +3580,6 @@ $('#mPrint').onclick = () => { if (!prevSrc) { toast('Primero abrí una foto'); 
 $('#mHisto').onclick = () => { histOn = !histOn; if (lastOut) drawHisto(lastOut); else $('#histo').style.display = 'none'; };
 $('#mReset').onclick = () => { if (!prevSrc) return; const keepPrint = state.print, rc = state.rot || state.flip; state = freshState(); if (rc) buildSources(); state.print = keepPrint; maskCache = {}; commit(); buildPanel(); toast('Edición restablecida'); };
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); } });
-
 /* ---------- Instalar como app (ícono en el celular) ---------- */
 let deferredInstall = null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
